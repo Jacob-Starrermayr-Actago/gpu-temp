@@ -5,6 +5,7 @@
 #   STABLE=1 ./bench.sh ...    im selben Modus messen, in dem serve und embed laufen
 set -uo pipefail
 cd "$(dirname "$0")"
+source config.sh
 mkdir -p out
 [ $# -gt 0 ] || set -- bf16 fp8 nvfp4 nvfp4-ds
 

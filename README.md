@@ -15,7 +15,7 @@ Windows mit PowerShell, [uv](https://docs.astral.sh/uv/), ein SSH-Key unter `~\.
 ```powershell
 .\gpu.ps1 start              # mietet als Spot und richtet alles ein, ab hier kostet es
 .\gpu.ps1 bench              # optional: Original gegen Darkstar, Bericht landet in results\
-.\gpu.ps1 down               # löscht Server und Disk
+.\gpu.ps1 down               # holt die Logs, löscht dann Server und Disk
 ```
 
 `start` macht nacheinander `up`, `setup`, `serve` und `gateway`. Bricht es ab, einfach nochmal starten.
@@ -72,6 +72,26 @@ von Hand geht das mit `check`. Danach:
 | Server `started`, SSH geht, vLLM beendet | vLLM ist abgestürzt, `check` zeigt das Log |
 | Server `started`, SSH geht, `nvidia-smi` nicht | GPU- oder Treiberfehler |
 | Server `started`, SSH geht nicht | Betriebssystem hängt oder Netzproblem |
+
+## Logs
+
+Auf dem Server wird alles mitgeschrieben und übersteht Abstürze, Neustarts und Variantenwechsel, aber nicht `down`.
+Deshalb holen `bench`, `embed` und `down` die Logs vorher nach `logs\<Zeit>\`, jederzeit geht das mit `.\gpu.ps1 logs`.
+
+| Datei | Inhalt |
+|---|---|
+| `alles.log` | komplettes Systemlog der Reihe nach, auch SSH und Herunterfahren |
+| `ablauf.log` | Ausgaben von `setup`, `serve`, `gateway`, `bench` |
+| `vllm.log`, `litellm.log`, `caddy.log` | die drei Dienste, in `caddy.log` jede API-Anfrage mit IP, Status, Dauer und Größe |
+| `gpu.csv` | alle 10 s Auslastung, Speicher, Temperatur, Watt, Takt, Drosselung, ECC-Fehler, RAM, Disk |
+| `vllm-metrics.txt` | alle 10 s Tokens, Warteschlange und Laufzeiten aus vLLM |
+| `kernel.log`, `zustand.txt` | GPU-Fehler (Xid), Neustarts, Container, `nvidia-smi -q` |
+| `bench\` | Ergebnisse je Variante |
+
+Auf dem eigenen Rechner: `logs\gpu-ps1.log` (jeder Befehl mit Zeit und Fehler) und `results\<datei>.<variante>.log` zu jedem `embed`.
+Eingebettete Texte und der API-Key werden nicht geloggt.
+
+Ist der Server schon aus, kommt `down` nicht an die Logs und löscht nichts. Dann entweder erst `resume` oder `down -Force`.
 
 ## Varianten
 

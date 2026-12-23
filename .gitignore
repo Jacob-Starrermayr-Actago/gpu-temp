@@ -1,5 +1,6 @@
 /data/
 /results/
+/logs/
 .known_hosts
 __pycache__/
 .deadline

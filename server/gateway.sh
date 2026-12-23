@@ -25,10 +25,10 @@ fi
 chmod 600 litellm.env
 
 docker rm -f litellm caddy >/dev/null 2>&1 || true
-docker run -d --name litellm --restart unless-stopped --network host \
+docker run -d --name litellm "${DOCKER_LOG[@]}" --restart unless-stopped --network host \
   --env-file litellm.env -v "$PWD/litellm.yaml:/app/config.yaml:ro" "$LITELLM_IMAGE" \
   --config /app/config.yaml --host 127.0.0.1 --port 4000 >/dev/null
-docker run -d --name caddy --restart unless-stopped --network host \
+docker run -d --name caddy "${DOCKER_LOG[@]}" --restart unless-stopped --network host \
   -e PUBLIC_IP="$PUBLIC_IP" -v "$PWD/Caddyfile:/etc/caddy/Caddyfile:ro" \
   -v "$CADDY_DATA":/data "$CADDY_IMAGE" >/dev/null
 

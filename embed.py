@@ -4,7 +4,7 @@
 """Bettet eine JSONL-Datei ein und speichert laufend lokal. Normalerweise ueber: .\\gpu.ps1 embed -File texte.jsonl
 
 Eingabe: eine Zeile pro Text, {"id": "d1", "text": "..."}
-Ausgabe: results/<dateiname>.<variante>.sqlite, Tabelle vectors(id, vec)
+Ausgabe: results/<dateiname>.<variante>.sqlite, Tabelle vectors(id, vec), daneben ein Protokoll als .log
          lesen mit numpy: np.frombuffer(vec, dtype="<f4")
 Neu starten macht genau da weiter, wo es aufgehoert hat.
 Exit-Code 0 = fertig, 2 = Server nicht mehr erreichbar (Fortschritt ist gespeichert).
@@ -14,6 +14,7 @@ import base64
 import http.client
 import itertools
 import json
+import logging
 import pathlib
 import sqlite3
 import sys
@@ -25,6 +26,11 @@ BATCH, WORKERS = 16, 16
 PAUSES = (2, 5, 10, 15)  # Wartezeiten zwischen den Versuchen, danach gilt der Server als weg
 local = threading.local()
 gone = threading.Event()
+
+
+def say(text):
+    print(text, flush=True)
+    logging.info(text.strip())
 
 
 class ServerGone(Exception):
@@ -62,6 +68,7 @@ def post_retry(port, texts):
         try:
             return post(port, texts)
         except (OSError, http.client.HTTPException) as e:
+            logging.info("Versuch fehlgeschlagen: %r", e)
             if pause is None:
                 gone.set()
                 raise ServerGone(str(e)) from e
@@ -105,12 +112,14 @@ def main():
 
     a.out.mkdir(parents=True, exist_ok=True)
     target = a.out / f"{a.file.stem}.{a.variant}.sqlite"  # je Variante eine Datei, nie mischen
+    logging.basicConfig(filename=target.with_suffix(".log"), encoding="utf-8", level=logging.INFO,
+                        format="%(asctime)s %(message)s", datefmt="%Y-%m-%dT%H:%M:%S%z")
     db = sqlite3.connect(target)
     db.execute("PRAGMA journal_mode=WAL")
     db.execute("CREATE TABLE IF NOT EXISTS vectors (id TEXT PRIMARY KEY, vec BLOB NOT NULL)")
     done = {r[0] for r in db.execute("SELECT id FROM vectors")}
     total = len({i for i, _ in rows(a.file)})
-    print(f"{total} Texte, davon {len(done)} schon fertig -> {target}", flush=True)
+    say(f"{total} Texte, davon {len(done)} schon fertig -> {target}")
 
     todo = (r for r in rows(a.file) if r[0] not in done)
     batches = iter(lambda: list(itertools.islice(todo, BATCH)), [])
@@ -134,18 +143,18 @@ def main():
                 pending |= {pool.submit(work, a.port, b) for b in itertools.islice(batches, len(finished))}
             if time.time() - last > 5:
                 last = time.time()
-                print(f"  {len(done) + new}/{total}  ({new / (last - start + 1e-9):.0f} Texte/s)", flush=True)
+                say(f"  {len(done) + new}/{total}  ({new / (last - start + 1e-9):.0f} Texte/s)")
 
     saved = db.execute("SELECT count(*) FROM vectors").fetchone()[0]
     db.close()
-    for i, why in rejected[:10]:
-        print(f"  uebersprungen: {i}: {why}")
+    for n, (i, why) in enumerate(rejected):  # im Protokoll alle, im Fenster nur die ersten
+        (say if n < 10 else logging.info)(f"  uebersprungen: {i}: {why}")
     if rejected:
-        print(f"{len(rejected)} Texte vom Server abgelehnt, meist zu lang (Grenze 28672 Token)")
+        say(f"{len(rejected)} Texte vom Server abgelehnt, meist zu lang (Grenze 28672 Token)")
     if lost is not None:
-        print(f"UNTERBROCHEN bei {saved}/{total}, alles bis hier ist gespeichert. Letzter Fehler: {lost}")
+        say(f"UNTERBROCHEN bei {saved}/{total}, alles bis hier ist gespeichert. Letzter Fehler: {lost}")
         sys.exit(2)
-    print(f"FERTIG: {saved}/{total}")
+    say(f"FERTIG: {saved}/{total}")
 
 
 if __name__ == "__main__":

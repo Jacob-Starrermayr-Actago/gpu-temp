@@ -39,7 +39,7 @@ fi
 fetch_model "$model"
 fetch_model "${tokenizer:=$model}"
 docker rm -f emb >/dev/null 2>&1 || true
-docker run -d --name emb --label variant="$label" --gpus all --ipc=host -p 127.0.0.1:8000:8000 \
+docker run -d --name emb "${DOCKER_LOG[@]}" --label variant="$label" --gpus all --ipc=host -p 127.0.0.1:8000:8000 \
   -v "$MODELS":/models:ro -v "$CACHE":/cache "${env[@]}" "$IMAGE" \
   "/models/$model" --tokenizer "/models/$tokenizer" --served-model-name emb \
   --runner pooling --hf-overrides '{"is_matryoshka": true}' \

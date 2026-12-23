@@ -3,6 +3,7 @@
 }
 
 https://{$PUBLIC_IP} {
+	log
 	tls {
 		issuer acme {
 			profile shortlived

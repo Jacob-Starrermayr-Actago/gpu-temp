@@ -11,6 +11,8 @@ if ! gpu=$(timeout 30 nvidia-smi --query-gpu=name,memory.used,temperature.gpu --
   exit 0
 fi
 echo "GPU ok: $gpu"
+ende=$(journalctl -b -1 -q --no-pager -o short-iso -u systemd-logind 2>/dev/null | grep -iE 'power|shut|reboot' | tail -n 3)
+[ -z "$ende" ] || printf 'Letztes Herunterfahren laut Systemlog:\n%s\n' "$ende"
 xid=$(dmesg | grep 'NVRM: Xid' | tail -n 3)
 for c in litellm caddy; do
   s=$(docker inspect -f '{{.State.Status}}' "$c" 2>/dev/null) && echo "Gateway $c: $s"

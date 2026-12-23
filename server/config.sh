@@ -6,6 +6,15 @@ LITELLM_IMAGE=ghcr.io/berriai/litellm:v1.108.33@sha256:3cb4df70b7ef8029c6b8cbf74
 CADDY_IMAGE=caddy:2.11.9@sha256:ba5419d52b77fc3e52d78418342ed27f009d9d36dbae790d12a5dfbbde1b4ab7
 MODELS=/opt/models
 CACHE=/opt/vllm-cache
+LOGS=/opt/logs
+
+# Alles landet im Systemlog (journald): das ueberlebt "docker rm", Abstuerze und Neustarts.
+DOCKER_LOG=(--log-driver "${LOG_DRIVER:-journald}")
+if [ -z "${IM_LOG:-}" ] && command -v systemd-cat >/dev/null; then
+  export IM_LOG=1 # bench.sh ruft serve.sh auf, die Ausgabe soll trotzdem nur einmal im Log stehen
+  exec > >(tee >(systemd-cat -t gpu-stack)) 2>&1
+  echo "=== $(basename "$0") $*"
+fi
 
 # Name | Hugging-Face-Repo | Revision
 MODEL_LIST="

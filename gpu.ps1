@@ -1,13 +1,14 @@
 # Steuert den GPU-Server bei UpCloud. Beispiele stehen in der README.
 param(
     [Parameter(Mandatory, Position = 0)]
-    [ValidateSet('start', 'up', 'setup', 'bench', 'serve', 'gateway', 'embed', 'check', 'resume', 'tunnel', 'ssh', 'extend', 'status', 'down')]
+    [ValidateSet('start', 'up', 'setup', 'bench', 'serve', 'gateway', 'embed', 'check', 'logs', 'resume', 'tunnel', 'ssh', 'extend', 'status', 'down')]
     [string]$Command,
     [Parameter(Position = 1)]
     [ValidateSet('bf16', 'fp8', 'nvfp4', 'nvfp4-ds')]
     [string]$Variant = 'nvfp4-ds',
     [string]$File,
     [switch]$OnDemand,
+    [switch]$Force,
     [int]$Hours = 4
 )
 $ErrorActionPreference = 'Stop'
@@ -24,6 +25,13 @@ $SshOpts = @('-i', $Key, '-o', 'StrictHostKeyChecking=accept-new', '-o', "UserKn
 
 $Upctl = (Get-Command upctl -ErrorAction SilentlyContinue).Source
 if (-not $Upctl) { $Upctl = "$env:LOCALAPPDATA\Programs\upctl\upctl.exe" }
+
+# Protokoll auf diesem Rechner: wann welcher Befehl lief und woran er gescheitert ist.
+function Write-Event([string]$Text) {
+    New-Item -ItemType Directory -Force "$PSScriptRoot\logs" | Out-Null
+    "$(Get-Date -Format 'yyyy-MM-ddTHH:mm:sszzz') $Command $Text" | Out-File "$PSScriptRoot\logs\gpu-ps1.log" -Append -Encoding utf8
+}
+trap { Write-Event "FEHLER: $_"; break }
 
 function Invoke-Upctl {
     & $Upctl @args
@@ -58,6 +66,19 @@ function Invoke-Remote([string]$Ip, [string]$Script) {
 
 # Merkt sich lokal, wann die Notbremse greift. So laesst sie sich von einer Spot-Rueckholung unterscheiden.
 function Save-Deadline { (Get-Date).AddHours($Hours).ToString('o') | Out-File $DeadlineFile -Encoding ascii }
+
+# Holt alle Logs vom Server nach logs\<Zeit>\
+function Save-Logs([string]$Ip) {
+    $target = "$PSScriptRoot\logs\$(Get-Date -Format yyyyMMdd-HHmmss)"
+    Invoke-Remote $Ip '/opt/stack/server/logs.sh'
+    New-Item -ItemType Directory -Force $target | Out-Null
+    & scp @SshOpts -q "root@${Ip}:/opt/logs.tar.gz" "$target.tar.gz"
+    if ($LASTEXITCODE -ne 0) { throw 'Logs konnten nicht uebertragen werden' }
+    & "$env:SystemRoot\System32\tar.exe" -xzf "$target.tar.gz" -C $target
+    if ($LASTEXITCODE -ne 0) { throw "Logs konnten nicht entpackt werden: $target.tar.gz" }
+    Remove-Item "$target.tar.gz"
+    "Logs: $target"
+}
 
 function Show-Check {
     $sshOk = $false
@@ -94,6 +115,7 @@ function Show-Check {
     'NAECHSTER SCHRITT: .\gpu.ps1 resume, danach denselben Befehl nochmal starten'
 }
 
+Write-Event 'gestartet'
 switch ($Command) {
     'start' {
         # Alles in einem: mieten, einrichten, Darkstar starten, Zugang oeffnen. Kann bei Abbruch wiederholt werden.
@@ -137,6 +159,7 @@ switch ($Command) {
         & scp @SshOpts -q "root@${ip}:/opt/stack/server/out/report.md" $target
         if ($LASTEXITCODE -ne 0) { throw 'Bericht konnte nicht geholt werden' }
         "Bericht: $target"
+        try { Save-Logs $ip } catch { "Logs nicht geholt: $_" }
     }
     'serve' { Invoke-Remote (Get-PublicIp) "STABLE=1 /opt/stack/server/serve.sh $Variant" }
     'gateway' {
@@ -160,10 +183,12 @@ switch ($Command) {
             & uv run --quiet "$PSScriptRoot\embed.py" $File --variant $Variant --port 18000
             $code = $LASTEXITCODE
         } finally { Stop-Process -Id $tunnel.Id -ErrorAction SilentlyContinue }
-        if ($code -eq 2) { ''; 'Suche die Ursache ...'; Show-Check }
-        if ($code -ne 0) { exit $code }
+        if ($code -eq 2) { ''; 'Suche die Ursache ...'; Show-Check | Tee-Object -Variable cause; Write-Event ($cause -match '^(URSACHE|ERGEBNIS)' -join ' ') }
+        else { try { Save-Logs $ip } catch { "Logs nicht geholt: $_" } }
+        if ($code -ne 0) { Write-Event "Ende mit Code $code"; exit $code }
     }
     'check' { Show-Check }
+    'logs' { Save-Logs (Get-PublicIp) }
     'resume' {
         while ($true) {
             $server = Get-GpuServer
@@ -202,9 +227,19 @@ switch ($Command) {
         Invoke-Upctl account show
     }
     'down' {
-        if (Get-GpuServer) { Invoke-Upctl server delete $Name --stop --delete-storages }
+        $server = Get-GpuServer
+        if ($server -and -not $Force) {
+            try {
+                if ($server.state -ne 'started') { throw "Server ist '$($server.state)'." }
+                Save-Logs (Get-ServerIp $server)
+            } catch {
+                throw "NICHTS GELOESCHT, es kostet weiter. Die Logs liessen sich nicht holen: $_ Trotzdem loeschen: .\gpu.ps1 down -Force"
+            }
+        }
+        if ($server) { Invoke-Upctl server delete $Name --stop --delete-storages }
         'Uebrig (sollte beides leer sein):'
         Invoke-Upctl server list
         Invoke-Upctl storage list
     }
 }
+Write-Event 'fertig'

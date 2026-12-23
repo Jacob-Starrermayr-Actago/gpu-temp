@@ -4,6 +4,16 @@
 # Kann gefahrlos wiederholt werden.
 set -euo pipefail
 cd "$(dirname "$0")"
+
+# Deutsche Zeit, damit die Logs zu denen auf dem eigenen Rechner passen. Der Link reicht, die Uhr bleibt unberuehrt.
+ln -sf /usr/share/zoneinfo/Europe/Berlin /etc/localtime
+
+# Systemlog: auf der Disk behalten, nichts wegen Menge verwerfen, alle 10 s sichern (sonst alle 5 Minuten).
+mkdir -p /etc/systemd/journald.conf.d
+printf '[Journal]\nStorage=persistent\nSystemMaxUse=5G\nRateLimitIntervalSec=0\nSyncIntervalSec=10s\n' \
+  >/etc/systemd/journald.conf.d/gpu-stack.conf
+systemctl restart systemd-journald
+
 source config.sh
 
 # Notbremse zuerst: Server faehrt nach MAX_HOURS von selbst herunter, damit die GPU nicht weiter kostet.
@@ -12,6 +22,20 @@ shutdown -h "+$((${MAX_HOURS:-4} * 60))"
 
 cloud-init status --wait >/dev/null || true
 nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv,noheader
+
+cat >/etc/systemd/system/gpu-metrics.service <<UNIT
+[Unit]
+Description=Schreibt GPU-, System- und vLLM-Werte mit
+[Service]
+ExecStart=$PWD/metrics.sh
+Restart=always
+RestartSec=10
+[Install]
+WantedBy=multi-user.target
+UNIT
+systemctl daemon-reload
+systemctl enable -q gpu-metrics
+systemctl restart gpu-metrics
 command -v docker >/dev/null || { echo "FEHLER: Docker fehlt im Template"; exit 1; }
 
 export DEBIAN_FRONTEND=noninteractive
@@ -30,4 +54,6 @@ for p in "${pids[@]}"; do wait "$p"; done
 echo "GPU im Container:"
 docker run --rm --gpus all --entrypoint nvidia-smi "$IMAGE" -L
 du -sh "$MODELS"/*
+echo "Messwerte (kommen alle 10 s dazu):"
+(head -n 1 "$LOGS/gpu.csv"; tail -n 1 "$LOGS/gpu.csv")
 echo "SETUP FERTIG"
