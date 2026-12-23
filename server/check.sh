@@ -14,7 +14,7 @@ echo "GPU ok: $gpu"
 ende=$(journalctl -b -1 -q --no-pager -o short-iso -u systemd-logind 2>/dev/null | grep -iE 'power|shut|reboot' | tail -n 3)
 [ -z "$ende" ] || printf 'Letztes Herunterfahren laut Systemlog:\n%s\n' "$ende"
 xid=$(dmesg | grep 'NVRM: Xid' | tail -n 3)
-for c in muse litellm caddy; do
+for c in muse qwen4 litellm caddy; do
   s=$(docker inspect -f '{{.State.Status}}' "$c" 2>/dev/null) && echo "Container $c: $s"
 done
 if docker inspect muse >/dev/null 2>&1; then

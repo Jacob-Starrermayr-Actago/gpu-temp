@@ -16,7 +16,7 @@ while true; do
   werte=$(timeout 8 nvidia-smi --query-gpu="$gpu" --format=csv,noheader,nounits 2>&1 | head -n 1)
   echo "$now,$(cut -d' ' -f1 /proc/loadavg),$ram,$disk,${werte:-keine Antwort}" >>"$LOGS/gpu.csv"
   # Zaehler von vLLM: Tokens, Warteschlange, Laufzeiten. Ohne die Histogramm-Stufen, die nur Platz brauchen.
-  for port in 8000 8001; do # Darkstar, Muse
+  for port in 8000 8001 8002; do # Darkstar, Muse, Qwen4
     curl -sf -m 5 http://127.0.0.1:$port/metrics | grep '^vllm:' | grep -v '_bucket{' |
       sed "s/^/$now /" >>"$LOGS/vllm-metrics.txt"
   done

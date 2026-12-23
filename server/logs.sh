@@ -13,7 +13,7 @@ journal() { journalctl -q --no-pager -o short-iso "${zeitraum[@]}" "$@"; }
 journal >"$out/alles.log" # alles der Reihe nach, auch Kernel, SSH und Herunterfahren
 journal -t gpu-stack >"$out/ablauf.log"
 journal _TRANSPORT=kernel >"$out/kernel.log"
-for c in emb muse litellm caddy; do journal CONTAINER_NAME=$c >"$out/$c.log"; done
+for c in emb muse qwen4 litellm caddy; do journal CONTAINER_NAME=$c >"$out/$c.log"; done
 mv "$out/emb.log" "$out/vllm.log"
 for f in gpu.csv vllm-metrics.txt; do
   touch "$LOGS/$f"
@@ -26,7 +26,7 @@ done
   journalctl --list-boots --no-pager
   df -h /
   docker ps -a
-  docker inspect -f '{{.Name}} {{json .State}} {{json .Args}}' emb muse litellm caddy # ohne Env, da steht der Key
+  docker inspect -f '{{.Name}} {{json .State}} {{json .Args}}' emb muse qwen4 litellm caddy # ohne Env, da steht der Key
   timeout 30 nvidia-smi -q
 } >"$out/zustand.txt" 2>&1
 

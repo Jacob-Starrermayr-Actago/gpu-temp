@@ -16,6 +16,17 @@ model_list:
       supports_vision: true
       supports_function_calling: true
       supports_reasoning: true
+  - model_name: qwen4-35b-a3b
+    litellm_params:
+      model: hosted_vllm/qwen4
+      api_base: http://127.0.0.1:8002/v1
+      timeout: 3600
+      stream_timeout: 3600
+    model_info:
+      mode: chat
+      supports_vision: true
+      supports_function_calling: true
+      supports_reasoning: true
 
 litellm_settings:
   request_timeout: 600

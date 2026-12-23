@@ -15,6 +15,7 @@ LOGS=/opt/logs
 EMB_MEM=0.2       # Darkstar und nvfp4
 EMB_MEM_GROSS=0.3 # bf16 und fp8
 MUSE_MEM=0.65
+QWEN4_MEM=0.62     # statt Darkstar, neben Muse mit MEM=0.36
 
 # Alles landet im Systemlog (journald): das ueberlebt "docker rm", Abstuerze und Neustarts.
 DOCKER_LOG=(--log-driver "${LOG_DRIVER:-journald}")
@@ -31,6 +32,7 @@ nvfp4     excpt/Qwen3-Embedding-8B-NVFP4                                      60
 nvfp4-ds  HangGlidersRule/Darkstar-Qwen3-Embedding-8B-Base-ModelOpt-W4A4-NVFP4 9c1435111bdd0ae1ccd6edd7f58a630d303a1b62
 muse-nvfp4   meta-models/Muse-Glimmer-1.5-30B-NVFP4           10be8b0abc62ea899ac715f7d9ad29517b203604
 muse-dflash2 meta-models/Muse-Glimmer-1.5-30B-NVFP4-assistant 29586efd3008f8df8f0c6fd573ec283e3cd85e43
+qwen4        RedHatAI/Qwen4-35B-A3B-NVFP4                       cdcecb38b0f6bf1d3d6b968bba75cdd21f86bd76
 "
 
 # Laedt ein Modell, falls es noch nicht vollstaendig da ist: fetch_model nvfp4-ds

@@ -69,6 +69,20 @@ client.chat.completions.create(model="muse-glimmer-1.5", reasoning_effort="low",
 - Das Modell braucht ein eigenes vLLM-Image (33 GB auf der Disk). Die Gewichte (19 GB) liegen deshalb im Arbeitsspeicher
   und werden nach einem Neustart des Servers neu geladen.
 
+## Qwen4-35B-A3B
+
+`/opt/stack/server/qwen4.sh` auf dem Server startet das Modell in NVFP4 mit MTP, Modellname `qwen4-35b-a3b`. Es nutzt das Image von
+Muse. Neben Darkstar ist dafür auf der 100-GB-Disk kein Platz: vorher Container, Image und Gewichte von Darkstar löschen
+und Muse mit `MEM=0.36` starten. Der Arbeitsspeicher ist dann mit 70 von 78 GB belegt.
+
+Gemessen am 23.12.2026 neben dem unbelasteten Muse, `reasoning_effort: "low"`, je 800 Token Antwort:
+
+| Gleichzeitige Anfragen | Qwen4 Token/s | Muse Token/s |
+|---|---|---|
+| 1 | 222 | 122 |
+| 8 | 982 | 615 |
+| 32 | 1.731 | 1.099 |
+
 ## Zugänge per SSH
 
 Auf den Server dürfen der eigene Schlüssel (`~\.ssh\id_ed25519`) und jeder öffentliche Schlüssel in `ssh-keys\`, eine

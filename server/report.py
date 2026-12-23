@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Sucht den naechsten Lauf, der noch keinen PR hat, und packt Bericht und Logs dazu. Wird von gpu.ps1 aufgerufen.
 
-Ein Lauf ist alles, was ohne Pause von mehr als 5 Minuten bei Darkstar oder Muse ankommt (API, embed und bench).
+Ein Lauf ist alles, was ohne Pause von mehr als 5 Minuten bei Darkstar, Muse oder Qwen4 ankommt (API, embed und bench).
 Er ist abgeschlossen, sobald danach 5 Minuten Ruhe war.
 
   report.py                 packt den naechsten abgeschlossenen Lauf, gibt eine JSON-Zeile aus oder nichts
@@ -40,7 +40,7 @@ REQUEST = re.compile(r'^(\d+\.\d+) .*"POST /v1/\S+ HTTP/[\d.]+" (\d{3})')
 
 def find_run(since, final):
     """Erster Lauf nach since: (Anfang, Ende, Anfragen, davon Fehler) oder None."""
-    cmd = ["journalctl", "-q", "--no-pager", "-o", "short-unix", "--since", f"@{since}", "CONTAINER_NAME=emb", "CONTAINER_NAME=muse"]
+    cmd = ["journalctl", "-q", "--no-pager", "-o", "short-unix", "--since", f"@{since}", "CONTAINER_NAME=emb", "CONTAINER_NAME=muse", "CONTAINER_NAME=qwen4"]
     start = end = None
     total = errors = 0
     with subprocess.Popen(cmd, stdout=subprocess.PIPE, text=True, errors="replace") as p:
@@ -134,6 +134,8 @@ def write_report(out, run, since, until):
             ("Tokens Embedding", f"{tokens(metrics, 'emb'):.0f}"),
             ("Tokens Muse", f"{tokens(metrics, 'muse'):.0f} gelesen, "
                             f"{tokens(metrics, 'muse', 'generation_tokens_total'):.0f} geschrieben"),
+            ("Tokens Qwen4", f"{tokens(metrics, 'qwen4'):.0f} gelesen, "
+                             f"{tokens(metrics, 'qwen4', 'generation_tokens_total'):.0f} geschrieben"),
             ("Öffentliche API", codes("/v1/")),
             ("Fremde Zugriffe (gesperrt)", codes("fremd"))]
     if good:
@@ -147,6 +149,7 @@ def write_report(out, run, since, until):
              ("GPU-Fehler (Xid)", count(out / "kernel.log", "NVRM: Xid")),
              ("Fehlerzeilen vLLM", count(out / "vllm.log", r"\bERROR\b|Traceback")),
              ("Fehlerzeilen Muse", count(out / "muse.log", r"\bERROR\b|Traceback")),
+             ("Fehlerzeilen Qwen4", count(out / "qwen4.log", r"\bERROR\b|Traceback")),
              ("Fehlerzeilen LiteLLM", count(out / "litellm.log", r"\bERROR\b|Traceback"))]
     (out / "bericht.md").write_text(
         "| | |\n|---|---|\n" + "".join(f"| {k} | {v} |\n" for k, v in rows), encoding="utf-8")
