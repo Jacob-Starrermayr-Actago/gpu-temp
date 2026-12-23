@@ -1,12 +1,20 @@
 # Feste Versionen, damit jeder Lauf vergleichbar ist.
 # vLLM v0.32.0: damit ist das Darkstar-Quant auf der RTX PRO 6000 vermessen.
 IMAGE=vllm/vllm-openai:v0.32.0@sha256:befccf0e7e4089aa23926bb6f887a85c0d46c2a99e6de5c5ffdf5cb7957c5b34
+# Muse Glimmer 1.5 braucht ein eigenes Image, v0.32.0 kennt das Modell noch nicht. Vom 21.12.2026.
+MUSE_IMAGE=vllm/vllm-openai:muse-glimmer-15@sha256:7c2f42c2f79cecbca77046bd57f0c61c43295b1d7d48cf63148d7b190f49940f
 # LiteLLM v1.108.33 (LTS). Nie auf "latest" stellen: v1.107.0 wurde im Oktober 2026 manipuliert verteilt.
 LITELLM_IMAGE=ghcr.io/berriai/litellm:v1.108.33@sha256:3cb4df70b7ef8029c6b8cbf7421b11b96e4eee9636bb8e49bdf47f4737eef35c
 CADDY_IMAGE=caddy:2.11.9@sha256:ba5419d52b77fc3e52d78418342ed27f009d9d36dbae790d12a5dfbbde1b4ab7
 MODELS=/opt/models
+MUSE_MODELS=/dev/shm/muse
 CACHE=/opt/vllm-cache
 LOGS=/opt/logs
+
+# Aufteilung des GPU-Speichers. Zusammen hoechstens 0.95.
+EMB_MEM=0.2       # Darkstar und nvfp4
+EMB_MEM_GROSS=0.3 # bf16 und fp8
+MUSE_MEM=0.65
 
 # Alles landet im Systemlog (journald): das ueberlebt "docker rm", Abstuerze und Neustarts.
 DOCKER_LOG=(--log-driver "${LOG_DRIVER:-journald}")
@@ -21,6 +29,8 @@ MODEL_LIST="
 bf16      Qwen/Qwen3-Embedding-8B                                             1d8ad4ca9b3dd8059ad90a75d4983776a23d44af
 nvfp4     excpt/Qwen3-Embedding-8B-NVFP4                                      6028719b9ed917d5ff8b1f55583ec44e347ba9cb
 nvfp4-ds  HangGlidersRule/Darkstar-Qwen3-Embedding-8B-Base-ModelOpt-W4A4-NVFP4 9c1435111bdd0ae1ccd6edd7f58a630d303a1b62
+muse-nvfp4   meta-models/Muse-Glimmer-1.5-30B-NVFP4           10be8b0abc62ea899ac715f7d9ad29517b203604
+muse-dflash2 meta-models/Muse-Glimmer-1.5-30B-NVFP4-assistant 29586efd3008f8df8f0c6fd573ec283e3cd85e43
 "
 
 # Laedt ein Modell, falls es noch nicht vollstaendig da ist: fetch_model nvfp4-ds

@@ -8,15 +8,17 @@ source config.sh
 
 variant=${1:?Variante fehlt: bf16, fp8, nvfp4 oder nvfp4-ds}
 extra=()
+mem=$EMB_MEM
 case "$variant" in
-  bf16 | nvfp4-ds) model=$variant ;;
+  nvfp4-ds) model=$variant ;;
+  bf16) model=$variant; mem=$EMB_MEM_GROSS ;;
   nvfp4) model=nvfp4; tokenizer=bf16 ;; # der eigene Tokenizer schneidet Texte bei 1024 Token ab
-  fp8) model=bf16; extra=(--quantization fp8_per_tensor) ;; # wird beim Laden aus dem Original erzeugt
+  fp8) model=bf16; mem=$EMB_MEM_GROSS; extra=(--quantization fp8_per_tensor) ;; # wird beim Laden aus dem Original erzeugt
   *) echo "Unbekannte Variante: $variant"; exit 1 ;;
 esac
 
 # Laeuft genau diese Variante schon, nichts neu starten.
-label="$variant-stable${STABLE:-0}"
+label="$variant-stable${STABLE:-0}-mem$mem"
 if [ "$(docker inspect -f '{{.State.Running}} {{.Config.Labels.variant}}' emb 2>/dev/null)" = "true $label" ] &&
   curl -sf http://127.0.0.1:8000/health >/dev/null; then
   echo "$variant laeuft schon"
@@ -44,7 +46,7 @@ docker run -d --name emb "${DOCKER_LOG[@]}" --label variant="$label" --gpus all 
   "/models/$model" --tokenizer "/models/$tokenizer" --served-model-name emb \
   --runner pooling --hf-overrides '{"is_matryoshka": true}' \
   --max-model-len 28672 --enable-chunked-prefill --max-num-batched-tokens 8192 \
-  --no-enable-prefix-caching --gpu-memory-utilization 0.6 "${extra[@]}" >/dev/null
+  --no-enable-prefix-caching --gpu-memory-utilization "$mem" "${extra[@]}" >/dev/null
 
 echo "Starte $variant ..."
 for _ in $(seq 1 240); do

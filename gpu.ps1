@@ -1,7 +1,7 @@
 # Steuert den GPU-Server bei UpCloud. Beispiele stehen in der README.
 param(
     [Parameter(Mandatory, Position = 0)]
-    [ValidateSet('start', 'up', 'setup', 'bench', 'serve', 'gateway', 'embed', 'check', 'logs', 'watch', 'resume', 'tunnel', 'ssh', 'extend', 'status', 'down')]
+    [ValidateSet('start', 'up', 'setup', 'bench', 'serve', 'muse', 'gateway', 'embed', 'check', 'logs', 'watch', 'resume', 'tunnel', 'ssh', 'extend', 'status', 'down')]
     [string]$Command,
     [Parameter(Position = 1)]
     [ValidateSet('bf16', 'fp8', 'nvfp4', 'nvfp4-ds')]
@@ -264,6 +264,10 @@ switch ($Command) {
         Invoke-Remote (Get-PublicIp) "STABLE=1 /opt/stack/server/serve.sh $Variant"
         Start-Watcher
     }
+    'muse' {
+        Invoke-Remote (Get-PublicIp) '/opt/stack/server/muse.sh'
+        Start-Watcher
+    }
     'gateway' {
         $ip = Get-PublicIp
         if (Test-Path $KeyFile) {  # vorhandenen Key weiterverwenden, auch auf einem neuen Server
@@ -273,7 +277,7 @@ switch ($Command) {
         Invoke-Remote $ip "PUBLIC_IP=$ip /opt/stack/server/gateway.sh"
         & scp @SshOpts -q "root@${ip}:/opt/stack/server/litellm.env" $KeyFile
         if ($LASTEXITCODE -ne 0) { throw 'Key konnte nicht geholt werden' }
-        "API-Key steht in $KeyFile (LITELLM_MASTER_KEY), Modellname: qwen3-embedding-8b"
+        "API-Key steht in $KeyFile (LITELLM_MASTER_KEY), Modellnamen: qwen3-embedding-8b und muse-glimmer-1.5"
     }
     'embed' {
         if (-not $File -or -not (Test-Path $File)) { throw 'Datei fehlt: .\gpu.ps1 embed -File texte.jsonl' }

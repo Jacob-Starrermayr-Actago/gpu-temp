@@ -5,6 +5,17 @@ model_list:
       api_base: http://127.0.0.1:8000/v1
     model_info:
       mode: embedding
+  - model_name: muse-glimmer-1.5
+    litellm_params:
+      model: hosted_vllm/muse
+      api_base: http://127.0.0.1:8001/v1
+      timeout: 3600 # langes Nachdenken dauert
+      stream_timeout: 3600
+    model_info:
+      mode: chat
+      supports_vision: true
+      supports_function_calling: true
+      supports_reasoning: true
 
 litellm_settings:
   request_timeout: 600

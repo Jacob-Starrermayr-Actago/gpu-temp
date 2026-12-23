@@ -14,9 +14,13 @@ echo "GPU ok: $gpu"
 ende=$(journalctl -b -1 -q --no-pager -o short-iso -u systemd-logind 2>/dev/null | grep -iE 'power|shut|reboot' | tail -n 3)
 [ -z "$ende" ] || printf 'Letztes Herunterfahren laut Systemlog:\n%s\n' "$ende"
 xid=$(dmesg | grep 'NVRM: Xid' | tail -n 3)
-for c in litellm caddy; do
-  s=$(docker inspect -f '{{.State.Status}}' "$c" 2>/dev/null) && echo "Gateway $c: $s"
+for c in muse litellm caddy; do
+  s=$(docker inspect -f '{{.State.Status}}' "$c" 2>/dev/null) && echo "Container $c: $s"
 done
+if docker inspect muse >/dev/null 2>&1; then
+  curl -sf -m 10 http://127.0.0.1:8001/health >/dev/null && echo "Muse antwortet" ||
+    { echo "Muse antwortet nicht. Letzte Logzeilen:"; docker logs --tail 15 muse 2>&1; }
+fi
 [ -z "$xid" ] || printf 'GPU-Fehler im Kernel-Log:\n%s\n' "$xid"
 
 if curl -sf -m 10 http://127.0.0.1:8000/health >/dev/null; then

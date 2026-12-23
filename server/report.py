@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Sucht den naechsten Lauf, der noch keinen PR hat, und packt Bericht und Logs dazu. Wird von gpu.ps1 aufgerufen.
 
-Ein Lauf ist alles, was ohne Pause von mehr als 5 Minuten bei vLLM ankommt (API, embed und bench).
+Ein Lauf ist alles, was ohne Pause von mehr als 5 Minuten bei Darkstar oder Muse ankommt (API, embed und bench).
 Er ist abgeschlossen, sobald danach 5 Minuten Ruhe war.
 
   report.py                 packt den naechsten abgeschlossenen Lauf, gibt eine JSON-Zeile aus oder nichts
@@ -34,13 +34,13 @@ IPV4_HOST = re.compile(r"(?<![\w-])\d{1,3}(?:-\d{1,3}){3}(?=\.[a-z])")  # Hostna
 IPV6 = re.compile(r"(?<![\w:])[0-9a-fA-F]{0,4}(?::[0-9a-fA-F]{0,4}){2,7}(?![\w:])")
 OTHER = [(re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+"), "<MAIL>"),
          (re.compile(r"\bsk-[\w-]{8,}"), "<KEY>"),
-         (re.compile(r"""(input_value=|['"]input['"]: ?).*"""), r"\1<TEXT>")]  # Fehlermeldungen zitieren manchmal die Eingabe
+         (re.compile(r"""(input_value=|['"](?:input|messages|content|prompt|arguments)['"]: ?).*"""), r"\1<TEXT>")]  # Fehlermeldungen zitieren manchmal die Eingabe
 REQUEST = re.compile(r'^(\d+\.\d+) .*"POST /v1/\S+ HTTP/[\d.]+" (\d{3})')
 
 
 def find_run(since, final):
     """Erster Lauf nach since: (Anfang, Ende, Anfragen, davon Fehler) oder None."""
-    cmd = ["journalctl", "-q", "--no-pager", "-o", "short-unix", "--since", f"@{since}", "CONTAINER_NAME=emb"]
+    cmd = ["journalctl", "-q", "--no-pager", "-o", "short-unix", "--since", f"@{since}", "CONTAINER_NAME=emb", "CONTAINER_NAME=muse"]
     start = end = None
     total = errors = 0
     with subprocess.Popen(cmd, stdout=subprocess.PIPE, text=True, errors="replace") as p:
@@ -73,11 +73,11 @@ def gpu_rows(path, start, end):
     return good, bad
 
 
-def tokens(path):
+def tokens(path, model, metric="prompt_tokens_total"):
     """Summe der Zuwaechse, damit ein Neustart von vLLM (Zaehler wieder bei 0) nicht stoert."""
     last, total = None, 0.0
     for line in path.open(encoding="utf-8"):
-        if " vllm:prompt_tokens_total{" in line:
+        if f" vllm:{metric}{{" in line and f'model_name="{model}"' in line:
             value = float(line.rsplit(" ", 1)[1])
             total += value - last if last is not None and value >= last else value if last is not None else 0
             last = value
@@ -124,13 +124,16 @@ def write_report(out, run, since, until):
             entry = json.loads(line[line.index("{"):])
             api["/v1/" if entry["request"]["uri"].startswith("/v1/") else "fremd", entry["status"]] += 1
     codes = lambda kind: ", ".join(f"{n}x {s}" for (k, s), n in sorted(api.items()) if k == kind) or "keine"
+    metrics = out / "vllm-metrics.txt"
     good, bad = gpu_rows(out / "gpu.csv", start, end)
 
     rows = [("Lauf", f"{fmt(start)} bis {fmt(end)} ({(end - start) / 60:.1f} min)"),
             ("Logs", f"{fmt(since) if since else 'Serverstart'} bis {fmt(until)}"),
             ("Variante", variant or "unbekannt"),
             ("Anfragen an vLLM", f"{total}, davon {errors} mit Fehler"),
-            ("Tokens", f"{tokens(out / 'vllm-metrics.txt'):.0f}"),
+            ("Tokens Embedding", f"{tokens(metrics, 'emb'):.0f}"),
+            ("Tokens Muse", f"{tokens(metrics, 'muse'):.0f} gelesen, "
+                            f"{tokens(metrics, 'muse', 'generation_tokens_total'):.0f} geschrieben"),
             ("Öffentliche API", codes("/v1/")),
             ("Fremde Zugriffe (gesperrt)", codes("fremd"))]
     if good:
@@ -143,6 +146,7 @@ def write_report(out, run, since, until):
     rows += [("GPU ohne Antwort", f"{bad} Messungen"),
              ("GPU-Fehler (Xid)", count(out / "kernel.log", "NVRM: Xid")),
              ("Fehlerzeilen vLLM", count(out / "vllm.log", r"\bERROR\b|Traceback")),
+             ("Fehlerzeilen Muse", count(out / "muse.log", r"\bERROR\b|Traceback")),
              ("Fehlerzeilen LiteLLM", count(out / "litellm.log", r"\bERROR\b|Traceback"))]
     (out / "bericht.md").write_text(
         "| | |\n|---|---|\n" + "".join(f"| {k} | {v} |\n" for k, v in rows), encoding="utf-8")
