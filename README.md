@@ -2,4 +2,98 @@
 
 # GPU_Temp
 
-Created in [T3 Code](https://t3.codes).
+Mietet eine RTX PRO 6000 bei UpCloud und startet Qwen3-Embedding-8B in 4 Bit (Darkstar NVFP4) mit vLLM.
+Öffentlich erreichbar über LiteLLM mit API-Key und HTTPS.
+
+## Voraussetzungen
+
+Windows mit PowerShell, [uv](https://docs.astral.sh/uv/), ein SSH-Key unter `~\.ssh\id_ed25519` und
+[upctl](https://upcloudltd.github.io/upcloud-cli/latest/), angemeldet mit `upctl account login --with-token`.
+
+## Ablauf
+
+```powershell
+.\gpu.ps1 start              # mietet als Spot und richtet alles ein, ab hier kostet es
+.\gpu.ps1 bench              # optional: Original gegen Darkstar, Bericht landet in results\
+.\gpu.ps1 down               # löscht Server und Disk
+```
+
+`start` macht nacheinander `up`, `setup`, `serve` und `gateway`. Bricht es ab, einfach nochmal starten.
+`-OnDemand` mietet ohne Unterbrechungsrisiko zum doppelten Preis, `-Hours 8` stellt die Notbremse auf 8 statt 4 Stunden.
+
+## API benutzen
+
+Alles läuft auf dem GPU-Server, auf der Gegenseite ist nichts zu installieren:
+
+```
+Internet -> Caddy (HTTPS, 443) -> LiteLLM (prüft den Key) -> vLLM
+```
+
+`gateway` zeigt die Adresse und legt den Key lokal in `.litellm.env` ab (nicht im Git).
+
+```python
+from openai import OpenAI
+client = OpenAI(base_url="https://<IP>/v1", api_key="sk-...")
+client.embeddings.create(model="qwen3-embedding-8b", input=["Text"], dimensions=1024)
+```
+
+- Von außen offen sind nur `/v1/embeddings` und `/v1/models`, alles andere gibt 404. vLLM und LiteLLM hören nur auf 127.0.0.1.
+- Ein falscher Key gibt 400 („No connected db"), kein Key gibt 401. Mehrere Keys oder Limits bräuchten Postgres.
+- Der Key bleibt gleich, auch auf einem neuen Server, solange `.litellm.env` lokal existiert. Datei löschen und `gateway`
+  auf einem neuen Server starten erzeugt einen neuen. Die IP ändert sich nach `down` wahrscheinlich.
+- LiteLLM nie auf `latest` stellen: v1.107.0 wurde im Oktober 2026 manipuliert verteilt. Die Version steht fest in `server/config.sh`.
+
+## Eigene Texte einbetten
+
+Für große Mengen, geht direkt an vLLM. Eine JSONL-Zeile pro Text (`{"id": "d1", "text": "..."}`):
+
+```powershell
+.\gpu.ps1 embed -File texte.jsonl    # Ergebnis: results\texte.nvfp4-ds.sqlite
+```
+
+Außerdem: `status` (Server, Disks, Guthaben), `ssh`, `extend -Hours 2` (Notbremse neu stellen), `serve <variante>`,
+`tunnel` (vLLM direkt unter http://localhost:8000, Modellname `emb`).
+
+## Wenn der Server plötzlich weg ist
+
+Alle fertigen Vektoren liegen schon lokal in `results\`. `embed` sucht bei einem Abbruch selbst nach der Ursache,
+von Hand geht das mit `check`. Danach:
+
+```powershell
+.\gpu.ps1 resume                    # wartet auf eine freie Karte, startet, stellt die Notbremse neu
+.\gpu.ps1 embed -File texte.jsonl   # macht dort weiter, wo es aufgehört hat
+.\gpu.ps1 serve                     # nur für die API: LiteLLM und Caddy starten von selbst, vLLM nicht
+```
+
+| Zustand | Ursache |
+|---|---|
+| Server `stopped`, Notbremse noch nicht fällig | UpCloud hat die Spot-GPU zurückgeholt |
+| Server `stopped`, Notbremse fällig | Notbremse |
+| Server `started`, SSH geht, vLLM beendet | vLLM ist abgestürzt, `check` zeigt das Log |
+| Server `started`, SSH geht, `nvidia-smi` nicht | GPU- oder Treiberfehler |
+| Server `started`, SSH geht nicht | Betriebssystem hängt oder Netzproblem |
+
+## Varianten
+
+| Name | Was | Quelle |
+|---|---|---|
+| `bf16` | Original, Referenz | Qwen/Qwen3-Embedding-8B |
+| `fp8` | 8 Bit, erzeugt vLLM beim Laden aus dem Original | wie oben |
+| `nvfp4-ds` | **Standard.** 4 Bit, auf der RTX PRO 6000 mit genau dieser vLLM-Version gemessen | HangGlidersRule/Darkstar-…-NVFP4 |
+| `nvfp4` | 4 Bit, auf Deutsch getestet, aber auf einer RTX PRO 4000 | excpt/Qwen3-Embedding-8B-NVFP4 |
+
+Versionen und Revisionen stehen fest in `server/config.sh`. Mehr als Original und Darkstar vergleichen, per `.\gpu.ps1 ssh`:
+`STABLE=1 /opt/stack/server/bench.sh bf16 fp8 nvfp4 nvfp4-ds`
+
+## Gut zu wissen
+
+- **Notbremse:** Der Server fährt nach Ablauf herunter. Die GPU kostet dann nichts mehr, Disk und IPv4 schon.
+  Ganz weg ist alles erst nach `down`.
+- **Fragen und Dokumente:** Fragen brauchen das Präfix
+  `Instruct: Given a web search query, retrieve relevant passages that answer the query\nQuery:`, Dokumente keins.
+- **Tokenizer:** Der im `nvfp4`-Repo schneidet bei 1024 Token ab. `serve.sh` nimmt dort deshalb den vom Original.
+- **Index:** Fragen und Dokumente mit derselben Variante einbetten. Alles läuft im stabilen Modus, damit Vektoren
+  nach einem Neustart gleich bleiben.
+- **Textlänge:** höchstens 28.672 Token pro Text.
+- **4-Bit-Kontrolle:** `serve` bricht ab, wenn vLLM auf einen langsamen oder nur halb quantisierten Rechenkern ausweicht.
+- **Eigene Testdaten:** Format steht oben in `prepare_data.py`. Einfach als weiteren Ordner unter `data\` ablegen.

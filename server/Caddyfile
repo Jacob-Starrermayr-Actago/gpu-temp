@@ -1,0 +1,21 @@
+{
+	default_sni {$PUBLIC_IP}
+}
+
+https://{$PUBLIC_IP} {
+	tls {
+		issuer acme {
+			profile shortlived
+		}
+	}
+	request_body {
+		max_size 20MB
+	}
+	@api path /v1/embeddings /v1/models
+	handle @api {
+		reverse_proxy 127.0.0.1:4000
+	}
+	handle {
+		respond 404
+	}
+}

@@ -1,0 +1,210 @@
+# Steuert den GPU-Server bei UpCloud. Beispiele stehen in der README.
+param(
+    [Parameter(Mandatory, Position = 0)]
+    [ValidateSet('start', 'up', 'setup', 'bench', 'serve', 'gateway', 'embed', 'check', 'resume', 'tunnel', 'ssh', 'extend', 'status', 'down')]
+    [string]$Command,
+    [Parameter(Position = 1)]
+    [ValidateSet('bf16', 'fp8', 'nvfp4', 'nvfp4-ds')]
+    [string]$Variant = 'nvfp4-ds',
+    [string]$File,
+    [switch]$OnDemand,
+    [int]$Hours = 4
+)
+$ErrorActionPreference = 'Stop'
+$Name = 'gpu1'
+$Zone = 'fi-hel2'
+$Template = 'Ubuntu Server 24.04 LTS (with NVIDIA drivers & CUDA)'
+$DiskGB = 100
+$Key = "$HOME\.ssh\id_ed25519"
+$KnownHosts = "$PSScriptRoot\.known_hosts"
+$DeadlineFile = "$PSScriptRoot\.deadline"
+$KeyFile = "$PSScriptRoot\.litellm.env"
+$SshOpts = @('-i', $Key, '-o', 'StrictHostKeyChecking=accept-new', '-o', "UserKnownHostsFile=$KnownHosts",
+    '-o', 'ConnectTimeout=10', '-o', 'ServerAliveInterval=30')
+
+$Upctl = (Get-Command upctl -ErrorAction SilentlyContinue).Source
+if (-not $Upctl) { $Upctl = "$env:LOCALAPPDATA\Programs\upctl\upctl.exe" }
+
+function Invoke-Upctl {
+    & $Upctl @args
+    if ($LASTEXITCODE -ne 0) { throw "upctl $($args -join ' ') ist fehlgeschlagen" }
+}
+
+function Get-GpuServer {
+    $list = (Invoke-Upctl server list -o json | Out-String | ConvertFrom-Json).servers
+    $list | Where-Object { $_.title -eq $Name } | Select-Object -First 1
+}
+
+function Get-ServerIp($server) {
+    $detail = Invoke-Upctl server show $server.uuid -o json | Out-String | ConvertFrom-Json
+    $ip = $detail.networking.interfaces | Where-Object { $_.type -eq 'public' } |
+        ForEach-Object { $_.ip_addresses } | Where-Object { $_.family -eq 'IPv4' } | Select-Object -First 1
+    if (-not $ip) { throw 'Keine oeffentliche IPv4 gefunden' }
+    $ip.address
+}
+
+function Get-PublicIp {
+    $server = Get-GpuServer
+    if (-not $server) { throw "Server $Name existiert nicht. Erst: .\gpu.ps1 up" }
+    if ($server.state -ne 'started') { throw "Server $Name ist '$($server.state)'. Ursache: .\gpu.ps1 check, weiter: .\gpu.ps1 resume" }
+    Get-ServerIp $server
+}
+
+function Invoke-Remote([string]$Ip, [string]$Script) {
+    & ssh @SshOpts "root@$Ip" $Script
+    if ($LASTEXITCODE -eq 255) { throw 'Verbindung zum Server verloren. Ursache: .\gpu.ps1 check' }
+    if ($LASTEXITCODE -ne 0) { throw "Befehl auf dem Server fehlgeschlagen: $Script" }
+}
+
+# Merkt sich lokal, wann die Notbremse greift. So laesst sie sich von einer Spot-Rueckholung unterscheiden.
+function Save-Deadline { (Get-Date).AddHours($Hours).ToString('o') | Out-File $DeadlineFile -Encoding ascii }
+
+function Show-Check {
+    $sshOk = $false
+    foreach ($try in 1..9) {
+        $server = Get-GpuServer
+        if (-not $server) { 'ERGEBNIS: Der Server existiert nicht (mehr).'; return }
+        if ($server.state -eq 'stopped') { break }
+        if ($server.state -eq 'started') {
+            $ip = Get-ServerIp $server
+            & ssh @SshOpts -o BatchMode=yes "root@$ip" 'true'
+            if ($LASTEXITCODE -eq 0) { $sshOk = $true; break }
+        }
+        # Beim Herunterfahren meldet die API kurz noch den alten Zustand, deshalb bis zu 90 Sekunden warten.
+        "Server ist '$($server.state)', aber nicht erreichbar. Pruefe weiter ($try/9) ..."
+        Start-Sleep -Seconds 10
+    }
+    if ($sshOk) { Invoke-Remote $ip '/opt/stack/server/check.sh'; return }
+    if ($server.state -ne 'stopped') {
+        "URSACHE: Server ist laut UpCloud '$($server.state)', reagiert aber nicht. Das ist keine Spot-Rueckholung,"
+        'sondern ein haengendes Betriebssystem oder ein Netzproblem.'
+        "NAECHSTER SCHRITT: upctl server restart $Name --stop-type hard"
+        return
+    }
+    $deadline = if (Test-Path $DeadlineFile) { [datetime](Get-Content $DeadlineFile -TotalCount 1) }
+    if ($deadline -and (Get-Date) -ge $deadline) {
+        "URSACHE: Server ist aus, wahrscheinlich durch die Notbremse (war gestellt auf $($deadline.ToString('dd.MM. HH:mm')))."
+    } elseif ($server.plan -like '*SPOT*') {
+        'URSACHE: Server ist aus, und die Notbremse war noch nicht faellig. UpCloud hat die Spot-GPU zurueckgeholt,'
+        'ausser jemand hat den Server selbst gestoppt.'
+    } else {
+        'URSACHE: Server ist aus, obwohl er kein Spot ist und die Notbremse noch nicht faellig war. Im UpCloud-Panel nachsehen.'
+    }
+    'Die Disk ist noch da und kostet weiter.'
+    'NAECHSTER SCHRITT: .\gpu.ps1 resume, danach denselben Befehl nochmal starten'
+}
+
+switch ($Command) {
+    'start' {
+        # Alles in einem: mieten, einrichten, Darkstar starten, Zugang oeffnen. Kann bei Abbruch wiederholt werden.
+        $server = Get-GpuServer
+        if (-not $server) { & $PSCommandPath up -OnDemand:$OnDemand }
+        elseif ($server.state -ne 'started') { & $PSCommandPath resume -Hours $Hours }
+        & $PSCommandPath setup -Hours $Hours
+        & $PSCommandPath serve $Variant
+        & $PSCommandPath gateway
+    }
+    'up' {
+        if (Get-GpuServer) { throw "$Name laeuft oder existiert schon. Siehe: .\gpu.ps1 status" }
+        $plan = if ($OnDemand) { 'GPU-16xCPU-80GB-1xRTXPRO6000' } else { 'GPU-SPOT-16xCPU-80GB-1xRTXPRO6000' }
+        Remove-Item $KnownHosts, $DeadlineFile -ErrorAction SilentlyContinue
+        Invoke-Upctl server create --title $Name --hostname $Name --zone $Zone --plan $plan --os $Template `
+            --os-storage-size $DiskGB --ssh-keys "$Key.pub" --wait
+        "Laeuft. Weiter mit: .\gpu.ps1 setup"
+    }
+    'setup' {
+        if (-not (Test-Path "$PSScriptRoot\data\*\queries.jsonl")) {
+            & uv run --quiet "$PSScriptRoot\prepare_data.py"
+            if ($LASTEXITCODE -ne 0) { throw 'Testdaten konnten nicht geladen werden' }
+        }
+        $ip = Get-PublicIp
+        foreach ($try in 1..30) {
+            & ssh @SshOpts -o BatchMode=yes "root@$ip" 'mkdir -p /opt/stack'
+            if ($LASTEXITCODE -eq 0) { break }
+            if ($try -eq 30) { throw 'SSH nicht erreichbar' }
+            Start-Sleep -Seconds 5
+        }
+        & scp @SshOpts -q -r "$PSScriptRoot\server" "$PSScriptRoot\data" "root@${ip}:/opt/stack/"
+        if ($LASTEXITCODE -ne 0) { throw 'Kopieren fehlgeschlagen' }
+        Save-Deadline
+        Invoke-Remote $ip "chmod +x /opt/stack/server/*.sh && MAX_HOURS=$Hours /opt/stack/server/setup.sh"
+    }
+    'bench' {
+        $ip = Get-PublicIp
+        Invoke-Remote $ip 'STABLE=1 /opt/stack/server/bench.sh bf16 nvfp4-ds'
+        New-Item -ItemType Directory -Force "$PSScriptRoot\results" | Out-Null
+        $target = "$PSScriptRoot\results\report-$(Get-Date -Format yyyyMMdd-HHmm).md"
+        & scp @SshOpts -q "root@${ip}:/opt/stack/server/out/report.md" $target
+        if ($LASTEXITCODE -ne 0) { throw 'Bericht konnte nicht geholt werden' }
+        "Bericht: $target"
+    }
+    'serve' { Invoke-Remote (Get-PublicIp) "STABLE=1 /opt/stack/server/serve.sh $Variant" }
+    'gateway' {
+        $ip = Get-PublicIp
+        if (Test-Path $KeyFile) {  # vorhandenen Key weiterverwenden, auch auf einem neuen Server
+            & scp @SshOpts -q $KeyFile "root@${ip}:/opt/stack/server/litellm.env"
+            if ($LASTEXITCODE -ne 0) { throw 'Key konnte nicht uebertragen werden' }
+        }
+        Invoke-Remote $ip "PUBLIC_IP=$ip /opt/stack/server/gateway.sh"
+        & scp @SshOpts -q "root@${ip}:/opt/stack/server/litellm.env" $KeyFile
+        if ($LASTEXITCODE -ne 0) { throw 'Key konnte nicht geholt werden' }
+        "API-Key steht in $KeyFile (LITELLM_MASTER_KEY), Modellname: qwen3-embedding-8b"
+    }
+    'embed' {
+        if (-not $File -or -not (Test-Path $File)) { throw 'Datei fehlt: .\gpu.ps1 embed -File texte.jsonl' }
+        $ip = Get-PublicIp
+        Invoke-Remote $ip "STABLE=1 /opt/stack/server/serve.sh $Variant"
+        $tunnel = Start-Process ssh -PassThru -WindowStyle Hidden -ArgumentList ($SshOpts +
+            @('-o', 'BatchMode=yes', '-o', 'ExitOnForwardFailure=yes', '-N', '-L', '18000:127.0.0.1:8000', "root@$ip"))
+        try {
+            & uv run --quiet "$PSScriptRoot\embed.py" $File --variant $Variant --port 18000
+            $code = $LASTEXITCODE
+        } finally { Stop-Process -Id $tunnel.Id -ErrorAction SilentlyContinue }
+        if ($code -eq 2) { ''; 'Suche die Ursache ...'; Show-Check }
+        if ($code -ne 0) { exit $code }
+    }
+    'check' { Show-Check }
+    'resume' {
+        while ($true) {
+            $server = Get-GpuServer
+            if (-not $server) { throw "Server $Name existiert nicht. Erst: .\gpu.ps1 up" }
+            if ($server.state -eq 'started') { break }
+            if ($server.state -eq 'stopped') {
+                & $Upctl server start $Name
+                if ($LASTEXITCODE -ne 0) {
+                    'Start hat nicht geklappt, vermutlich gerade keine Karte frei. Neuer Versuch in 2 Minuten (Strg+C bricht ab)'
+                    Start-Sleep -Seconds 120
+                    continue
+                }
+            }
+            Start-Sleep -Seconds 10  # "start" kehrt sofort zurueck, hier auf den Zustand "started" warten
+        }
+        $ip = Get-PublicIp
+        foreach ($try in 1..30) {
+            & ssh @SshOpts -o BatchMode=yes "root@$ip" "shutdown -c; shutdown -h +$($Hours * 60)"
+            if ($LASTEXITCODE -eq 0) { break }
+            if ($try -eq 30) { throw 'SSH nicht erreichbar' }
+            Start-Sleep -Seconds 5
+        }
+        Save-Deadline
+        "Laeuft wieder, Notbremse in $Hours Stunden. Jetzt den abgebrochenen Befehl nochmal starten."
+    }
+    'tunnel' {
+        $ip = Get-PublicIp
+        'API unter http://localhost:8000/v1/embeddings (Strg+C beendet)'
+        & ssh @SshOpts -N -L 8000:127.0.0.1:8000 "root@$ip"
+    }
+    'ssh' { & ssh @SshOpts "root@$(Get-PublicIp)" }
+    'extend' { Invoke-Remote (Get-PublicIp) "shutdown -c; shutdown -h +$($Hours * 60)"; Save-Deadline }
+    'status' {
+        Invoke-Upctl server list
+        Invoke-Upctl storage list
+        Invoke-Upctl account show
+    }
+    'down' {
+        if (Get-GpuServer) { Invoke-Upctl server delete $Name --stop --delete-storages }
+        'Uebrig (sollte beides leer sein):'
+        Invoke-Upctl server list
+        Invoke-Upctl storage list
+    }
+}
