@@ -40,6 +40,9 @@ client = OpenAI(base_url="https://<IP>/v1", api_key="sk-...")
 client.embeddings.create(model="qwen3-embedding-8b", input=["Text"], dimensions=1024)
 ```
 
+- **Für Durchsatz immer `encoding_format: "base64"` mitschicken**, das OpenAI-Python-Paket macht das von selbst. Als Zahlen
+  ist ein Vektor rund 88 KB groß, als base64 22 KB, mit `dimensions: 1024` noch 5,5 KB. Bei Volllast sind das etwa 260, 65 und
+  16 Mbit/s, sonst bremst die Leitung statt der GPU. 64 Texte pro Anfrage und 16 Anfragen gleichzeitig reichen.
 - Von außen offen sind nur `/v1/embeddings` und `/v1/models`, alles andere gibt 404. vLLM und LiteLLM hören nur auf 127.0.0.1.
 - Ein falscher Key gibt 400 („No connected db"), kein Key gibt 401. Mehrere Keys oder Limits bräuchten Postgres.
 - Der Key bleibt gleich, auch auf einem neuen Server, solange `.litellm.env` lokal existiert. Datei löschen und `gateway`
@@ -142,5 +145,8 @@ Vergleich mit dem Original und den anderen, per `.\gpu.ps1 ssh`:
 - **Index:** Fragen und Dokumente mit derselben Variante einbetten. Alles läuft im stabilen Modus, damit Vektoren
   nach einem Neustart gleich bleiben.
 - **Textlänge:** höchstens 28.672 Token pro Text.
+- **Durchsatz:** Mit kurzen Texten (ca. 200 Token) schafft die Karte rund 75.000 Token/s bei 96 % Auslastung und 576 W, mehr geht
+  nicht. Gemessen am 23.12.2026: größere Batches (16384, 32768), mehr Renderer und der nicht stabile Modus bringen nichts oder
+  kosten bis zu 5 %. 32768 mit 8 Renderern und der nicht stabile Modus verändern dazu die Vektoren.
 - **4-Bit-Kontrolle:** `serve` bricht ab, wenn vLLM auf einen langsamen oder nur halb quantisierten Rechenkern ausweicht.
 - **Eigene Testdaten:** Format steht oben in `prepare_data.py`. Einfach als weiteren Ordner unter `data\` ablegen.
