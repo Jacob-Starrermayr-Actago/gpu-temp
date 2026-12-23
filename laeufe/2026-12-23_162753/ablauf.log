@@ -1,0 +1,60 @@
+2026-12-23T16:23:30+01:00 gpu1 gpu-stack[1718]: === setup.sh
+2026-12-23T16:23:30+01:00 gpu1 gpu-stack[1718]: Shutdown scheduled for Wed 2026-12-23 20:23:30 CET, use 'shutdown -c' to cancel.
+2026-12-23T16:23:30+01:00 gpu1 gpu-stack[1718]: NVIDIA RTX PRO 6000 Blackwell Server Edition, 97887 MiB, 595.112.07
+2026-12-23T16:23:33+01:00 gpu1 gpu-stack[1718]: Lade Images und Darkstar parallel (zusammen ca. 15 GB) ...
+2026-12-23T16:23:33+01:00 gpu1 gpu-stack[1718]: Lade Modell nvfp4-ds ...
+2026-12-23T16:24:32+01:00 gpu1 gpu-stack[1718]: docker.io/library/caddy:2.11.9@sha256:ba5419d52b77fc3e52d78418342ed27f009d9d36dbae790d12a5dfbbde1b4ab7
+2026-12-23T16:24:37+01:00 gpu1 gpu-stack[1718]: ghcr.io/berriai/litellm:v1.108.33@sha256:3cb4df70b7ef8029c6b8cbf7421b11b96e4eee9636bb8e49bdf47f4737eef35c
+2026-12-23T16:25:30+01:00 gpu1 gpu-stack[1718]: docker.io/vllm/vllm-openai:v0.32.0@sha256:befccf0e7e4089aa23926bb6f887a85c0d46c2a99e6de5c5ffdf5cb7957c5b34
+2026-12-23T16:25:30+01:00 gpu1 gpu-stack[1718]: GPU im Container:
+2026-12-23T16:25:50+01:00 gpu1 gpu-stack[1718]: GPU 0: NVIDIA RTX PRO 6000 Blackwell Server Edition (UUID: GPU-670f9e29-183b-91be-ded6-aa2e61aab56e)
+2026-12-23T16:25:50+01:00 gpu1 gpu-stack[1718]: 5.2G        /opt/models/nvfp4-ds
+2026-12-23T16:25:50+01:00 gpu1 gpu-stack[1718]: Messwerte (kommen alle 10 s dazu):
+2026-12-23T16:25:50+01:00 gpu1 gpu-stack[1718]: zeit,load1,ram_mb,disk_frei_gb,utilization.gpu,utilization.memory,memory.used,temperature.gpu,power.draw,clocks.sm,clocks_event_reasons.active,ecc.errors.uncorrected.volatile.total
+2026-12-23T16:25:50+01:00 gpu1 gpu-stack[1718]: 2026-12-23T16:25:41+01:00,2.80,2296,43,0, 0, 0, 28, 36.10, 180, 0x0000000000000000, 0
+2026-12-23T16:25:50+01:00 gpu1 gpu-stack[1718]: SETUP FERTIG
+2026-12-23T16:25:53+01:00 gpu1 gpu-stack[3170]: === serve.sh nvfp4-ds
+2026-12-23T16:25:53+01:00 gpu1 gpu-stack[3170]: Starte nvfp4-ds ...
+2026-12-23T16:27:24+01:00 gpu1 gpu-stack[3170]: Model loading took 4.81 GiB
+2026-12-23T16:27:24+01:00 gpu1 gpu-stack[3170]: Using CutlassNvFp4LinearKernel for NVFP4 GEMM
+2026-12-23T16:27:24+01:00 gpu1 gpu-stack[3170]: nvfp4-ds bereit
+2026-12-23T16:27:26+01:00 gpu1 gpu-stack[4240]: === gateway.sh
+2026-12-23T16:27:26+01:00 gpu1 gpu-stack[4240]: Warte auf Zertifikat und LiteLLM ...
+2026-12-23T16:27:39+01:00 gpu1 gpu-stack[4240]:   ok      mit Key erreichbar
+2026-12-23T16:27:39+01:00 gpu1 gpu-stack[4240]:   ok      ohne Key gesperrt
+2026-12-23T16:27:39+01:00 gpu1 gpu-stack[4240]:   ok      andere Pfade gesperrt
+2026-12-23T16:27:39+01:00 gpu1 gpu-stack[4240]: Gateway laeuft: https://<IP-1>/v1
+2026-12-23T16:29:49+01:00 gpu1 gpu-stack[5242]: === bench.sh bf16 nvfp4-ds
+2026-12-23T16:29:49+01:00 gpu1 gpu-stack[5242]: Lade Modell bf16 ...
+2026-12-23T16:29:50+01:00 gpu1 gpu-stack[5242]: Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-12-23T16:31:31+01:00 gpu1 gpu-stack[5834]: === bench.sh nvfp4-ds
+2026-12-23T16:31:31+01:00 gpu1 gpu-stack[5834]: nvfp4-ds laeuft schon
+2026-12-23T16:31:48+01:00 gpu1 gpu-stack[5834]:   germandpr: 2876 Dokumente, 1093516 Token in 15.6s
+2026-12-23T16:31:54+01:00 gpu1 gpu-stack[5834]:   germanquad: 474 Dokumente, 269180 Token in 4.0s
+2026-12-23T16:32:06+01:00 gpu1 gpu-stack[5834]:   Tempo: {"kurz": {"tok_s": 70210.16068761492, "tok_pro_text": 380.221140472879}, "lang": {"tok_s": 59690.75011656801, "tok_pro_text": 3179.53}, "anfrage_ms_p50": 13.792947999945682}
+2026-12-23T16:32:06+01:00 gpu1 gpu-stack[5834]: bf16 fehlt, ohne Referenz kein Vergleich
+2026-12-23T16:32:29+01:00 gpu1 gpu-stack[6262]: === bench.sh nvfp4-ds
+2026-12-23T16:32:29+01:00 gpu1 gpu-stack[6262]: nvfp4-ds: schon fertig
+2026-12-23T16:32:29+01:00 gpu1 gpu-stack[6262]: # Vergleich Qwen3-Embedding-8B
+2026-12-23T16:32:29+01:00 gpu1 gpu-stack[6262]: Prozentwerte, ohne Vergleich zum Original (bf16).
+2026-12-23T16:32:29+01:00 gpu1 gpu-stack[6262]: ## germandpr, 4096 Dimensionen (1025 Fragen, 2876 Dokumente)
+2026-12-23T16:32:29+01:00 gpu1 gpu-stack[6262]: | Variante | nDCG@10 | Differenz | Platz 1 | Top 10 | Kosinus zu bf16 (Mittel / schlechteste 1 %) | Fragen gegen bf16-Index |
+2026-12-23T16:32:29+01:00 gpu1 gpu-stack[6262]: |---|---|---|---|---|---|---|
+2026-12-23T16:32:29+01:00 gpu1 gpu-stack[6262]: | nvfp4-ds | 83.19 | - | 64.9 | 98.9 | - | - |
+2026-12-23T16:32:29+01:00 gpu1 gpu-stack[6262]: ## germandpr, 1024 Dimensionen (1025 Fragen, 2876 Dokumente)
+2026-12-23T16:32:29+01:00 gpu1 gpu-stack[6262]: | Variante | nDCG@10 | Differenz | Platz 1 | Top 10 | Kosinus zu bf16 (Mittel / schlechteste 1 %) | Fragen gegen bf16-Index |
+2026-12-23T16:32:29+01:00 gpu1 gpu-stack[6262]: |---|---|---|---|---|---|---|
+2026-12-23T16:32:29+01:00 gpu1 gpu-stack[6262]: | nvfp4-ds | 82.58 | - | 64.1 | 98.4 | - | - |
+2026-12-23T16:32:29+01:00 gpu1 gpu-stack[6262]: ## germanquad, 4096 Dimensionen (2204 Fragen, 474 Dokumente)
+2026-12-23T16:32:29+01:00 gpu1 gpu-stack[6262]: | Variante | nDCG@10 | Differenz | Platz 1 | Top 10 | Kosinus zu bf16 (Mittel / schlechteste 1 %) | Fragen gegen bf16-Index |
+2026-12-23T16:32:29+01:00 gpu1 gpu-stack[6262]: |---|---|---|---|---|---|---|
+2026-12-23T16:32:29+01:00 gpu1 gpu-stack[6262]: | nvfp4-ds | 96.97 | - | 93.6 | 99.7 | - | - |
+2026-12-23T16:32:29+01:00 gpu1 gpu-stack[6262]: ## germanquad, 1024 Dimensionen (2204 Fragen, 474 Dokumente)
+2026-12-23T16:32:29+01:00 gpu1 gpu-stack[6262]: | Variante | nDCG@10 | Differenz | Platz 1 | Top 10 | Kosinus zu bf16 (Mittel / schlechteste 1 %) | Fragen gegen bf16-Index |
+2026-12-23T16:32:29+01:00 gpu1 gpu-stack[6262]: |---|---|---|---|---|---|---|
+2026-12-23T16:32:29+01:00 gpu1 gpu-stack[6262]: | nvfp4-ds | 96.74 | - | 93.1 | 99.6 | - | - |
+2026-12-23T16:32:29+01:00 gpu1 gpu-stack[6262]: ## Tempo
+2026-12-23T16:32:29+01:00 gpu1 gpu-stack[6262]: Kurz = ca. 380 Token pro Text, lang = ca. 3180.
+2026-12-23T16:32:29+01:00 gpu1 gpu-stack[6262]: | Variante | Token/s kurz | Token/s lang | Einzelanfrage |
+2026-12-23T16:32:29+01:00 gpu1 gpu-stack[6262]: |---|---|---|---|
+2026-12-23T16:32:29+01:00 gpu1 gpu-stack[6262]: | nvfp4-ds | 70,210  | 59,691  | 13.8 ms |
