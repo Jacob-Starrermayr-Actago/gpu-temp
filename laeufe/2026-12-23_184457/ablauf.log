@@ -1,0 +1,6 @@
+2026-12-23T18:46:45+01:00 gpu1 gpu-stack[82461]: === muse.sh
+2026-12-23T18:46:53+01:00 gpu1 gpu-stack[82461]: Starte Muse ...
+2026-12-23T18:49:18+01:00 gpu1 gpu-stack[82461]: GPU KV cache size: 567,007 tokens
+2026-12-23T18:49:18+01:00 gpu1 gpu-stack[82461]: Maximum concurrency for 566,784 tokens per request: 1.00x
+2026-12-23T18:49:18+01:00 gpu1 gpu-stack[82461]: Model loading took 18.46 GiB
+2026-12-23T18:49:18+01:00 gpu1 gpu-stack[82461]: Muse bereit
