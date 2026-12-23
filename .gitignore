@@ -1,6 +1,8 @@
 /data/
 /results/
 /logs/
+/ssh-keys/
+.authorized_keys
 .known_hosts
 __pycache__/
 .deadline

@@ -44,6 +44,15 @@ client.embeddings.create(model="qwen3-embedding-8b", input=["Text"], dimensions=
   auf einem neuen Server starten erzeugt einen neuen. Die IP ändert sich nach `down` wahrscheinlich.
 - LiteLLM nie auf `latest` stellen: v1.107.0 wurde im Oktober 2026 manipuliert verteilt. Die Version steht fest in `server/config.sh`.
 
+## Zugänge per SSH
+
+Auf den Server dürfen der eigene Schlüssel (`~\.ssh\id_ed25519`) und jeder öffentliche Schlüssel in `ssh-keys\`, eine
+`.pub`-Datei pro Person. Der Ordner ist nicht im Git. `up` und `setup` übertragen ihn. Kommt später jemand dazu oder fällt weg:
+Datei ablegen oder löschen, dann `.\gpu.ps1 setup`. Achtung, das stellt auch die Notbremse neu.
+
+Anmelden: `ssh root@<IP>`. Das ist voller Root-Zugang. Einen anderen Schlüssel für `gpu.ps1` nimmt man mit
+`$env:GPU_SSH_KEY = "<Pfad>"`.
+
 ## Eigene Texte einbetten
 
 Für große Mengen, geht direkt an vLLM. Eine JSONL-Zeile pro Text (`{"id": "d1", "text": "..."}`):

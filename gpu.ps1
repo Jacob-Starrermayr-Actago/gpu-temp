@@ -16,7 +16,7 @@ $Name = 'gpu1'
 $Zone = 'fi-hel2'
 $Template = 'Ubuntu Server 24.04 LTS (with NVIDIA drivers & CUDA)'
 $DiskGB = 100
-$Key = "$HOME\.ssh\id_ed25519"
+$Key = if ($env:GPU_SSH_KEY) { $env:GPU_SSH_KEY } else { "$HOME\.ssh\id_ed25519" }
 $KnownHosts = "$PSScriptRoot\.known_hosts"
 $DeadlineFile = "$PSScriptRoot\.deadline"
 $KeyFile = "$PSScriptRoot\.litellm.env"
@@ -60,6 +60,18 @@ function Get-PublicIp {
     if (-not $server) { throw "Server $Name existiert nicht. Erst: .\gpu.ps1 up" }
     if ($server.state -ne 'started') { throw "Server $Name ist '$($server.state)'. Ursache: .\gpu.ps1 check, weiter: .\gpu.ps1 resume" }
     Get-ServerIp $server
+}
+
+# Alle, die auf den Server duerfen: der eigene Schluessel und jede Datei in ssh-keys\ (z. B. ssh-keys\JAST.pub).
+function Get-SshKeys {
+    $files = @("$Key.pub") + @(Get-ChildItem "$PSScriptRoot\ssh-keys\*.pub" -ErrorAction SilentlyContinue | ForEach-Object { $_.FullName })
+    $lines = foreach ($f in $files) {
+        foreach ($line in (Get-Content $f | Where-Object { $_.Trim() })) {
+            if ($line -notmatch '^(ssh-ed25519|ssh-rsa|ecdsa-\S+|sk-\S+) AAAA') { throw "$f ist kein oeffentlicher SSH-Schluessel" }
+            $line.Trim()
+        }
+    }
+    $lines | Select-Object -Unique
 }
 
 function Invoke-Remote([string]$Ip, [string]$Script) {
@@ -191,9 +203,10 @@ switch ($Command) {
         if (Get-GpuServer) { throw "$Name laeuft oder existiert schon. Siehe: .\gpu.ps1 status" }
         "PRs mit Logs gehen an: $(Get-LogRepo)"  # vor dem Mieten, damit eine fehlende GitHub-Anmeldung nichts kostet
         $plan = if ($OnDemand) { 'GPU-16xCPU-80GB-1xRTXPRO6000' } else { 'GPU-SPOT-16xCPU-80GB-1xRTXPRO6000' }
+        $keyArgs = Get-SshKeys | ForEach-Object { '--ssh-keys', (($_ -split '\s+')[0..1] -join ' ') }
         Remove-Item $KnownHosts, $DeadlineFile -ErrorAction SilentlyContinue
         Invoke-Upctl server create --title $Name --hostname $Name --zone $Zone --plan $plan --os $Template `
-            --os-storage-size $DiskGB --ssh-keys "$Key.pub" --wait
+            --os-storage-size $DiskGB @keyArgs --wait
         "Laeuft. Weiter mit: .\gpu.ps1 setup"
     }
     'setup' {
@@ -210,6 +223,13 @@ switch ($Command) {
         }
         & scp @SshOpts -q -r "$PSScriptRoot\server" "$PSScriptRoot\data" "root@${ip}:/opt/stack/"
         if ($LASTEXITCODE -ne 0) { throw 'Kopieren fehlgeschlagen' }
+        # Zugaenge abgleichen: neue Dateien in ssh-keys\ kommen dazu, geloeschte verlieren den Zugang.
+        $keysFile = "$PSScriptRoot\.authorized_keys"
+        [IO.File]::WriteAllText($keysFile, ((Get-SshKeys) -join "`n") + "`n")
+        & scp @SshOpts -q $keysFile "root@${ip}:/opt/stack/authorized_keys"
+        if ($LASTEXITCODE -ne 0) { throw 'SSH-Schluessel konnten nicht uebertragen werden' }
+        Remove-Item $keysFile
+        Invoke-Remote $ip 'install -m 600 /opt/stack/authorized_keys /root/.ssh/authorized_keys'
         Save-Deadline
         Invoke-Remote $ip "chmod +x /opt/stack/server/*.sh /opt/stack/server/*.py && MAX_HOURS=$Hours /opt/stack/server/setup.sh"
     }
