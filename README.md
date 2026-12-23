@@ -9,6 +9,7 @@ Mietet eine RTX PRO 6000 bei UpCloud und startet Qwen3-Embedding-8B in 4 Bit (Da
 
 Windows mit PowerShell, [uv](https://docs.astral.sh/uv/), ein SSH-Key unter `~\.ssh\id_ed25519` und
 [upctl](https://upcloudltd.github.io/upcloud-cli/latest/), angemeldet mit `upctl account login --with-token`.
+Für die PRs mit den Logs außerdem [gh](https://cli.github.com/), angemeldet mit `gh auth login`.
 
 ## Ablauf
 
@@ -90,6 +91,20 @@ Deshalb holen `bench`, `embed` und `down` die Logs vorher nach `logs\<Zeit>\`, j
 
 Auf dem eigenen Rechner: `logs\gpu-ps1.log` (jeder Befehl mit Zeit und Fehler) und `results\<datei>.<variante>.log` zu jedem `embed`.
 Eingebettete Texte und der API-Key werden nicht geloggt.
+
+### Automatischer PR nach jedem Lauf
+
+Kommt 5 Minuten lang keine Anfrage bei vLLM an, entsteht hier im Repo ein PR mit Zeitraum, Kennzahlen und den Logs seit
+dem letzten PR, abgelegt unter `laeufe/<Zeit>/`. Das gilt für API, `embed` und `bench`. `down` nimmt den letzten Lauf auch
+ohne die 5 Minuten mit.
+
+- Den PR erstellt der eigene Rechner, auf dem Server liegt kein GitHub-Zugang. Dafür läuft `.\gpu.ps1 watch` unsichtbar im
+  Hintergrund, gestartet von `serve`, `embed`, `bench` und `resume`. Es endet von selbst, wenn der Server aus ist.
+- War der Rechner aus, kommen die PRs beim nächsten `serve`, `embed`, `bench`, `watch` oder `down` nach.
+- Das Repo ist öffentlich: IPs, Mailadressen, Keys und in Fehlern zitierte Texte werden vorher ersetzt (`<IP-1>`, `<MAIL>`,
+  `<KEY>`, `<TEXT>`). `alles.log` mit den SSH-Logins bleibt lokal.
+
+### Server schon aus
 
 Ist der Server schon aus, kommt `down` nicht an die Logs und löscht nichts. Dann entweder erst `resume` oder `down -Force`.
 

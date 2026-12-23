@@ -1,7 +1,7 @@
 # Steuert den GPU-Server bei UpCloud. Beispiele stehen in der README.
 param(
     [Parameter(Mandatory, Position = 0)]
-    [ValidateSet('start', 'up', 'setup', 'bench', 'serve', 'gateway', 'embed', 'check', 'logs', 'resume', 'tunnel', 'ssh', 'extend', 'status', 'down')]
+    [ValidateSet('start', 'up', 'setup', 'bench', 'serve', 'gateway', 'embed', 'check', 'logs', 'watch', 'resume', 'tunnel', 'ssh', 'extend', 'status', 'down')]
     [string]$Command,
     [Parameter(Position = 1)]
     [ValidateSet('bf16', 'fp8', 'nvfp4', 'nvfp4-ds')]
@@ -20,6 +20,7 @@ $Key = "$HOME\.ssh\id_ed25519"
 $KnownHosts = "$PSScriptRoot\.known_hosts"
 $DeadlineFile = "$PSScriptRoot\.deadline"
 $KeyFile = "$PSScriptRoot\.litellm.env"
+$LogClone = "$PSScriptRoot\logs\repo"
 $SshOpts = @('-i', $Key, '-o', 'StrictHostKeyChecking=accept-new', '-o', "UserKnownHostsFile=$KnownHosts",
     '-o', 'ConnectTimeout=10', '-o', 'ServerAliveInterval=30')
 
@@ -29,7 +30,10 @@ if (-not $Upctl) { $Upctl = "$env:LOCALAPPDATA\Programs\upctl\upctl.exe" }
 # Protokoll auf diesem Rechner: wann welcher Befehl lief und woran er gescheitert ist.
 function Write-Event([string]$Text) {
     New-Item -ItemType Directory -Force "$PSScriptRoot\logs" | Out-Null
-    "$(Get-Date -Format 'yyyy-MM-ddTHH:mm:sszzz') $Command $Text" | Out-File "$PSScriptRoot\logs\gpu-ps1.log" -Append -Encoding utf8
+    $line = "$(Get-Date -Format 'yyyy-MM-ddTHH:mm:sszzz') $Command $Text"
+    foreach ($try in 1..10) {  # "watch" schreibt nebenher in dieselbe Datei
+        try { $line | Out-File "$PSScriptRoot\logs\gpu-ps1.log" -Append -Encoding utf8; return } catch { Start-Sleep -Milliseconds 100 }
+    }
 }
 trap { Write-Event "FEHLER: $_"; break }
 
@@ -80,6 +84,63 @@ function Save-Logs([string]$Ip) {
     "Logs: $target"
 }
 
+function Invoke-Tool([string]$Exe) {
+    & $Exe @args
+    if ($LASTEXITCODE -ne 0) { throw "$Exe $($args -join ' ') ist fehlgeschlagen" }
+}
+
+# Eigener Klon dieses Repos fuer die PRs, damit der Arbeitsordner unberuehrt bleibt. Liefert die Adresse des Repos.
+function Get-LogRepo {
+    $url = Invoke-Tool git -C $PSScriptRoot remote get-url origin
+    $user = Invoke-Tool gh api user | Out-String | ConvertFrom-Json  # scheitert hier, falls gh nicht angemeldet ist
+    if (-not (Test-Path "$LogClone\.git")) {
+        Invoke-Tool git clone -q --depth 1 -c core.autocrlf=false $url $LogClone
+        Invoke-Tool git -C $LogClone config user.name $user.login
+        Invoke-Tool git -C $LogClone config user.email "$($user.id)+$($user.login)@users.noreply.github.com"
+    }
+    $url
+}
+
+# Erstellt fuer jeden abgeschlossenen Lauf, der noch keinen hat, einen PR mit Bericht und Logs.
+# -Final nimmt auch den Lauf mit, nach dem noch keine 5 Minuten Ruhe war.
+function Send-Reports([switch]$Final) {
+    $lock = New-Object Threading.Mutex($false, 'gpu-temp-bericht')  # watch und down sollen nicht denselben Lauf melden
+    try { [void]$lock.WaitOne() } catch [Threading.AbandonedMutexException] { }
+    try {
+        $ip = Get-PublicIp
+        $flag = if ($Final) { '--final' }
+        while ($true) {
+            $line = & ssh @SshOpts -o BatchMode=yes "root@$ip" "/opt/stack/server/report.py $flag"
+            if ($LASTEXITCODE -ne 0) { throw 'Bericht konnte auf dem Server nicht erstellt werden' }
+            if (-not $line) { return }
+            $run = $line | Select-Object -Last 1 | ConvertFrom-Json
+            $repo = Get-LogRepo
+            $branch = "lauf-$($run.name)"
+            $url = Invoke-Tool gh pr list --repo $repo --head $branch --state all --json url --jq '.[].url'
+            if (-not $url) {
+                $target = "$LogClone\laeufe\$($run.name)"
+                Invoke-Tool git -C $LogClone fetch -q --depth 1 origin main
+                Invoke-Tool git -C $LogClone checkout -q -f -B $branch FETCH_HEAD
+                New-Item -ItemType Directory -Force $target | Out-Null
+                Invoke-Tool scp @SshOpts -q "root@${ip}:/opt/bericht.tar.gz" "$LogClone\.git\bericht.tar.gz"
+                Invoke-Tool "$env:SystemRoot\System32\tar.exe" -xzf "$LogClone\.git\bericht.tar.gz" -C $target
+                Invoke-Tool git -C $LogClone add laeufe
+                Invoke-Tool git -C $LogClone commit -q -m $run.titel
+                Invoke-Tool git -C $LogClone push -q -f origin $branch
+                $url = Invoke-Tool gh pr create --repo $repo --base main --head $branch --title $run.titel --body-file "$target\bericht.md"
+            }
+            Invoke-Remote $ip "/opt/stack/server/report.py --fertig $($run.bis)"
+            Write-Event "PR: $url"
+            "PR mit Logs: $url"
+        }
+    } finally { $lock.ReleaseMutex(); $lock.Dispose() }
+}
+
+# Startet "watch" unsichtbar im Hintergrund. Laeuft schon einer, beendet sich der neue von selbst.
+function Start-Watcher {
+    Start-Process powershell.exe -WindowStyle Hidden -ArgumentList '-NoProfile', '-File', "`"$PSCommandPath`"", 'watch'
+}
+
 function Show-Check {
     $sshOk = $false
     foreach ($try in 1..9) {
@@ -128,6 +189,7 @@ switch ($Command) {
     }
     'up' {
         if (Get-GpuServer) { throw "$Name laeuft oder existiert schon. Siehe: .\gpu.ps1 status" }
+        "PRs mit Logs gehen an: $(Get-LogRepo)"  # vor dem Mieten, damit eine fehlende GitHub-Anmeldung nichts kostet
         $plan = if ($OnDemand) { 'GPU-16xCPU-80GB-1xRTXPRO6000' } else { 'GPU-SPOT-16xCPU-80GB-1xRTXPRO6000' }
         Remove-Item $KnownHosts, $DeadlineFile -ErrorAction SilentlyContinue
         Invoke-Upctl server create --title $Name --hostname $Name --zone $Zone --plan $plan --os $Template `
@@ -149,10 +211,11 @@ switch ($Command) {
         & scp @SshOpts -q -r "$PSScriptRoot\server" "$PSScriptRoot\data" "root@${ip}:/opt/stack/"
         if ($LASTEXITCODE -ne 0) { throw 'Kopieren fehlgeschlagen' }
         Save-Deadline
-        Invoke-Remote $ip "chmod +x /opt/stack/server/*.sh && MAX_HOURS=$Hours /opt/stack/server/setup.sh"
+        Invoke-Remote $ip "chmod +x /opt/stack/server/*.sh /opt/stack/server/*.py && MAX_HOURS=$Hours /opt/stack/server/setup.sh"
     }
     'bench' {
         $ip = Get-PublicIp
+        Start-Watcher
         Invoke-Remote $ip 'STABLE=1 /opt/stack/server/bench.sh bf16 nvfp4-ds'
         New-Item -ItemType Directory -Force "$PSScriptRoot\results" | Out-Null
         $target = "$PSScriptRoot\results\report-$(Get-Date -Format yyyyMMdd-HHmm).md"
@@ -161,7 +224,10 @@ switch ($Command) {
         "Bericht: $target"
         try { Save-Logs $ip } catch { "Logs nicht geholt: $_" }
     }
-    'serve' { Invoke-Remote (Get-PublicIp) "STABLE=1 /opt/stack/server/serve.sh $Variant" }
+    'serve' {
+        Invoke-Remote (Get-PublicIp) "STABLE=1 /opt/stack/server/serve.sh $Variant"
+        Start-Watcher
+    }
     'gateway' {
         $ip = Get-PublicIp
         if (Test-Path $KeyFile) {  # vorhandenen Key weiterverwenden, auch auf einem neuen Server
@@ -177,6 +243,7 @@ switch ($Command) {
         if (-not $File -or -not (Test-Path $File)) { throw 'Datei fehlt: .\gpu.ps1 embed -File texte.jsonl' }
         $ip = Get-PublicIp
         Invoke-Remote $ip "STABLE=1 /opt/stack/server/serve.sh $Variant"
+        Start-Watcher
         $tunnel = Start-Process ssh -PassThru -WindowStyle Hidden -ArgumentList ($SshOpts +
             @('-o', 'BatchMode=yes', '-o', 'ExitOnForwardFailure=yes', '-N', '-L', '18000:127.0.0.1:8000', "root@$ip"))
         try {
@@ -189,6 +256,24 @@ switch ($Command) {
     }
     'check' { Show-Check }
     'logs' { Save-Logs (Get-PublicIp) }
+    'watch' {
+        # Schaut jede Minute, ob ein Lauf seit 5 Minuten vorbei ist, und endet, sobald der Server aus oder geloescht ist.
+        $single = New-Object Threading.Mutex($false, 'gpu-temp-watch')
+        try { if (-not $single.WaitOne(0)) { 'Laeuft schon.'; exit } } catch [Threading.AbandonedMutexException] { }
+        $last = ''
+        while ($true) {
+            try {
+                $server = Get-GpuServer
+                if (-not $server -or $server.state -eq 'stopped') { break }
+                if ($server.state -eq 'started') { Send-Reports }
+                $last = ''
+            } catch {
+                if ("$_" -ne $last) { Write-Event "FEHLER, neuer Versuch jede Minute: $_"; "$_" }  # denselben Fehler nur einmal melden
+                $last = "$_"
+            }
+            Start-Sleep -Seconds 60
+        }
+    }
     'resume' {
         while ($true) {
             $server = Get-GpuServer
@@ -212,6 +297,7 @@ switch ($Command) {
             Start-Sleep -Seconds 5
         }
         Save-Deadline
+        Start-Watcher
         "Laeuft wieder, Notbremse in $Hours Stunden. Jetzt den abgebrochenen Befehl nochmal starten."
     }
     'tunnel' {
@@ -232,6 +318,7 @@ switch ($Command) {
             try {
                 if ($server.state -ne 'started') { throw "Server ist '$($server.state)'." }
                 Save-Logs (Get-ServerIp $server)
+                try { Send-Reports -Final } catch { "Kein PR fuer den letzten Lauf, die Logs liegen aber lokal: $_" }
             } catch {
                 throw "NICHTS GELOESCHT, es kostet weiter. Die Logs liessen sich nicht holen: $_ Trotzdem loeschen: .\gpu.ps1 down -Force"
             }
