@@ -1,0 +1,428 @@
+2026-12-23T19:55:43+01:00 gpu1 f4d7a0a5a659[1123]: [85B blob data]
+2026-12-23T19:55:43+01:00 gpu1 f4d7a0a5a659[1123]: [85B blob data]
+2026-12-23T19:55:43+01:00 gpu1 f4d7a0a5a659[1123]: [85B blob data]
+2026-12-23T19:55:43+01:00 gpu1 f4d7a0a5a659[1123]: 
+2026-12-23T19:55:44+01:00 gpu1 f4d7a0a5a659[1123]: (EngineCore pid=192) INFO 12-23 18:55:44 [default_loader.py:581] Loading weights took 104.10 seconds
+2026-12-23T19:55:44+01:00 gpu1 f4d7a0a5a659[1123]: (EngineCore pid=192) INFO 12-23 18:55:44 [base.py:396] Using MoEPrepareAndFinalizeNoDPEPModular
+2026-12-23T19:55:44+01:00 gpu1 f4d7a0a5a659[1123]: (EngineCore pid=192) INFO 12-23 18:55:44 [utils.py:486] Backends selected for Qwen4ExpForConditionalGeneration (/models/qwen4):
+2026-12-23T19:55:44+01:00 gpu1 f4d7a0a5a659[1123]: (EngineCore pid=192) INFO 12-23 18:55:44 [utils.py:486]   layer     | count | backend                               | modules
+2026-12-23T19:55:44+01:00 gpu1 f4d7a0a5a659[1123]: (EngineCore pid=192) INFO 12-23 18:55:44 [utils.py:486]   attention |    27 | FLASH_ATTN                            | visual.blocks.[0-26].attn.attn
+2026-12-23T19:55:44+01:00 gpu1 f4d7a0a5a659[1123]: (EngineCore pid=192) INFO 12-23 18:55:44 [utils.py:486]   attention |    30 | GDN_ATTN                              | language_model.model.layers.[0-38 (30)].linear_attn
+2026-12-23T19:55:44+01:00 gpu1 f4d7a0a5a659[1123]: (EngineCore pid=192) INFO 12-23 18:55:44 [utils.py:486]   attention |     1 | PLE_SHORT_CONV_ATTN                   | language_model.model.layers.[1].ple
+2026-12-23T19:55:44+01:00 gpu1 f4d7a0a5a659[1123]: (EngineCore pid=192) INFO 12-23 18:55:44 [utils.py:486]   attention |    10 | QWEN4_EXP_QSA_TRITON [kv_cache=nvfp4] | language_model.model.layers.[3-39 (10)].self_attn
+2026-12-23T19:55:44+01:00 gpu1 f4d7a0a5a659[1123]: (EngineCore pid=192) INFO 12-23 18:55:44 [utils.py:486]   attention |    20 | QWEN4_EXP_QSA_INDEXER                 | language_model.model.layers.[3-39 (10)].self_attn.indexer.{raw_key_cache,compressed_key_cache}
+2026-12-23T19:55:44+01:00 gpu1 f4d7a0a5a659[1123]: (EngineCore pid=192) INFO 12-23 18:55:44 [utils.py:486]   linear    |   343 | unquantized [w=bfloat16]              | visual.merger.{linear_fc1,linear_fc2}, visual.blocks.[0-26].attn.{qkv,proj}, visual.blocks.[0-26].mlp.{linear_fc1,linear_fc2}, language_model.model.embed_tokens, language_model.model.layers.[0-38 (30)].linear_attn.conv1d, language_model.model.layers.[0-39].mlp.shared_expert_gate, language_model.model.layers.[0-39].attn_hyper_connection.{input_mix_weight_down_block_inject,input_mix_weight_up}, language_model.model.layers.[0-39].mlp_hyper_connection.{input_mix_weight_down_block_inject,input_mix_weight_up}, language_model.model.hyper_connection_mixer.{input_mix_weight_down,input_mix_weight_up}
+2026-12-23T19:55:44+01:00 gpu1 f4d7a0a5a659[1123]: (EngineCore pid=192) INFO 12-23 18:55:44 [utils.py:486]   linear    |   191 | CutlassFp8LinearKernel                | language_model.model.layers.[0-38 (30)].linear_attn.{in_proj_qkvz,in_proj_ba,out_proj}, language_model.model.layers.[0-39].mlp.shared_expert.{gate_up_proj,down_proj}, language_model.model.layers.[1].ple.kv_proj, language_model.model.layers.[3-39 (10)].self_attn.{qkv_proj,o_proj}
+2026-12-23T19:55:44+01:00 gpu1 f4d7a0a5a659[1123]: (EngineCore pid=192) INFO 12-23 18:55:44 [utils.py:486]   linear    |    40 | Qwen4ExpLowLatencyLinearMethod        | language_model.model.layers.[0-39].mlp.gate
+2026-12-23T19:55:44+01:00 gpu1 f4d7a0a5a659[1123]: (EngineCore pid=192) INFO 12-23 18:55:44 [utils.py:486]   linear    |     1 | Qwen4ExpPLEFp8EmbeddingMethod         | language_model.model.layers.[1].ple.ple_embedding.ngram_embedding
+2026-12-23T19:55:44+01:00 gpu1 f4d7a0a5a659[1123]: (EngineCore pid=192) INFO 12-23 18:55:44 [utils.py:486]   linear    |     1 | Qwen4ExpLowLatencyEmbeddingMethod     | language_model.lm_head
+2026-12-23T19:55:44+01:00 gpu1 f4d7a0a5a659[1123]: (EngineCore pid=192) INFO 12-23 18:55:44 [utils.py:486]   moe       |    40 | FlashInferExperts [w=nvfp4, a=nvfp4]  | language_model.model.layers.[0-39].mlp.experts.routed_experts
+2026-12-23T19:55:44+01:00 gpu1 f4d7a0a5a659[1123]: (EngineCore pid=192) INFO 12-23 18:55:44 [vllm.py:1779] Resolved Engram configuration: EngramConfig(cpu_offload=True, disk_offload=False, embedding_across_dp=False, dp_shared_memory=False, use_thp=False, peer_group_size=0, peer_group_transport='nvlink', peer_group_fetch='sync', peer_group_rdma_inflight=8, peer_group_thp_dir=None, peer_group_store=None)
+2026-12-23T19:55:44+01:00 gpu1 f4d7a0a5a659[1123]: (EngineCore pid=192) INFO 12-23 18:55:44 [vllm.py:996] Auto-enabling VLLM_USE_BREAKABLE_CUDAGRAPH=1. Set VLLM_USE_BREAKABLE_CUDAGRAPH=0 to opt out.
+2026-12-23T19:55:44+01:00 gpu1 f4d7a0a5a659[1123]: (EngineCore pid=192) INFO 12-23 18:55:44 [kernel.py:773] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['triton', 'native'], rotary_embedding=['vllm_c', 'native'], rotary_embedding_query_only=['vllm_c', 'native'])
+2026-12-23T19:55:44+01:00 gpu1 f4d7a0a5a659[1123]: (EngineCore pid=192) INFO 12-23 18:55:44 [compilation.py:427] Enabled custom fusions: norm_quant, act_quant
+2026-12-23T19:55:44+01:00 gpu1 f4d7a0a5a659[1123]: (EngineCore pid=192) INFO 12-23 18:55:44 [base_loader.py:150] Initializing model took 0.033555 seconds
+2026-12-23T19:55:44+01:00 gpu1 f4d7a0a5a659[1123]: (EngineCore pid=192) INFO 12-23 18:55:44 [weight_utils.py:785] Skipped 3/4 safetensors shard(s) holding no weights the model loads
+2026-12-23T19:55:44+01:00 gpu1 f4d7a0a5a659[1123]: (EngineCore pid=192) INFO 12-23 18:55:44 [weight_utils.py:1138] Filesystem type for checkpoints: EXT4. Checkpoint size: 0.85 GiB. Available RAM: 26.64 GiB.
+2026-12-23T19:55:44+01:00 gpu1 f4d7a0a5a659[1123]: (EngineCore pid=192) INFO 12-23 18:55:44 [weight_utils.py:1161] Auto-prefetch is disabled because the filesystem (EXT4) is not a recognized network FS (NFS/Lustre/WekaFS). If you want to force prefetching, start vLLM with --safetensors-load-strategy=prefetch.
+2026-12-23T19:55:44+01:00 gpu1 f4d7a0a5a659[1123]: [77B blob data]
+2026-12-23T19:55:46+01:00 gpu1 f4d7a0a5a659[1123]: [85B blob data]
+2026-12-23T19:55:46+01:00 gpu1 f4d7a0a5a659[1123]: [85B blob data]
+2026-12-23T19:55:46+01:00 gpu1 f4d7a0a5a659[1123]: 
+2026-12-23T19:55:46+01:00 gpu1 f4d7a0a5a659[1123]: (EngineCore pid=192) INFO 12-23 18:55:46 [default_loader.py:581] Loading weights took 1.68 seconds
+2026-12-23T19:55:47+01:00 gpu1 f4d7a0a5a659[1123]: (EngineCore pid=192) INFO 12-23 18:55:47 [lm_head.py:340] Quantized a copy of the lm_head (248320 x 2048 per rank) to nvfp4 with Nvfp4WeightOnlyOnlineLinearMethod.
+2026-12-23T19:55:47+01:00 gpu1 f4d7a0a5a659[1123]: (EngineCore pid=192) WARNING 12-23 18:55:47 [speculator.py:328] Draft model Qwen4ExpMTP does not support external multimodal embeddings. Embeddings from the target model will not be passed to the drafter; using text-only draft inputs instead.
+2026-12-23T19:55:47+01:00 gpu1 f4d7a0a5a659[1123]: (EngineCore pid=192) INFO 12-23 18:55:47 [utils.py:486] Backends selected for Qwen4ExpMTP (/models/qwen4):
+2026-12-23T19:55:47+01:00 gpu1 f4d7a0a5a659[1123]: (EngineCore pid=192) INFO 12-23 18:55:47 [utils.py:486]   layer     | count | backend                                          | modules
+2026-12-23T19:55:47+01:00 gpu1 f4d7a0a5a659[1123]: (EngineCore pid=192) INFO 12-23 18:55:47 [utils.py:486]   attention |     1 | QWEN4_EXP_QSA_TRITON [kv_cache=nvfp4]            | model.layers.[0].self_attn
+2026-12-23T19:55:47+01:00 gpu1 f4d7a0a5a659[1123]: (EngineCore pid=192) INFO 12-23 18:55:47 [utils.py:486]   attention |     2 | QWEN4_EXP_QSA_INDEXER                            | model.layers.[0].self_attn.indexer.{raw_key_cache,compressed_key_cache}
+2026-12-23T19:55:47+01:00 gpu1 f4d7a0a5a659[1123]: (EngineCore pid=192) INFO 12-23 18:55:47 [utils.py:486]   linear    |     6 | Qwen4ExpLowLatencyLinearMethod                   | model.{fc_embedding,fc_hidden}, model.layers.[0].self_attn.{qkv_proj,o_proj}, model.layers.[0].mlp.gate, model.layers.[0].mlp.shared_expert.gate_up_proj
+2026-12-23T19:55:47+01:00 gpu1 f4d7a0a5a659[1123]: (EngineCore pid=192) INFO 12-23 18:55:47 [utils.py:486]   linear    |     9 | unquantized [w=bfloat16]                         | model.layers.[0].mlp.shared_expert_gate, model.layers.[0].mlp.shared_expert.down_proj, model.layers.[0].attn_hyper_connection.{input_mix_weight_down_block_inject,input_mix_weight_up}, model.layers.[0].mlp_hyper_connection.{input_mix_weight_down_block_inject,input_mix_weight_up}, model.hyper_connection_mixer.{input_mix_weight_down,input_mix_weight_up}, model.embed_tokens
+2026-12-23T19:55:47+01:00 gpu1 f4d7a0a5a659[1123]: (EngineCore pid=192) INFO 12-23 18:55:47 [utils.py:486]   linear    |     1 | HummingNvFp4LinearKernel                         | lm_head
+2026-12-23T19:55:47+01:00 gpu1 f4d7a0a5a659[1123]: (EngineCore pid=192) INFO 12-23 18:55:47 [utils.py:486]   moe       |     1 | TritonExperts [w=float8_e4m3fn, a=float8_e4m3fn] | model.layers.[0].mlp.experts.routed_experts
+2026-12-23T19:55:47+01:00 gpu1 f4d7a0a5a659[1123]: (EngineCore pid=192) INFO 12-23 18:55:47 [model_runner.py:490] Model loading took 23.05 GiB memory and 112.107987 seconds
+2026-12-23T19:55:51+01:00 gpu1 f4d7a0a5a659[1123]: (EngineCore pid=192) INFO 12-23 18:55:51 [topk_topp_sampler.py:132] Using FlashInfer for top-p & top-k sampling.
+2026-12-23T19:55:51+01:00 gpu1 f4d7a0a5a659[1123]: (EngineCore pid=192) INFO 12-23 18:55:51 [torch_utils.py:302] Reducing Torch threads from 16 to 1 for serving. Set OMP_NUM_THREADS in the external environment to override.
+2026-12-23T19:55:51+01:00 gpu1 f4d7a0a5a659[1123]: (EngineCore pid=192) INFO 12-23 18:55:51 [interface.py:1231] Setting attention block size to 2176 tokens to ensure that attention page size is >= mamba page size.
+2026-12-23T19:55:51+01:00 gpu1 f4d7a0a5a659[1123]: (EngineCore pid=192) INFO 12-23 18:55:51 [interface.py:1258] Padding mamba page size by 1.49% to ensure that mamba page size and attention page size are exactly equal.
+2026-12-23T19:55:51+01:00 gpu1 f4d7a0a5a659[1123]: (EngineCore pid=192) INFO 12-23 18:55:51 [utils.py:461] Using BLNHC KV cache layout.
+2026-12-23T19:55:52+01:00 gpu1 f4d7a0a5a659[1123]: (EngineCore pid=192) WARNING 12-23 18:55:52 [encoder_cache_manager.py:534] Raising encoder_cache_size from 8192 to 16384 tokens so one image item fits.
+2026-12-23T19:55:52+01:00 gpu1 f4d7a0a5a659[1123]: (EngineCore pid=192) INFO 12-23 18:55:52 [encoder_runner.py:133] Encoder cache will be initialized with a budget of 16384 tokens, and profiled with 1 image items.
+2026-12-23T19:55:56+01:00 gpu1 f4d7a0a5a659[1123]: (EngineCore pid=192) INFO 12-23 18:55:56 [encoder_runner.py:176] Encoder cache can hold 16384 tokens of image embeddings across requests (0.06 GiB, taken from the KV cache).
+2026-12-23T19:55:57+01:00 gpu1 f4d7a0a5a659[1123]: 2026-12-23 18:55:57,380 - INFO - cute_dsl_core.py:263 - flashinfer.jit: Compiling CuTe-DSL kernel gdn_delta_rule_dsl_sm120a_cute_dsl/CPDeltaRuleTPrecomputeSm120_e86051be12f97978a197785a
+2026-12-23T19:55:58+01:00 gpu1 f4d7a0a5a659[1123]: 2026-12-23 18:55:58,451 - INFO - cute_dsl_core.py:379 - flashinfer.jit: Persisted CuTe-DSL kernel to /cache/flashinfer/.cache/flashinfer/0.7.7/120f/cached_ops/gdn_delta_rule_dsl_sm120a_cute_dsl/CPDeltaRuleTPrecomputeSm120_e86051be12f97978a197785a.o
+2026-12-23T19:55:58+01:00 gpu1 f4d7a0a5a659[1123]: 2026-12-23 18:55:58,459 - INFO - cute_dsl_core.py:263 - flashinfer.jit: Compiling CuTe-DSL kernel gdn_delta_rule_dsl_sm120a_cute_dsl/CPDeltaRuleMNPrecomputeSm120_2424c5c9073ee23565f79fd8
+2026-12-23T19:55:59+01:00 gpu1 f4d7a0a5a659[1123]: 2026-12-23 18:55:59,960 - INFO - cute_dsl_core.py:379 - flashinfer.jit: Persisted CuTe-DSL kernel to /cache/flashinfer/.cache/flashinfer/0.7.7/120f/cached_ops/gdn_delta_rule_dsl_sm120a_cute_dsl/CPDeltaRuleMNPrecomputeSm120_2424c5c9073ee23565f79fd8.o
+2026-12-23T19:55:59+01:00 gpu1 f4d7a0a5a659[1123]: 2026-12-23 18:55:59,964 - INFO - cute_dsl_core.py:263 - flashinfer.jit: Compiling CuTe-DSL kernel gdn_delta_rule_dsl_sm120a_cute_dsl/CPDeltaRuleFixupHmmaSm120_3ac380972d26212a3827f58f
+2026-12-23T19:56:01+01:00 gpu1 f4d7a0a5a659[1123]: 2026-12-23 18:56:01,175 - INFO - cute_dsl_core.py:379 - flashinfer.jit: Persisted CuTe-DSL kernel to /cache/flashinfer/.cache/flashinfer/0.7.7/120f/cached_ops/gdn_delta_rule_dsl_sm120a_cute_dsl/CPDeltaRuleFixupHmmaSm120_3ac380972d26212a3827f58f.o
+2026-12-23T19:56:01+01:00 gpu1 f4d7a0a5a659[1123]: 2026-12-23 18:56:01,178 - INFO - cute_dsl_core.py:263 - flashinfer.jit: Compiling CuTe-DSL kernel gdn_delta_rule_dsl_sm120a_cute_dsl/CPDeltaRulePrefillSm120_edcea1c5321ab964d6984336
+2026-12-23T19:56:05+01:00 gpu1 f4d7a0a5a659[1123]: 2026-12-23 18:56:05,204 - INFO - cute_dsl_core.py:379 - flashinfer.jit: Persisted CuTe-DSL kernel to /cache/flashinfer/.cache/flashinfer/0.7.7/120f/cached_ops/gdn_delta_rule_dsl_sm120a_cute_dsl/CPDeltaRulePrefillSm120_edcea1c5321ab964d6984336.o
+2026-12-23T19:56:05+01:00 gpu1 f4d7a0a5a659[1123]: 2026-12-23 18:56:05,213 - INFO - cute_dsl_core.py:263 - flashinfer.jit: Compiling CuTe-DSL kernel gdn_delta_rule_dsl_sm120a_cute_dsl/CPDeltaRuleFixupHmmaSm120_85d1e4e99f42600a9081ff81
+2026-12-23T19:56:06+01:00 gpu1 f4d7a0a5a659[1123]: 2026-12-23 18:56:06,425 - INFO - cute_dsl_core.py:379 - flashinfer.jit: Persisted CuTe-DSL kernel to /cache/flashinfer/.cache/flashinfer/0.7.7/120f/cached_ops/gdn_delta_rule_dsl_sm120a_cute_dsl/CPDeltaRuleFixupHmmaSm120_85d1e4e99f42600a9081ff81.o
+2026-12-23T19:56:06+01:00 gpu1 f4d7a0a5a659[1123]: 2026-12-23 18:56:06,429 - INFO - cute_dsl_core.py:263 - flashinfer.jit: Compiling CuTe-DSL kernel gdn_delta_rule_dsl_sm120a_cute_dsl/CPDeltaRulePrefillSm120_f973477721007bb0d4a42fe6
+2026-12-23T19:56:10+01:00 gpu1 f4d7a0a5a659[1123]: 2026-12-23 18:56:10,576 - INFO - cute_dsl_core.py:379 - flashinfer.jit: Persisted CuTe-DSL kernel to /cache/flashinfer/.cache/flashinfer/0.7.7/120f/cached_ops/gdn_delta_rule_dsl_sm120a_cute_dsl/CPDeltaRulePrefillSm120_f973477721007bb0d4a42fe6.o
+2026-12-23T19:56:10+01:00 gpu1 f4d7a0a5a659[1123]: 2026-12-23 18:56:10,581 - INFO - cute_dsl_core.py:263 - flashinfer.jit: Compiling CuTe-DSL kernel gdn_delta_rule_dsl_sm120a_cute_dsl/CPDeltaRulePrefillSm120_1f295c127f31e64dcda44bbe
+2026-12-23T19:56:14+01:00 gpu1 f4d7a0a5a659[1123]: 2026-12-23 18:56:14,922 - INFO - cute_dsl_core.py:379 - flashinfer.jit: Persisted CuTe-DSL kernel to /cache/flashinfer/.cache/flashinfer/0.7.7/120f/cached_ops/gdn_delta_rule_dsl_sm120a_cute_dsl/CPDeltaRulePrefillSm120_1f295c127f31e64dcda44bbe.o
+2026-12-23T19:56:14+01:00 gpu1 f4d7a0a5a659[1123]: 2026-12-23 18:56:14,930 - INFO - cute_dsl_core.py:263 - flashinfer.jit: Compiling CuTe-DSL kernel gdn_delta_rule_dsl_sm120a_cute_dsl/_FullyFusedDeltaRuleSm120_305da224b3a1a322e72a5943
+2026-12-23T19:56:20+01:00 gpu1 f4d7a0a5a659[1123]: 2026-12-23 18:56:20,832 - INFO - cute_dsl_core.py:379 - flashinfer.jit: Persisted CuTe-DSL kernel to /cache/flashinfer/.cache/flashinfer/0.7.7/120f/cached_ops/gdn_delta_rule_dsl_sm120a_cute_dsl/_FullyFusedDeltaRuleSm120_305da224b3a1a322e72a5943.o
+2026-12-23T19:56:20+01:00 gpu1 f4d7a0a5a659[1123]: 2026-12-23 18:56:20,837 - INFO - cute_dsl_core.py:263 - flashinfer.jit: Compiling CuTe-DSL kernel gdn_delta_rule_dsl_sm120a_cute_dsl/_FullyFusedDeltaRuleSm120_cc4f6ec2ede03139ec7d4242
+2026-12-23T19:56:26+01:00 gpu1 f4d7a0a5a659[1123]: 2026-12-23 18:56:26,739 - INFO - cute_dsl_core.py:379 - flashinfer.jit: Persisted CuTe-DSL kernel to /cache/flashinfer/.cache/flashinfer/0.7.7/120f/cached_ops/gdn_delta_rule_dsl_sm120a_cute_dsl/_FullyFusedDeltaRuleSm120_cc4f6ec2ede03139ec7d4242.o
+2026-12-23T19:56:26+01:00 gpu1 f4d7a0a5a659[1123]: 2026-12-23 18:56:26,744 - INFO - cute_dsl_core.py:263 - flashinfer.jit: Compiling CuTe-DSL kernel gdn_delta_rule_dsl_sm120a_cute_dsl/_FullyFusedDeltaRuleSm120_eee85b0887477ab0266b3c20
+2026-12-23T19:56:34+01:00 gpu1 f4d7a0a5a659[1123]: 2026-12-23 18:56:34,106 - INFO - cute_dsl_core.py:379 - flashinfer.jit: Persisted CuTe-DSL kernel to /cache/flashinfer/.cache/flashinfer/0.7.7/120f/cached_ops/gdn_delta_rule_dsl_sm120a_cute_dsl/_FullyFusedDeltaRuleSm120_eee85b0887477ab0266b3c20.o
+2026-12-23T19:56:34+01:00 gpu1 f4d7a0a5a659[1123]: 2026-12-23 18:56:34,111 - INFO - cute_dsl_core.py:263 - flashinfer.jit: Compiling CuTe-DSL kernel gdn_delta_rule_dsl_sm120a_cute_dsl/_FullyFusedDeltaRuleSm120_46ec9cfb065b003b497c8844
+2026-12-23T19:56:41+01:00 gpu1 f4d7a0a5a659[1123]: 2026-12-23 18:56:41,952 - INFO - cute_dsl_core.py:379 - flashinfer.jit: Persisted CuTe-DSL kernel to /cache/flashinfer/.cache/flashinfer/0.7.7/120f/cached_ops/gdn_delta_rule_dsl_sm120a_cute_dsl/_FullyFusedDeltaRuleSm120_46ec9cfb065b003b497c8844.o
+2026-12-23T19:56:41+01:00 gpu1 f4d7a0a5a659[1123]: 2026-12-23 18:56:41,958 - INFO - cute_dsl_core.py:263 - flashinfer.jit: Compiling CuTe-DSL kernel gdn_delta_rule_dsl_sm120a_cute_dsl/_FullyFusedDeltaRuleSm120_cdec183a11e567dc60633b32
+2026-12-23T19:56:49+01:00 gpu1 f4d7a0a5a659[1123]: 2026-12-23 18:56:49,972 - INFO - cute_dsl_core.py:379 - flashinfer.jit: Persisted CuTe-DSL kernel to /cache/flashinfer/.cache/flashinfer/0.7.7/120f/cached_ops/gdn_delta_rule_dsl_sm120a_cute_dsl/_FullyFusedDeltaRuleSm120_cdec183a11e567dc60633b32.o
+2026-12-23T19:56:51+01:00 gpu1 f4d7a0a5a659[1123]: (EngineCore pid=192) WARNING 12-23 18:56:51 [fused_moe.py:1492] Using default MoE config. Performance might be sub-optimal! Config file not found at /usr/local/lib/python3.14/dist-packages/vllm/model_executor/layers/fused_moe/configs/E=256,N=512,device_name=NVIDIA_RTX_PRO_6000_Blackwell_Server_Edition,dtype=fp8_w8a8.json
+2026-12-23T19:56:56+01:00 gpu1 f4d7a0a5a659[1123]: (EngineCore pid=192) INFO 12-23 18:56:56 [gpu_worker.py:959] Available KV cache memory: 29.75 GiB
+2026-12-23T19:56:56+01:00 gpu1 f4d7a0a5a659[1123]: (EngineCore pid=192) INFO 12-23 18:56:56 [kv_cache_planning.py:1228] Auto-fit max_model_len: full model context length 1048576 fits in available KV cache memory (29.73 GiB GPU); the final length is set after CUDA graph capture and warmup
+2026-12-23T19:56:56+01:00 gpu1 f4d7a0a5a659[1123]: (EngineCore pid=192) INFO 12-23 18:56:56 [kv_cache_utils.py:907] kv cache group sizes (2176, 2176, 2176, 2176, 2176, 2176, 8, 2176)
+2026-12-23T19:56:56+01:00 gpu1 f4d7a0a5a659[1123]: (EngineCore pid=192) INFO 12-23 18:56:56 [kv_cache_utils.py:908] kv lcm block sizes 2176
+2026-12-23T19:56:56+01:00 gpu1 f4d7a0a5a659[1123]: (EngineCore pid=192) INFO 12-23 18:56:56 [kernel_warmup.py:315] JIT kernel warmup starting.
+2026-12-23T19:57:07+01:00 gpu1 f4d7a0a5a659[1123]: [358B blob data]
+2026-12-23T19:57:07+01:00 gpu1 f4d7a0a5a659[1123]: (EngineCore pid=192) INFO 12-23 18:57:07 [kernel_warmup.py:326] JIT kernel warmup finished in 10.60s.
+2026-12-23T19:57:07+01:00 gpu1 f4d7a0a5a659[1123]: (EngineCore pid=192) INFO 12-23 18:57:07 [qwen_triton_warmup.py:630] Warming up Qwen GDN Triton kernels for model_type=qwen4_exp_text.
+2026-12-23T19:57:09+01:00 gpu1 f4d7a0a5a659[1123]: (EngineCore pid=192) INFO 12-23 18:57:09 [qwen_vl_triton_warmup.py:57] Warmed position embedding and vision rotary kernels on grids=[(1, 16, 16), (1, 16, 2), (1, 2, 16), (1, 2, 2)].
+2026-12-23T19:57:09+01:00 gpu1 f4d7a0a5a659[1123]: (EngineCore pid=192) INFO 12-23 18:57:09 [qwen_vl_triton_warmup.py:102] Warmed M-RoPE Triton kernels.
+2026-12-23T19:57:13+01:00 gpu1 f4d7a0a5a659[1123]: (EngineCore pid=192) INFO 12-23 18:57:13 [qwen4_exp_qsa_warmup.py:64] Warmed up Qwen4Exp QSA decode kernels: ((1, 1), (1, 2), (1, 4), (1, 8), (1, 32), (2, 1), (2, 2), (2, 4), (2, 8), (2, 32), (3, 1), (3, 2), (3, 4), (3, 8), (3, 32), (4, 1), (4, 2), (4, 4), (4, 8), (4, 32)).
+2026-12-23T19:57:18+01:00 gpu1 f4d7a0a5a659[1123]: (EngineCore pid=192) INFO 12-23 18:57:18 [qwen4_exp_qsa_warmup.py:107] Warmed up Qwen4Exp QSA NVFP4 kernels: (1, 2, 4, 8, 16, 32, 64).
+2026-12-23T19:57:18+01:00 gpu1 f4d7a0a5a659[1123]: (EngineCore pid=192) INFO 12-23 18:57:18 [kernel_warmup.py:171] Warming up ll_bf16 router GEMM kernels for shapes: ((2048, 256),).
+2026-12-23T19:57:19+01:00 gpu1 f4d7a0a5a659[1123]: (EngineCore pid=192) INFO 12-23 18:57:19 [cutedsl_warmup.py:107] Warming up CuTeDSL compile_units=44 names=('Qwen4Exp HC down+SiLU GEMM', 'shape-dynamic skinny GEMM').
+2026-12-23T19:57:40+01:00 gpu1 f4d7a0a5a659[1123]: [3.8K blob data]
+2026-12-23T19:57:40+01:00 gpu1 f4d7a0a5a659[1123]: (EngineCore pid=192) INFO 12-23 18:57:40 [kernel_warmup.py:432] Skipping FlashInfer autotune because it is disabled.
+2026-12-23T19:57:53+01:00 gpu1 f4d7a0a5a659[1123]: (EngineCore pid=192) INFO 12-23 18:57:53 [breakable_cudagraph.py:302] Breakable CUDA graph enabled
+2026-12-23T19:57:57+01:00 gpu1 f4d7a0a5a659[1123]: [2.4K blob data]
+2026-12-23T19:58:01+01:00 gpu1 f4d7a0a5a659[1123]: [2.2K blob data]
+2026-12-23T19:58:01+01:00 gpu1 f4d7a0a5a659[1123]: (EngineCore pid=192) INFO 12-23 18:58:01 [speculator.py:139] Capturing autoregressive speculator...
+2026-12-23T19:58:03+01:00 gpu1 f4d7a0a5a659[1123]: [505B blob data]
+2026-12-23T19:58:03+01:00 gpu1 f4d7a0a5a659[1123]: [380B blob data]
+2026-12-23T19:58:04+01:00 gpu1 f4d7a0a5a659[1123]: [654B blob data]
+2026-12-23T19:58:04+01:00 gpu1 f4d7a0a5a659[1123]: (EngineCore pid=192) INFO 12-23 18:58:04 [model_runner.py:1331] Graph capturing finished in 12 secs, took 2.76 GiB
+2026-12-23T19:58:04+01:00 gpu1 f4d7a0a5a659[1123]: (EngineCore pid=192) INFO 12-23 18:58:04 [gpu_worker.py:1334] Free memory on device (62.24/94.97 GiB) on startup. Desired GPU memory utilization is (0.62, 58.88 GiB). Actual usage is 25.43 GiB for consumed memory (weights + non-torch), 3.71 GiB for peak activation, and 2.76 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=28820089897` (26.84 GiB) to fit into requested memory, or `--kv-cache-memory=32427298816` (30.2 GiB) to fully utilize gpu memory. Current kv cache memory in use is 29.75 GiB.
+2026-12-23T19:58:05+01:00 gpu1 f4d7a0a5a659[1123]: (EngineCore pid=192) INFO 12-23 18:58:05 [startup_timing.py:227] Worker startup took 256.5s: load model 111.2s, JIT warmup 10.6s (Triton compile 10.1s), CUDA graphs 12.0s (Triton compile 1.6s). Kernel work (summed): Triton compile 39.3s (166x), FlashInfer JIT not recorded.
+2026-12-23T19:58:05+01:00 gpu1 f4d7a0a5a659[1123]: (EngineCore pid=192) INFO 12-23 18:58:05 [jit_monitor.py:87] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+2026-12-23T19:58:06+01:00 gpu1 f4d7a0a5a659[1123]: (EngineCore pid=192) INFO 12-23 18:58:06 [extensible_kv_cache.py:718] Memory after warmup: 33.99 GiB free, 0.03 GiB committed to the KV cache, 3.71 GiB kept for transient activations (3.71 GiB allocated at peak, 1.71 GiB of torch reservation growth); 1988 KV cache blocks (26.94 GiB) fit within the requested 58.88 GiB. Torch may reserve up to 33.83 GiB.
+2026-12-23T19:58:06+01:00 gpu1 f4d7a0a5a659[1123]: (EngineCore pid=192) INFO 12-23 18:58:06 [kv_cache_planning.py:1220] Auto-fit max_model_len: using max_model_len=1048576, which fits in the KV cache memory left after CUDA graph capture and warmup (26.93 GiB GPU).
+2026-12-23T19:58:06+01:00 gpu1 f4d7a0a5a659[1123]: (EngineCore pid=192) INFO 12-23 18:58:06 [kv_cache_utils.py:1200] GPU KV cache size: 4,016,510 tokens, Maximum concurrency for 1,048,576 tokens per request: 3.83x
+2026-12-23T19:58:06+01:00 gpu1 f4d7a0a5a659[1123]: (EngineCore pid=192) INFO 12-23 18:58:06 [extensible_kv_cache.py:561] Extended KV cache to 1988 blocks (26.95 GiB).
+2026-12-23T19:58:06+01:00 gpu1 f4d7a0a5a659[1123]: (EngineCore pid=192) INFO 12-23 18:58:06 [core.py:445] init engine (profile, create kv cache, warmup model) took 135.02 s
+2026-12-23T19:58:06+01:00 gpu1 f4d7a0a5a659[1123]: (EngineCore pid=192) WARNING 12-23 18:58:06 [encoder_cache_manager.py:534] Raising encoder_cache_size from 8192 to 16384 tokens so one image item fits.
+2026-12-23T19:58:06+01:00 gpu1 f4d7a0a5a659[1123]: (EngineCore pid=192) INFO 12-23 18:58:06 [kernel.py:773] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['triton', 'native'], rotary_embedding=['vllm_c', 'native'], rotary_embedding_query_only=['vllm_c', 'native'])
+2026-12-23T19:58:06+01:00 gpu1 f4d7a0a5a659[1123]: (APIServer pid=1) INFO 12-23 18:58:06 [entry.py:135] Supported tasks: ['generate']
+2026-12-23T19:58:07+01:00 gpu1 f4d7a0a5a659[1123]: (APIServer pid=1) INFO 12-23 18:58:07 [factories.py:109] Scale-out endpoints are disabled. Restart vllm serve with --enable-scale-out to enable them.
+2026-12-23T19:58:07+01:00 gpu1 f4d7a0a5a659[1123]: (APIServer pid=1) INFO 12-23 18:58:07 [parser_manager.py:45] "auto" tool choice has been enabled.
+2026-12-23T19:58:07+01:00 gpu1 f4d7a0a5a659[1123]: (APIServer pid=1) WARNING 12-23 18:58:07 [model.py:2208] Default vLLM sampling parameters have been overridden by the model's `generation_config.json`: `{'temperature': 1.0, 'top_k': 20, 'top_p': 0.95}`. If this is not intended, please relaunch vLLM instance with `--generation-config vllm`.
+2026-12-23T19:58:07+01:00 gpu1 f4d7a0a5a659[1123]: (APIServer pid=1) INFO 12-23 18:58:07 [entry.py:139] Starting vLLM server on http://0.0.0.0:8000
+2026-12-23T19:58:07+01:00 gpu1 f4d7a0a5a659[1123]: (APIServer pid=1) INFO 12-23 18:58:07 [launcher.py:219] Available routes are:
+2026-12-23T19:58:07+01:00 gpu1 f4d7a0a5a659[1123]: (APIServer pid=1) INFO 12-23 18:58:07 [launcher.py:229] Route: /openapi.json, Methods: GET, HEAD
+2026-12-23T19:58:07+01:00 gpu1 f4d7a0a5a659[1123]: (APIServer pid=1) INFO 12-23 18:58:07 [launcher.py:229] Route: /docs, Methods: GET, HEAD
+2026-12-23T19:58:07+01:00 gpu1 f4d7a0a5a659[1123]: (APIServer pid=1) INFO 12-23 18:58:07 [launcher.py:229] Route: /docs/oauth2-redirect, Methods: GET, HEAD
+2026-12-23T19:58:07+01:00 gpu1 f4d7a0a5a659[1123]: (APIServer pid=1) INFO 12-23 18:58:07 [launcher.py:229] Route: /redoc, Methods: GET, HEAD
+2026-12-23T19:58:07+01:00 gpu1 f4d7a0a5a659[1123]: (APIServer pid=1) INFO 12-23 18:58:07 [launcher.py:229] Route: /load, Methods: GET
+2026-12-23T19:58:07+01:00 gpu1 f4d7a0a5a659[1123]: (APIServer pid=1) INFO 12-23 18:58:07 [launcher.py:229] Route: /version, Methods: GET
+2026-12-23T19:58:07+01:00 gpu1 f4d7a0a5a659[1123]: (APIServer pid=1) INFO 12-23 18:58:07 [launcher.py:229] Route: /kv_event_sources, Methods: GET
+2026-12-23T19:58:07+01:00 gpu1 f4d7a0a5a659[1123]: (APIServer pid=1) INFO 12-23 18:58:07 [launcher.py:229] Route: /health, Methods: GET
+2026-12-23T19:58:07+01:00 gpu1 f4d7a0a5a659[1123]: (APIServer pid=1) INFO 12-23 18:58:07 [launcher.py:229] Route: /health_generate, Methods: GET
+2026-12-23T19:58:07+01:00 gpu1 f4d7a0a5a659[1123]: (APIServer pid=1) INFO 12-23 18:58:07 [launcher.py:229] Route: /metrics, Methods: GET
+2026-12-23T19:58:07+01:00 gpu1 f4d7a0a5a659[1123]: (APIServer pid=1) INFO 12-23 18:58:07 [launcher.py:229] Route: /tokenize, Methods: POST
+2026-12-23T19:58:07+01:00 gpu1 f4d7a0a5a659[1123]: (APIServer pid=1) INFO 12-23 18:58:07 [launcher.py:229] Route: /detokenize, Methods: POST
+2026-12-23T19:58:07+01:00 gpu1 f4d7a0a5a659[1123]: (APIServer pid=1) INFO 12-23 18:58:07 [launcher.py:229] Route: /v1/models, Methods: GET
+2026-12-23T19:58:07+01:00 gpu1 f4d7a0a5a659[1123]: (APIServer pid=1) INFO 12-23 18:58:07 [launcher.py:229] Route: /v1/systemone, Methods: POST
+2026-12-23T19:58:07+01:00 gpu1 f4d7a0a5a659[1123]: (APIServer pid=1) INFO 12-23 18:58:07 [launcher.py:229] Route: /v1/decisions, Methods: POST
+2026-12-23T19:58:07+01:00 gpu1 f4d7a0a5a659[1123]: (APIServer pid=1) INFO 12-23 18:58:07 [launcher.py:229] Route: /ping, Methods: GET
+2026-12-23T19:58:07+01:00 gpu1 f4d7a0a5a659[1123]: (APIServer pid=1) INFO 12-23 18:58:07 [launcher.py:229] Route: /ping, Methods: POST
+2026-12-23T19:58:07+01:00 gpu1 f4d7a0a5a659[1123]: (APIServer pid=1) INFO 12-23 18:58:07 [launcher.py:229] Route: /invocations, Methods: POST
+2026-12-23T19:58:07+01:00 gpu1 f4d7a0a5a659[1123]: (APIServer pid=1) INFO 12-23 18:58:07 [launcher.py:229] Route: /v1/chat/completions, Methods: POST
+2026-12-23T19:58:07+01:00 gpu1 f4d7a0a5a659[1123]: (APIServer pid=1) INFO 12-23 18:58:07 [launcher.py:229] Route: /v1/chat/completions/batch, Methods: POST
+2026-12-23T19:58:07+01:00 gpu1 f4d7a0a5a659[1123]: (APIServer pid=1) INFO 12-23 18:58:07 [launcher.py:229] Route: /v1/responses, Methods: POST
+2026-12-23T19:58:07+01:00 gpu1 f4d7a0a5a659[1123]: (APIServer pid=1) INFO 12-23 18:58:07 [launcher.py:229] Route: /v1/responses/{response_id}, Methods: GET
+2026-12-23T19:58:07+01:00 gpu1 f4d7a0a5a659[1123]: (APIServer pid=1) INFO 12-23 18:58:07 [launcher.py:229] Route: /v1/responses/{response_id}/cancel, Methods: POST
+2026-12-23T19:58:07+01:00 gpu1 f4d7a0a5a659[1123]: (APIServer pid=1) INFO 12-23 18:58:07 [launcher.py:229] Route: /v1/completions, Methods: POST
+2026-12-23T19:58:07+01:00 gpu1 f4d7a0a5a659[1123]: (APIServer pid=1) INFO 12-23 18:58:07 [launcher.py:229] Route: /v1/messages, Methods: POST
+2026-12-23T19:58:07+01:00 gpu1 f4d7a0a5a659[1123]: (APIServer pid=1) INFO 12-23 18:58:07 [launcher.py:229] Route: /v1/messages/count_tokens, Methods: POST
+2026-12-23T19:58:07+01:00 gpu1 f4d7a0a5a659[1123]: (APIServer pid=1) INFO 12-23 18:58:07 [launcher.py:229] Route: /generative_scoring, Methods: POST
+2026-12-23T19:58:07+01:00 gpu1 f4d7a0a5a659[1123]: (APIServer pid=1) INFO 12-23 18:58:07 [launcher.py:229] Route: /scale_elastic_ep, Methods: POST
+2026-12-23T19:58:07+01:00 gpu1 f4d7a0a5a659[1123]: (APIServer pid=1) INFO 12-23 18:58:07 [launcher.py:229] Route: /is_scaling_elastic_ep, Methods: POST
+2026-12-23T19:58:07+01:00 gpu1 f4d7a0a5a659[1123]: (APIServer pid=1) INFO 12-23 18:58:07 [launcher.py:229] Route: /inference/v1/render_fingerprint, Methods: GET (disabled)
+2026-12-23T19:58:07+01:00 gpu1 f4d7a0a5a659[1123]: (APIServer pid=1) INFO 12-23 18:58:07 [launcher.py:229] Route: /v1/chat/completions/render, Methods: POST (disabled)
+2026-12-23T19:58:07+01:00 gpu1 f4d7a0a5a659[1123]: (APIServer pid=1) INFO 12-23 18:58:07 [launcher.py:229] Route: /v1/messages/render, Methods: POST (disabled)
+2026-12-23T19:58:07+01:00 gpu1 f4d7a0a5a659[1123]: (APIServer pid=1) INFO 12-23 18:58:07 [launcher.py:229] Route: /v1/completions/render, Methods: POST (disabled)
+2026-12-23T19:58:07+01:00 gpu1 f4d7a0a5a659[1123]: (APIServer pid=1) INFO 12-23 18:58:07 [launcher.py:229] Route: /v1/responses/render, Methods: POST (disabled)
+2026-12-23T19:58:07+01:00 gpu1 f4d7a0a5a659[1123]: (APIServer pid=1) INFO 12-23 18:58:07 [launcher.py:229] Route: /v1/chat/completions/derender, Methods: POST (disabled)
+2026-12-23T19:58:07+01:00 gpu1 f4d7a0a5a659[1123]: (APIServer pid=1) INFO 12-23 18:58:07 [launcher.py:229] Route: /v1/completions/derender, Methods: POST (disabled)
+2026-12-23T19:58:07+01:00 gpu1 f4d7a0a5a659[1123]: (APIServer pid=1) INFO 12-23 18:58:07 [launcher.py:229] Route: /inference/v1/generate, Methods: POST (disabled)
+2026-12-23T19:58:07+01:00 gpu1 f4d7a0a5a659[1123]: (APIServer pid=1) INFO 12-23 18:58:07 [launcher.py:229] Route: /inference/v1/abort_requests, Methods: POST (disabled)
+2026-12-23T19:58:07+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     Started server process [1]
+2026-12-23T19:58:07+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     Waiting for application startup.
+2026-12-23T19:58:07+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     Application startup complete.
+2026-12-23T19:58:09+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:54954 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-23T19:58:10+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:54968 - "GET /health HTTP/1.1" 200 OK
+2026-12-23T19:58:19+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:57412 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-23T19:58:26+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:59954 - "GET /v1/models HTTP/1.1" 200 OK
+2026-12-23T19:58:29+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:59958 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-23T19:58:39+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:41488 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-23T19:58:44+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:34900 - "GET /v1/models HTTP/1.1" 200 OK
+2026-12-23T19:58:49+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:34908 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-23T19:58:54+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:34436 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:58:54+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:34450 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:58:54+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:34444 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:58:54+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:34454 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:58:55+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:34454 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:58:55+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:34444 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:58:55+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:34450 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:58:55+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:34454 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:58:56+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:34450 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:58:56+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:34454 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:58:57+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:34454 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:58:57+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:34450 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:58:57+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:34444 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:58:57+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:34454 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:58:57+01:00 gpu1 f4d7a0a5a659[1123]: (APIServer pid=1) INFO 12-23 18:58:57 [loggers.py:346] Engine 000: Avg prompt throughput: 137.8 tokens/s, Avg generation throughput: 208.5 tokens/s, Running: 3 reqs, Waiting: 0 reqs, Finished: 14 reqs, GPU KV cache usage: 3.9%, Prefix cache hit rate: 0.0%, MM cache hit rate: 0.0%
+2026-12-23T19:58:57+01:00 gpu1 f4d7a0a5a659[1123]: (APIServer pid=1) INFO 12-23 18:58:57 [spec_decode.py:150] SpecDecoding metrics: Mean acceptance length: 2.66, Mean draft length: 3.00, Accepted throughput: 130.57 tokens/s, Drafted throughput: 236.05 tokens/s, Accepted: 1306 tokens, Drafted: 2361 tokens, Verified: 2361 tokens, Per-position acceptance rate: 0.723, 0.539, 0.398, Avg Draft acceptance rate: 55.3%
+2026-12-23T19:58:57+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:34450 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:58:58+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:34454 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:58:58+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:34436 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:58:58+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:34454 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:58:58+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:34450 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:58:58+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:34436 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:58:59+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:34436 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:58:59+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:34450 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:58:59+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:34454 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:58:59+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:34460 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-23T19:58:59+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:34444 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:00+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:34436 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:01+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:34444 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:01+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:34454 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:01+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:34450 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:01+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:34444 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:02+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:34450 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:02+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:34444 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:03+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:34444 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:04+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:34450 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:04+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:34454 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:04+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:34444 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:04+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:34450 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:05+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:34454 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:05+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:34444 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:05+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:34436 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:06+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:34450 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:06+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:34444 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:06+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:34450 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:06+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:34444 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:07+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:34454 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:07+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:34436 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:07+01:00 gpu1 f4d7a0a5a659[1123]: (APIServer pid=1) INFO 12-23 18:59:07 [loggers.py:346] Engine 000: Avg prompt throughput: 283.4 tokens/s, Avg generation throughput: 618.4 tokens/s, Running: 3 reqs, Waiting: 0 reqs, Finished: 31 reqs, GPU KV cache usage: 3.9%, Prefix cache hit rate: 0.0%, MM cache hit rate: 75.0%
+2026-12-23T19:59:07+01:00 gpu1 f4d7a0a5a659[1123]: (APIServer pid=1) INFO 12-23 18:59:07 [spec_decode.py:150] SpecDecoding metrics: Mean acceptance length: 2.64, Mean draft length: 3.00, Accepted throughput: 385.28 tokens/s, Drafted throughput: 704.96 tokens/s, Accepted: 3853 tokens, Drafted: 7050 tokens, Verified: 7050 tokens, Per-position acceptance rate: 0.723, 0.528, 0.389, Avg Draft acceptance rate: 54.7%
+2026-12-23T19:59:07+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:34454 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:08+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:34450 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:09+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:34444 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:09+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:56962 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-23T19:59:13+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:34436 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:17+01:00 gpu1 f4d7a0a5a659[1123]: (APIServer pid=1) INFO 12-23 18:59:17 [loggers.py:346] Engine 000: Avg prompt throughput: 40.5 tokens/s, Avg generation throughput: 704.4 tokens/s, Running: 8 reqs, Waiting: 0 reqs, Finished: 4 reqs, GPU KV cache usage: 10.5%, Prefix cache hit rate: 0.0%, MM cache hit rate: 75.0%
+2026-12-23T19:59:17+01:00 gpu1 f4d7a0a5a659[1123]: (APIServer pid=1) INFO 12-23 18:59:17 [spec_decode.py:150] SpecDecoding metrics: Mean acceptance length: 2.01, Mean draft length: 3.00, Accepted throughput: 353.90 tokens/s, Drafted throughput: 1049.69 tokens/s, Accepted: 3539 tokens, Drafted: 10497 tokens, Verified: 10497 tokens, Per-position acceptance rate: 0.546, 0.292, 0.173, Avg Draft acceptance rate: 33.7%
+2026-12-23T19:59:18+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:43886 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:18+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:43906 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:18+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:34444 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:18+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:34450 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:18+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:34436 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:18+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:43894 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:18+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:43900 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:18+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:43890 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:19+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:43914 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-23T19:59:27+01:00 gpu1 f4d7a0a5a659[1123]: (APIServer pid=1) INFO 12-23 18:59:27 [loggers.py:346] Engine 000: Avg prompt throughput: 146.2 tokens/s, Avg generation throughput: 1871.6 tokens/s, Running: 32 reqs, Waiting: 0 reqs, Finished: 8 reqs, GPU KV cache usage: 41.9%, Prefix cache hit rate: 0.0%, MM cache hit rate: 75.0%
+2026-12-23T19:59:27+01:00 gpu1 f4d7a0a5a659[1123]: (APIServer pid=1) INFO 12-23 18:59:27 [spec_decode.py:150] SpecDecoding metrics: Mean acceptance length: 1.89, Mean draft length: 3.00, Accepted throughput: 881.15 tokens/s, Drafted throughput: 2964.74 tokens/s, Accepted: 8812 tokens, Drafted: 29649 tokens, Verified: 29649 tokens, Per-position acceptance rate: 0.509, 0.249, 0.133, Avg Draft acceptance rate: 29.7%
+2026-12-23T19:59:29+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:43900 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:29+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:44072 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:29+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:45252 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-23T19:59:30+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:43924 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:30+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:43974 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:30+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:44066 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:30+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:43942 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:30+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:43990 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:30+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:44012 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:30+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:44086 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:30+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:44124 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:30+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:34444 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:30+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:34436 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:30+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:44016 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:30+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:43996 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:30+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:44098 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:30+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:44104 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:30+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:44120 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:30+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:43890 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:30+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:43968 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:31+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:43906 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:31+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:44100 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:31+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:44056 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:31+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:44040 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:31+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:43994 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:31+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:43894 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:31+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:44114 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:31+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:43940 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:31+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:43952 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:31+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:44030 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:31+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:34450 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:31+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:43886 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:31+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:43966 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:37+01:00 gpu1 f4d7a0a5a659[1123]: (APIServer pid=1) INFO 12-23 18:59:37 [loggers.py:346] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 787.6 tokens/s, Running: 0 reqs, Waiting: 0 reqs, Finished: 32 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 0.0%, MM cache hit rate: 75.0%
+2026-12-23T19:59:37+01:00 gpu1 f4d7a0a5a659[1123]: (APIServer pid=1) INFO 12-23 18:59:37 [spec_decode.py:150] SpecDecoding metrics: Mean acceptance length: 1.84, Mean draft length: 3.00, Accepted throughput: 360.37 tokens/s, Drafted throughput: 1287.50 tokens/s, Accepted: 3604 tokens, Drafted: 12876 tokens, Verified: 12876 tokens, Per-position acceptance rate: 0.482, 0.232, 0.125, Avg Draft acceptance rate: 28.0%
+2026-12-23T19:59:39+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:41452 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-23T19:59:42+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:41468 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:42+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:41468 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:44+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:41468 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:47+01:00 gpu1 f4d7a0a5a659[1123]: (APIServer pid=1) INFO 12-23 18:59:47 [loggers.py:346] Engine 000: Avg prompt throughput: 21.2 tokens/s, Avg generation throughput: 180.4 tokens/s, Running: 1 reqs, Waiting: 0 reqs, Finished: 3 reqs, GPU KV cache usage: 1.3%, Prefix cache hit rate: 0.0%, MM cache hit rate: 75.0%
+2026-12-23T19:59:47+01:00 gpu1 f4d7a0a5a659[1123]: (APIServer pid=1) INFO 12-23 18:59:47 [spec_decode.py:150] SpecDecoding metrics: Mean acceptance length: 2.76, Mean draft length: 3.00, Accepted throughput: 115.20 tokens/s, Drafted throughput: 196.19 tokens/s, Accepted: 1152 tokens, Drafted: 1962 tokens, Verified: 1962 tokens, Per-position acceptance rate: 0.742, 0.578, 0.442, Avg Draft acceptance rate: 58.7%
+2026-12-23T19:59:48+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:41468 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:50+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:35292 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-23T19:59:57+01:00 gpu1 f4d7a0a5a659[1123]: (APIServer pid=1) INFO 12-23 18:59:57 [loggers.py:346] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 23.9 tokens/s, Running: 0 reqs, Waiting: 0 reqs, Finished: 1 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 0.0%, MM cache hit rate: 75.0%
+2026-12-23T19:59:57+01:00 gpu1 f4d7a0a5a659[1123]: (APIServer pid=1) INFO 12-23 18:59:57 [spec_decode.py:150] SpecDecoding metrics: Mean acceptance length: 2.90, Mean draft length: 3.00, Accepted throughput: 15.80 tokens/s, Drafted throughput: 24.90 tokens/s, Accepted: 158 tokens, Drafted: 249 tokens, Verified: 249 tokens, Per-position acceptance rate: 0.807, 0.614, 0.482, Avg Draft acceptance rate: 63.5%
+2026-12-23T20:00:00+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:42508 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-23T20:00:01+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:42514 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:01+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:42608 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:02+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:42534 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:02+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:42600 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:02+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:42580 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:02+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:42554 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:02+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:42530 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:02+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:42566 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:02+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:42592 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:02+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:42596 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:02+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:42550 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:02+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:42590 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:03+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:42590 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:04+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:42566 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:04+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:42514 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:04+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:42596 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:04+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:42592 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:04+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:42580 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:04+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:42554 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:05+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:42534 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:05+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:42600 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:05+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:42530 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:05+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:42550 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:05+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:42608 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:07+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:42534 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:07+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:42608 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:07+01:00 gpu1 f4d7a0a5a659[1123]: (APIServer pid=1) INFO 12-23 19:00:07 [loggers.py:346] Engine 000: Avg prompt throughput: 219.6 tokens/s, Avg generation throughput: 1013.7 tokens/s, Running: 10 reqs, Waiting: 0 reqs, Finished: 26 reqs, GPU KV cache usage: 13.1%, Prefix cache hit rate: 0.0%, MM cache hit rate: 75.0%
+2026-12-23T20:00:07+01:00 gpu1 f4d7a0a5a659[1123]: (APIServer pid=1) INFO 12-23 19:00:07 [spec_decode.py:150] SpecDecoding metrics: Mean acceptance length: 3.12, Mean draft length: 3.00, Accepted throughput: 689.06 tokens/s, Drafted throughput: 976.14 tokens/s, Accepted: 6891 tokens, Drafted: 9762 tokens, Verified: 9762 tokens, Per-position acceptance rate: 0.847, 0.698, 0.573, Avg Draft acceptance rate: 70.6%
+2026-12-23T20:00:08+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:42590 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:08+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:42592 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:08+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:42530 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:08+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:42600 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:09+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:42566 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:10+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:42514 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:10+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:59648 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-23T20:00:10+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:42596 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:10+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:42580 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:11+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:42608 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:11+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:42590 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:11+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:42554 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:11+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:42550 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:11+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:42566 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:11+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:42530 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:12+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:42534 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:12+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:42514 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:12+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:42580 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:12+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:42608 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:12+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:42590 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:13+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:42596 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:13+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:42600 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:15+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:42592 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:16+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:42590 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:16+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:42554 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:16+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:42530 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:16+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:42580 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:16+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:42608 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:16+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:42596 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:16+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:42566 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:16+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:42550 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:16+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:42592 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:16+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:42600 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:16+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:42514 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:16+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:42534 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:17+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:42550 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:17+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:42592 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:17+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:42590 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:17+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:42534 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:17+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:42554 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:17+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:42600 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:17+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:42514 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:17+01:00 gpu1 f4d7a0a5a659[1123]: (APIServer pid=1) INFO 12-23 19:00:17 [loggers.py:346] Engine 000: Avg prompt throughput: 231.0 tokens/s, Avg generation throughput: 1667.1 tokens/s, Running: 5 reqs, Waiting: 0 reqs, Finished: 41 reqs, GPU KV cache usage: 6.5%, Prefix cache hit rate: 0.0%, MM cache hit rate: 75.0%
+2026-12-23T20:00:17+01:00 gpu1 f4d7a0a5a659[1123]: (APIServer pid=1) INFO 12-23 19:00:17 [spec_decode.py:150] SpecDecoding metrics: Mean acceptance length: 3.21, Mean draft length: 3.00, Accepted throughput: 1149.95 tokens/s, Drafted throughput: 1561.73 tokens/s, Accepted: 11500 tokens, Drafted: 15618 tokens, Verified: 15618 tokens, Per-position acceptance rate: 0.862, 0.734, 0.613, Avg Draft acceptance rate: 73.6%
+2026-12-23T20:00:18+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:42608 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:18+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:42580 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:18+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:42596 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:18+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:42566 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:19+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:42530 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:20+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:54600 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-23T20:00:27+01:00 gpu1 f4d7a0a5a659[1123]: (APIServer pid=1) INFO 12-23 19:00:27 [loggers.py:346] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 155.1 tokens/s, Running: 0 reqs, Waiting: 0 reqs, Finished: 5 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 0.0%, MM cache hit rate: 75.0%
+2026-12-23T20:00:27+01:00 gpu1 f4d7a0a5a659[1123]: (APIServer pid=1) INFO 12-23 19:00:27 [spec_decode.py:150] SpecDecoding metrics: Mean acceptance length: 3.62, Mean draft length: 3.00, Accepted throughput: 112.80 tokens/s, Drafted throughput: 129.30 tokens/s, Accepted: 1128 tokens, Drafted: 1293 tokens, Verified: 1293 tokens, Per-position acceptance rate: 0.951, 0.865, 0.800, Avg Draft acceptance rate: 87.2%
+2026-12-23T20:00:30+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:54162 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-23T20:00:37+01:00 gpu1 f4d7a0a5a659[1123]: (APIServer pid=1) INFO 12-23 19:00:37 [loggers.py:346] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 0 reqs, Waiting: 0 reqs, Finished: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 0.0%, MM cache hit rate: 75.0%
+2026-12-23T20:00:40+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:37906 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-23T20:00:50+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:43272 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-23T20:01:00+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:52520 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-23T20:01:10+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:44074 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-23T20:01:20+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:40400 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-23T20:01:30+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:40734 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-23T20:01:40+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:43672 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-23T20:01:41+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:43678 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:01:41+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:43678 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:01:41+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:43678 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:01:41+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:43678 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:01:42+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:43678 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:01:42+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:43678 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:01:42+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:43678 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:01:47+01:00 gpu1 f4d7a0a5a659[1123]: (APIServer pid=1) INFO 12-23 19:01:47 [loggers.py:346] Engine 000: Avg prompt throughput: 62.4 tokens/s, Avg generation throughput: 52.1 tokens/s, Running: 0 reqs, Waiting: 0 reqs, Finished: 7 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 0.0%, MM cache hit rate: 60.0%
+2026-12-23T20:01:47+01:00 gpu1 f4d7a0a5a659[1123]: (APIServer pid=1) INFO 12-23 19:01:47 [spec_decode.py:150] SpecDecoding metrics: Mean acceptance length: 2.97, Mean draft length: 3.00, Accepted throughput: 34.90 tokens/s, Drafted throughput: 53.10 tokens/s, Accepted: 349 tokens, Drafted: 531 tokens, Verified: 531 tokens, Per-position acceptance rate: 0.780, 0.644, 0.548, Avg Draft acceptance rate: 65.7%
+2026-12-23T20:01:50+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:59698 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-23T20:01:53+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:54894 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:01:57+01:00 gpu1 f4d7a0a5a659[1123]: (APIServer pid=1) INFO 12-23 19:01:57 [loggers.py:346] Engine 000: Avg prompt throughput: 2.5 tokens/s, Avg generation throughput: 4.7 tokens/s, Running: 0 reqs, Waiting: 0 reqs, Finished: 1 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 0.0%, MM cache hit rate: 60.0%
+2026-12-23T20:01:57+01:00 gpu1 f4d7a0a5a659[1123]: (APIServer pid=1) INFO 12-23 19:01:57 [spec_decode.py:150] SpecDecoding metrics: Mean acceptance length: 3.20, Mean draft length: 3.00, Accepted throughput: 3.30 tokens/s, Drafted throughput: 4.50 tokens/s, Accepted: 33 tokens, Drafted: 45 tokens, Verified: 45 tokens, Per-position acceptance rate: 0.867, 0.733, 0.600, Avg Draft acceptance rate: 73.3%
+2026-12-23T20:02:00+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:54908 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-23T20:02:07+01:00 gpu1 f4d7a0a5a659[1123]: (APIServer pid=1) INFO 12-23 19:02:07 [loggers.py:346] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 0 reqs, Waiting: 0 reqs, Finished: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 0.0%, MM cache hit rate: 60.0%
+2026-12-23T20:02:10+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:52370 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-23T20:02:20+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:49456 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-23T20:02:21+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:49462 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:02:21+01:00 gpu1 f4d7a0a5a659[1123]: (EngineCore pid=192) WARNING 12-23 19:02:21 [jit_monitor.py:143] Triton kernel JIT compilation during inference: store_cache_checkpoints_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+2026-12-23T20:02:23+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:49462 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:02:23+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:49462 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:02:24+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:49462 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:02:26+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:49462 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:02:27+01:00 gpu1 f4d7a0a5a659[1123]: (APIServer pid=1) INFO 12-23 19:02:27 [loggers.py:346] Engine 000: Avg prompt throughput: 2013.7 tokens/s, Avg generation throughput: 126.3 tokens/s, Running: 1 reqs, Waiting: 0 reqs, Finished: 4 reqs, GPU KV cache usage: 1.7%, Prefix cache hit rate: 68.8%, MM cache hit rate: 60.0%
+2026-12-23T20:02:27+01:00 gpu1 f4d7a0a5a659[1123]: (APIServer pid=1) INFO 12-23 19:02:27 [spec_decode.py:150] SpecDecoding metrics: Mean acceptance length: 2.88, Mean draft length: 3.00, Accepted throughput: 82.59 tokens/s, Drafted throughput: 131.69 tokens/s, Accepted: 826 tokens, Drafted: 1317 tokens, Verified: 1317 tokens, Per-position acceptance rate: 0.793, 0.610, 0.478, Avg Draft acceptance rate: 62.7%
+2026-12-23T20:02:28+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:49462 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:02:30+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:49462 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:02:30+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:38106 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-23T20:02:37+01:00 gpu1 f4d7a0a5a659[1123]: (APIServer pid=1) INFO 12-23 19:02:37 [loggers.py:346] Engine 000: Avg prompt throughput: 192.1 tokens/s, Avg generation throughput: 67.1 tokens/s, Running: 0 reqs, Waiting: 0 reqs, Finished: 3 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 76.1%, MM cache hit rate: 60.0%
+2026-12-23T20:02:37+01:00 gpu1 f4d7a0a5a659[1123]: (APIServer pid=1) INFO 12-23 19:02:37 [spec_decode.py:150] SpecDecoding metrics: Mean acceptance length: 2.74, Mean draft length: 3.00, Accepted throughput: 43.10 tokens/s, Drafted throughput: 74.10 tokens/s, Accepted: 431 tokens, Drafted: 741 tokens, Verified: 741 tokens, Per-position acceptance rate: 0.713, 0.551, 0.482, Avg Draft acceptance rate: 58.2%
+2026-12-23T20:02:40+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:53764 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-23T20:02:47+01:00 gpu1 f4d7a0a5a659[1123]: (APIServer pid=1) INFO 12-23 19:02:47 [loggers.py:346] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 0 reqs, Waiting: 0 reqs, Finished: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 76.1%, MM cache hit rate: 60.0%
+2026-12-23T20:02:50+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:42366 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-23T20:03:01+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:42716 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-23T20:03:11+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:36946 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-23T20:03:21+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:42210 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-23T20:03:31+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:56724 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-23T20:03:41+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:47378 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-23T20:03:51+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:36408 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-23T20:04:01+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:33402 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-23T20:04:11+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:60474 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-23T20:04:22+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:46762 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-23T20:04:32+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:33992 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-23T20:04:42+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:54552 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-23T20:04:52+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:44858 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-23T20:05:02+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:50430 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-23T20:05:12+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:54884 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-23T20:05:22+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:51500 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-23T20:05:32+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:43288 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-23T20:05:42+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:37432 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-23T20:05:52+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:53680 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-23T20:06:02+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:34874 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-23T20:06:12+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:35274 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-23T20:06:23+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:52856 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-23T20:06:33+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:32836 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-23T20:06:43+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:48966 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-23T20:06:53+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:49182 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-23T20:07:03+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:52176 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-23T20:07:13+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:37418 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-23T20:07:23+01:00 gpu1 f4d7a0a5a659[1123]: INFO:     <IP-6>:57448 - "GET /metrics HTTP/1.1" 200 OK
