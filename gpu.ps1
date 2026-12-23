@@ -252,7 +252,7 @@ switch ($Command) {
     'bench' {
         $ip = Get-PublicIp
         Start-Watcher
-        Invoke-Remote $ip 'STABLE=1 /opt/stack/server/bench.sh bf16 nvfp4-ds'
+        Invoke-Remote $ip "STABLE=1 /opt/stack/server/bench.sh $Variant"
         New-Item -ItemType Directory -Force "$PSScriptRoot\results" | Out-Null
         $target = "$PSScriptRoot\results\report-$(Get-Date -Format yyyyMMdd-HHmm).md"
         & scp @SshOpts -q "root@${ip}:/opt/stack/server/out/report.md" $target

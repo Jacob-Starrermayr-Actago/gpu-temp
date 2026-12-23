@@ -15,7 +15,7 @@ Für die PRs mit den Logs außerdem [gh](https://cli.github.com/), angemeldet mi
 
 ```powershell
 .\gpu.ps1 start              # mietet als Spot und richtet alles ein, ab hier kostet es
-.\gpu.ps1 bench              # optional: Original gegen Darkstar, Bericht landet in results\
+.\gpu.ps1 bench              # optional: Suchqualität und Tempo auf Deutsch, Bericht landet in results\
 .\gpu.ps1 down               # holt die Logs, löscht dann Server und Disk
 ```
 
@@ -128,7 +128,8 @@ Ist der Server schon aus, kommt `down` nicht an die Logs und löscht nichts. Dan
 | `nvfp4-ds` | **Standard.** 4 Bit, auf der RTX PRO 6000 mit genau dieser vLLM-Version gemessen | HangGlidersRule/Darkstar-…-NVFP4 |
 | `nvfp4` | 4 Bit, auf Deutsch getestet, aber auf einer RTX PRO 4000 | excpt/Qwen3-Embedding-8B-NVFP4 |
 
-Versionen und Revisionen stehen fest in `server/config.sh`. Mehr als Original und Darkstar vergleichen, per `.\gpu.ps1 ssh`:
+Versionen und Revisionen stehen fest in `server/config.sh`. `bench` misst nur Darkstar in der laufenden Konfiguration.
+Vergleich mit dem Original und den anderen, per `.\gpu.ps1 ssh`:
 `STABLE=1 /opt/stack/server/bench.sh bf16 fp8 nvfp4 nvfp4-ds`
 
 ## Gut zu wissen

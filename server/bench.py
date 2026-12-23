@@ -1,7 +1,7 @@
 """Vergleicht Embedding-Varianten: Suchqualitaet, Aehnlichkeit zu BF16 und Tempo.
 
   python bench.py run <variante>   Vektoren und Tempo gegen den laufenden Server messen
-  python bench.py report           alle fertigen Varianten gegen bf16 auswerten
+  python bench.py report           alle fertigen Varianten auswerten, gegen bf16, falls das auch gemessen ist
 """
 import base64
 import http.client
@@ -136,15 +136,16 @@ def interval(delta, n=2000):
 
 def report():
     names = sorted((p.parent.name for p in OUT.glob("*/result.json")), key=lambda n: (n != "bf16", n))
-    if not names or names[0] != "bf16":
-        sys.exit("bf16 fehlt, ohne Referenz kein Vergleich")
+    if not names:
+        sys.exit("Noch nichts gemessen")
+    ref = names[0] == "bf16"
     speed = {n: json.loads((OUT / n / "result.json").read_text()) for n in names}
 
     print("# Vergleich Qwen3-Embedding-8B\n")
     print("Prozentwerte, Differenz in Punkten zu bf16 mit 95-%-Intervall. Schliesst das Intervall 0 ein, "
-          "ist kein Unterschied nachweisbar.\n")
+          "ist kein Unterschied nachweisbar.\n" if ref else "Prozentwerte, ohne Vergleich zum Original (bf16).\n")
     for s in datasets():
-        if not (OUT / "bf16" / f"{s.name}.docs.npy").exists():
+        if not (OUT / names[0] / f"{s.name}.docs.npy").exists():
             continue
         ids = {d["id"]: i for i, d in enumerate(read(s / "corpus.jsonl"))}
         relevant = [{ids[r] for r in q["relevant"]} for q in read(s / "queries.jsonl")]
@@ -154,13 +155,16 @@ def report():
             print("| Variante | nDCG@10 | Differenz | Platz 1 | Top 10 | Kosinus zu bf16 (Mittel / schlechteste 1 %) "
                   "| Fragen gegen bf16-Index |")
             print("|---|---|---|---|---|---|---|")
-            bq, bd = (norm(v, dim) for v in vecs["bf16"])
-            base = score(bq, bd, relevant)
+            if ref:
+                bq, bd = (norm(v, dim) for v in vecs["bf16"])
+                base = score(bq, bd, relevant)
             for n in names:
                 q, d = (norm(v, dim) for v in vecs[n])
                 res = score(q, d, relevant)
                 m = res.mean(axis=0) * 100
-                if n == "bf16":
+                if not ref:
+                    diff, mixed, cos_txt = "-", "-", "-"
+                elif n == "bf16":
                     diff, mixed, cos_txt = "Referenz", "-", "1"
                 else:
                     delta = (res[:, 0] - base[:, 0]) * 100
@@ -172,13 +176,13 @@ def report():
                 print(f"| {n} | {m[0]:.2f} | {diff} | {m[1]:.1f} | {m[2]:.1f} | {cos_txt} | {mixed} |")
             print()
 
-    b = speed["bf16"]
+    b = speed[names[0]]
     print("## Tempo\n")
     print(f"Kurz = ca. {b['kurz']['tok_pro_text']:.0f} Token pro Text, lang = ca. {b['lang']['tok_pro_text']:.0f}.\n")
     print("| Variante | Token/s kurz | Token/s lang | Einzelanfrage |")
     print("|---|---|---|---|")
     for n in names:
-        cells = [f"{speed[n][k]['tok_s']:,.0f} ({speed[n][k]['tok_s'] / b[k]['tok_s']:.2f}x)" for k in ("kurz", "lang")]
+        cells = [f"{speed[n][k]['tok_s']:,.0f}" + (f" ({speed[n][k]['tok_s'] / b[k]['tok_s']:.2f}x)" if ref else "") for k in ("kurz", "lang")]
         print(f"| {n} | {cells[0]} | {cells[1]} | {speed[n]['anfrage_ms_p50']:.1f} ms |")
 
 

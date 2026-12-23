@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Testet alle Varianten nacheinander. Fertige werden uebersprungen, Abbrechen und Neustarten ist also ok.
 #   ./bench.sh                 alle
-#   ./bench.sh bf16 nvfp4-ds   nur diese (bf16 ist die Referenz und muss dabei sein)
+#   ./bench.sh bf16 nvfp4-ds   nur diese (mit bf16 dabei gibt es einen Vergleich zum Original)
 #   STABLE=1 ./bench.sh ...    im selben Modus messen, in dem serve und embed laufen
 set -uo pipefail
 cd "$(dirname "$0")"
