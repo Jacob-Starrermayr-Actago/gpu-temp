@@ -9,8 +9,9 @@ cd "$(dirname "$0")"
 ln -sf /usr/share/zoneinfo/Europe/Berlin /etc/localtime
 
 # Systemlog: auf der Disk behalten, nichts wegen Menge verwerfen, alle 10 s sichern (sonst alle 5 Minuten).
+# SystemKeepFree: Ab Werk haelt journald 4 GB frei und loescht dafuer alte Eintraege, sobald die Gewichte die Disk fuellen.
 mkdir -p /etc/systemd/journald.conf.d
-printf '[Journal]\nStorage=persistent\nSystemMaxUse=5G\nRateLimitIntervalSec=0\nSyncIntervalSec=10s\n' \
+printf '[Journal]\nStorage=persistent\nSystemMaxUse=5G\nSystemKeepFree=500M\nRateLimitIntervalSec=0\nSyncIntervalSec=10s\n' \
   >/etc/systemd/journald.conf.d/gpu-stack.conf
 systemctl restart systemd-journald
 

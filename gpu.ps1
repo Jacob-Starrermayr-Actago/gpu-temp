@@ -76,8 +76,9 @@ function Get-SshKeys {
     $lines | Select-Object -Unique
 }
 
+# -n: Ohne Fenster (watch) wartet ssh unter Windows sonst manchmal ewig auf Eingaben, obwohl der Befehl fertig ist.
 function Invoke-Remote([string]$Ip, [string]$Script) {
-    & ssh @SshOpts "root@$Ip" $Script
+    & ssh -n @SshOpts "root@$Ip" $Script
     if ($LASTEXITCODE -eq 255) { throw 'Verbindung zum Server verloren. Ursache: .\gpu.ps1 check' }
     if ($LASTEXITCODE -ne 0) { throw "Befehl auf dem Server fehlgeschlagen: $Script" }
 }
@@ -124,7 +125,7 @@ function Send-Reports([switch]$Final) {
         $ip = Get-PublicIp
         $flag = if ($Final) { '--final' }
         while ($true) {
-            $line = & ssh @SshOpts -o BatchMode=yes "root@$ip" "/opt/stack/server/report.py $flag"
+            $line = & ssh -n @SshOpts -o BatchMode=yes "root@$ip" "/opt/stack/server/report.py $flag"
             if ($LASTEXITCODE -ne 0) { throw 'Bericht konnte auf dem Server nicht erstellt werden' }
             if (-not $line) { return }
             $run = $line | Select-Object -Last 1 | ConvertFrom-Json
@@ -163,7 +164,7 @@ function Show-Check {
         if ($server.state -eq 'stopped') { break }
         if ($server.state -eq 'started') {
             $ip = Get-ServerIp $server
-            & ssh @SshOpts -o BatchMode=yes "root@$ip" 'true'
+            & ssh -n @SshOpts -o BatchMode=yes "root@$ip" 'true'
             if ($LASTEXITCODE -eq 0) { $sshOk = $true; break }
         }
         # Beim Herunterfahren meldet die API kurz noch den alten Zustand, deshalb bis zu 90 Sekunden warten.
@@ -232,7 +233,7 @@ switch ($Command) {
         }
         $ip = Get-PublicIp
         foreach ($try in 1..30) {
-            & ssh @SshOpts -o BatchMode=yes "root@$ip" 'mkdir -p /opt/stack'
+            & ssh -n @SshOpts -o BatchMode=yes "root@$ip" 'mkdir -p /opt/stack'
             if ($LASTEXITCODE -eq 0) { break }
             if ($try -eq 30) { throw 'SSH nicht erreichbar' }
             Start-Sleep -Seconds 5
@@ -331,7 +332,7 @@ switch ($Command) {
         }
         $ip = Get-PublicIp
         foreach ($try in 1..30) {
-            & ssh @SshOpts -o BatchMode=yes "root@$ip" "shutdown -c; shutdown -h +$($Hours * 60)"
+            & ssh -n @SshOpts -o BatchMode=yes "root@$ip" "shutdown -c; shutdown -h +$($Hours * 60)"
             if ($LASTEXITCODE -eq 0) { break }
             if ($try -eq 30) { throw 'SSH nicht erreichbar' }
             Start-Sleep -Seconds 5

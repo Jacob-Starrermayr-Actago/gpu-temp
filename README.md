@@ -83,6 +83,21 @@ Gemessen am 23.12.2026 neben dem unbelasteten Muse, `reasoning_effort: "low"`, j
 | 8 | 982 | 615 |
 | 32 | 1.731 | 1.099 |
 
+**Für deutsche Texte nicht geeignet.** In rund 40 % der Texte (je etwa 500 Wörter) stehen einzelne chinesische Wörter, bei Muse
+in keinem von 32. An unseren Einstellungen liegt das nicht, auch voller KV-Cache und Betrieb ohne MTP ändern nichts:
+
+| Einstellung | Code-Aufgaben richtig (`low`) | Texte mit fremden Zeichen |
+|---|---|---|
+| KV-Cache NVFP4, MTP (Standard in `qwen4.sh`) | 201 von 240 | 13 von 32 |
+| KV-Cache in voller Genauigkeit, MTP | 201 von 240 | 15 von 32 |
+| KV-Cache in voller Genauigkeit, ohne MTP | 201 von 240 | 13 von 32 |
+| Muse zum Vergleich | 225 von 240 | 0 von 32 |
+
+Temperatur 0.3 senkt den Anteil von 19 auf 8 von 48 Texten, ein Systemprompt („nur Deutsch“) hilft nicht, `high` macht es
+schlechter (30 von 48). Ob das am Modell selbst oder an den NVFP4-Gewichten liegt, ist offen: Die BF16-Gewichte passten nicht mehr
+auf die Disk. MTP bringt bei einer Anfrage 45 % mehr Tempo (244 statt 168 Token/s), bei 32 gleichzeitigen nichts mehr.
+Stark ist der lange Kontext: 899.000 Token in einer Anfrage, alle drei versteckten Angaben gefunden, 35 Sekunden.
+
 ## Zugänge per SSH
 
 Auf den Server dürfen der eigene Schlüssel (`~\.ssh\id_ed25519`) und jeder öffentliche Schlüssel in `ssh-keys\`, eine
