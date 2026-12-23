@@ -20,7 +20,9 @@ Für die PRs mit den Logs außerdem [gh](https://cli.github.com/), angemeldet mi
 ```
 
 `start` macht nacheinander `up`, `setup`, `serve` und `gateway`. Bricht es ab, einfach nochmal starten.
-`-OnDemand` mietet ohne Unterbrechungsrisiko zum doppelten Preis, `-Hours 8` stellt die Notbremse auf 8 statt 4 Stunden.
+Ist keine Karte frei, versucht es `start` eine Stunde lang jede Minute neu (`-WaitMinutes`). Freie Karten zeigt `upctl zone devices`.
+`-OnDemand` mietet ohne Unterbrechungsrisiko zum doppelten Preis, `-OrOnDemand` nur, wenn kein Spot frei ist.
+`-Hours 8` stellt die Notbremse auf 8 statt 4 Stunden.
 
 ## API benutzen
 

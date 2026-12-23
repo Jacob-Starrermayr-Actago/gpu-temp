@@ -8,8 +8,10 @@ param(
     [string]$Variant = 'nvfp4-ds',
     [string]$File,
     [switch]$OnDemand,
+    [switch]$OrOnDemand,
     [switch]$Force,
-    [int]$Hours = 4
+    [int]$Hours = 4,
+    [int]$WaitMinutes = 60
 )
 $ErrorActionPreference = 'Stop'
 $Name = 'gpu1'
@@ -193,7 +195,7 @@ switch ($Command) {
     'start' {
         # Alles in einem: mieten, einrichten, Darkstar starten, Zugang oeffnen. Kann bei Abbruch wiederholt werden.
         $server = Get-GpuServer
-        if (-not $server) { & $PSCommandPath up -OnDemand:$OnDemand }
+        if (-not $server) { & $PSCommandPath up -OnDemand:$OnDemand -OrOnDemand:$OrOnDemand -WaitMinutes $WaitMinutes }
         elseif ($server.state -ne 'started') { & $PSCommandPath resume -Hours $Hours }
         & $PSCommandPath setup -Hours $Hours
         & $PSCommandPath serve $Variant
@@ -202,11 +204,25 @@ switch ($Command) {
     'up' {
         if (Get-GpuServer) { throw "$Name laeuft oder existiert schon. Siehe: .\gpu.ps1 status" }
         "PRs mit Logs gehen an: $(Get-LogRepo)"  # vor dem Mieten, damit eine fehlende GitHub-Anmeldung nichts kostet
-        $plan = if ($OnDemand) { 'GPU-16xCPU-80GB-1xRTXPRO6000' } else { 'GPU-SPOT-16xCPU-80GB-1xRTXPRO6000' }
+        $plans = @('GPU-SPOT-16xCPU-80GB-1xRTXPRO6000', 'GPU-16xCPU-80GB-1xRTXPRO6000')
+        if ($OnDemand) { $plans = $plans[1..1] } elseif (-not $OrOnDemand) { $plans = $plans[0..0] }
         $keyArgs = Get-SshKeys | ForEach-Object { '--ssh-keys', (($_ -split '\s+')[0..1] -join ' ') }
         Remove-Item $KnownHosts, $DeadlineFile -ErrorAction SilentlyContinue
-        Invoke-Upctl server create --title $Name --hostname $Name --zone $Zone --plan $plan --os $Template `
-            --os-storage-size $DiskGB @keyArgs --wait
+        $until = (Get-Date).AddMinutes($WaitMinutes)
+        :warten while ($true) {
+            foreach ($plan in $plans) {
+                $ErrorActionPreference = 'Continue'  # upctl schreibt auch seinen Fortschritt nach stderr
+                $out = (& $Upctl server create --title $Name --hostname $Name --zone $Zone --plan $plan --os $Template `
+                    --os-storage-size $DiskGB @keyArgs --wait 2>&1 | ForEach-Object { "$_" }) -join "`n"
+                $code = $LASTEXITCODE
+                $ErrorActionPreference = 'Stop'
+                if ($code -eq 0) { Write-Event "gemietet: $plan"; "Gemietet: $plan"; break warten }
+                if ($out -notmatch 'SERVER_RESOURCES_UNAVAILABLE') { throw "Mieten fehlgeschlagen: $out" }
+                "$(Get-Date -Format HH:mm) Nicht frei: $plan"
+            }
+            if ((Get-Date) -ge $until) { throw "Seit $WaitMinutes Minuten keine Karte frei. Es wurde nichts gemietet." }
+            Start-Sleep -Seconds 60
+        }
         "Laeuft. Weiter mit: .\gpu.ps1 setup"
     }
     'setup' {
