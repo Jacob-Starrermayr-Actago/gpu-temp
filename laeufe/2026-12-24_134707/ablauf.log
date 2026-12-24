@@ -1,0 +1,42 @@
+2026-12-24T13:41:14+01:00 gpu1 gpu-stack[1966]: === setup.sh
+2026-12-24T13:41:14+01:00 gpu1 gpu-stack[1966]: Shutdown scheduled for Thu 2026-12-24 19:41:14 CET, use 'shutdown -c' to cancel.
+2026-12-24T13:41:14+01:00 gpu1 gpu-stack[1966]: NVIDIA RTX PRO 6000 Blackwell Server Edition, 97887 MiB, 595.112.07
+2026-12-24T13:41:23+01:00 gpu1 gpu-stack[1966]: Running kernel seems to be up-to-date.
+2026-12-24T13:41:23+01:00 gpu1 gpu-stack[1966]: Restarting services...
+2026-12-24T13:41:23+01:00 gpu1 gpu-stack[1966]:  systemctl restart polkit.service
+2026-12-24T13:41:23+01:00 gpu1 gpu-stack[1966]: Service restarts being deferred:
+2026-12-24T13:41:23+01:00 gpu1 gpu-stack[1966]:  /etc/needrestart/restart.d/dbus.service
+2026-12-24T13:41:23+01:00 gpu1 gpu-stack[1966]:  systemctl restart unattended-upgrades.service
+2026-12-24T13:41:23+01:00 gpu1 gpu-stack[1966]: No containers need to be restarted.
+2026-12-24T13:41:23+01:00 gpu1 gpu-stack[1966]: No user sessions are running outdated binaries.
+2026-12-24T13:41:23+01:00 gpu1 gpu-stack[1966]: No VM guests are running outdated hypervisor (qemu) binaries on this host.
+2026-12-24T13:41:28+01:00 gpu1 gpu-stack[1966]: Lade Images und Darkstar parallel (zusammen ca. 15 GB) ...
+2026-12-24T13:41:28+01:00 gpu1 gpu-stack[1966]: Lade Modell nvfp4-ds ...
+2026-12-24T13:41:29+01:00 gpu1 gpu-stack[1966]: Hint: The `hf-cli` skill is not installed. Run `hf skills add -g` to teach your AI agents how to use the `hf` CLI.
+2026-12-24T13:41:29+01:00 gpu1 gpu-stack[1966]: Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-12-24T13:42:47+01:00 gpu1 gpu-stack[1966]: docker.io/library/caddy:2.11.9@sha256:ba5419d52b77fc3e52d78418342ed27f009d9d36dbae790d12a5dfbbde1b4ab7
+2026-12-24T13:42:52+01:00 gpu1 gpu-stack[1966]: ghcr.io/berriai/litellm:v1.108.33@sha256:3cb4df70b7ef8029c6b8cbf7421b11b96e4eee9636bb8e49bdf47f4737eef35c
+2026-12-24T13:43:44+01:00 gpu1 gpu-stack[1966]: docker.io/vllm/vllm-openai:v0.32.0@sha256:befccf0e7e4089aa23926bb6f887a85c0d46c2a99e6de5c5ffdf5cb7957c5b34
+2026-12-24T13:43:44+01:00 gpu1 gpu-stack[1966]: GPU im Container:
+2026-12-24T13:44:03+01:00 gpu1 gpu-stack[1966]: GPU 0: NVIDIA RTX PRO 6000 Blackwell Server Edition (UUID: GPU-1aa14afb-207a-62da-896f-3fdba22cc2cd)
+2026-12-24T13:44:03+01:00 gpu1 gpu-stack[1966]: 4.9G        /opt/models/nvfp4-ds
+2026-12-24T13:44:03+01:00 gpu1 gpu-stack[1966]: Messwerte (kommen alle 10 s dazu):
+2026-12-24T13:44:03+01:00 gpu1 gpu-stack[1966]: zeit,load1,ram_mb,disk_frei_gb,utilization.gpu,utilization.memory,memory.used,temperature.gpu,power.draw,clocks.sm,clocks_event_reasons.active,ecc.errors.uncorrected.volatile.total
+2026-12-24T13:44:03+01:00 gpu1 gpu-stack[1966]: 2026-12-24T13:43:55+01:00,2.60,2344,43,0, 0, 0, 31, 31.96, 180, 0x0000000000000000, 0
+2026-12-24T13:44:03+01:00 gpu1 gpu-stack[1966]: SETUP FERTIG
+2026-12-24T13:45:02+01:00 gpu1 gpu-stack[4304]: === serve.sh nvfp4-4b
+2026-12-24T13:45:02+01:00 gpu1 gpu-stack[4304]: Lade Modell nvfp4-4b ...
+2026-12-24T13:45:03+01:00 gpu1 gpu-stack[4304]: Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-12-24T13:45:33+01:00 gpu1 gpu-stack[4304]: Starte nvfp4-4b ...
+2026-12-24T13:47:04+01:00 gpu1 gpu-stack[4304]: Model loading took 2.65 GiB
+2026-12-24T13:47:04+01:00 gpu1 gpu-stack[4304]: Using CutlassNvFp4LinearKernel for NVFP4 GEMM
+2026-12-24T13:47:04+01:00 gpu1 gpu-stack[4304]: nvfp4-4b bereit
+2026-12-24T13:56:13+01:00 gpu1 gpu-stack[8897]: === bash
+2026-12-24T13:56:13+01:00 gpu1 gpu-stack[8897]: Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-12-24T13:56:13+01:00 gpu1 gpu-stack[8897]: Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-12-24T13:56:13+01:00 gpu1 gpu-stack[8897]: Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-12-24T14:07:32+01:00 gpu1 gpu-stack[13382]: === serve.sh nvfp4-ds
+2026-12-24T14:07:33+01:00 gpu1 gpu-stack[13382]: Starte nvfp4-ds ...
+2026-12-24T14:08:48+01:00 gpu1 gpu-stack[13382]: Model loading took 4.81 GiB
+2026-12-24T14:08:48+01:00 gpu1 gpu-stack[13382]: Using CutlassNvFp4LinearKernel for NVFP4 GEMM
+2026-12-24T14:08:48+01:00 gpu1 gpu-stack[13382]: nvfp4-ds bereit
