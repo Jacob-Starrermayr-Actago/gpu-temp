@@ -26,6 +26,21 @@ Ist keine Karte frei, versucht es `start` eine Stunde lang jede Minute neu (`-Wa
 `-OnDemand` mietet ohne Unterbrechungsrisiko zum doppelten Preis, `-OrOnDemand` nur, wenn kein Spot frei ist.
 `-Hours 8` stellt die Notbremse auf 8 statt 4 Stunden.
 
+## Grundrezept
+
+Qwen3-Embedding-8B in 4 Bit (Darkstar NVFP4), vLLM v0.32.0, stabiler Modus, **1024 Dimensionen**. `start` richtet genau das ein,
+`embed` und die API liefern ohne weitere Angabe 1024 Dimensionen, auf Länge 1 normiert.
+
+Gemessen am 23.12.2026 auf einer RTX PRO 6000, nDCG@10 auf Deutsch:
+
+| Dimensionen | GermanDPR | GermanQuAD | Speicher je 1 Mio. Texte (float32) |
+|---|---|---|---|
+| **1024** | 82,6 | 96,7 | 4,1 GB |
+| 4096 | 83,2 | 97,0 | 16,4 GB |
+
+Tempo: 75.000 Token/s bei etwa 200 Token pro Text, 70.000 bei 380, 60.000 bei 3.200. Die GPU rechnet immer alle 4096 Dimensionen aus,
+1024 spart also Speicher, Leitung und Suchzeit, aber keine GPU-Zeit. Die Karte hängt dabei am Stromlimit (587 von 600 W).
+
 ## API benutzen
 
 Alles läuft auf dem GPU-Server, auf der Gegenseite ist nichts zu installieren:
@@ -39,12 +54,13 @@ Internet -> Caddy (HTTPS, 443) -> LiteLLM (prüft den Key) -> vLLM
 ```python
 from openai import OpenAI
 client = OpenAI(base_url="https://<IP>/v1", api_key="sk-...")
-client.embeddings.create(model="qwen3-embedding-8b", input=["Text"], dimensions=1024)
+client.embeddings.create(model="qwen3-embedding-8b", input=["Text"])  # 1024 Dimensionen
 ```
 
 - **Für Durchsatz immer `encoding_format: "base64"` mitschicken**, das OpenAI-Python-Paket macht das von selbst. Als Zahlen
-  ist ein Vektor rund 88 KB groß, als base64 22 KB, mit `dimensions: 1024` noch 5,5 KB. Bei Volllast sind das etwa 260, 65 und
-  16 Mbit/s, sonst bremst die Leitung statt der GPU. 64 Texte pro Anfrage und 16 Anfragen gleichzeitig reichen.
+  ist ein Vektor rund 22 KB groß, als base64 5,5 KB. Bei Volllast sind das etwa 65 und 16 Mbit/s, sonst bremst die Leitung
+  statt der GPU. 64 Texte pro Anfrage und 16 Anfragen gleichzeitig reichen.
+- Andere Größen gehen mit `dimensions`, zum Beispiel 4096. Nie zwei Größen in einem Index mischen.
 - Von außen offen sind nur `/v1/embeddings`, `/v1/chat/completions` und `/v1/models`, alles andere gibt 404. vLLM und LiteLLM hören nur auf 127.0.0.1.
 - Ein falscher Key gibt 400 („No connected db"), kein Key gibt 401. Mehrere Keys oder Limits bräuchten Postgres.
 - Der Key bleibt gleich, auch auf einem neuen Server, solange `.litellm.env` lokal existiert. Datei löschen und `gateway`
@@ -112,7 +128,7 @@ Anmelden: `ssh root@<IP>`. Das ist voller Root-Zugang. Einen anderen Schlüssel 
 Für große Mengen, geht direkt an vLLM. Eine JSONL-Zeile pro Text (`{"id": "d1", "text": "..."}`):
 
 ```powershell
-.\gpu.ps1 embed -File texte.jsonl    # Ergebnis: results\texte.nvfp4-ds.sqlite
+.\gpu.ps1 embed -File texte.jsonl    # Ergebnis: results\texte.nvfp4-ds-1024.sqlite
 ```
 
 Außerdem: `status` (Server, Disks, Guthaben), `ssh`, `extend -Hours 2` (Notbremse neu stellen), `serve <variante>`,
@@ -153,7 +169,7 @@ Deshalb holen `bench`, `embed` und `down` die Logs vorher nach `logs\<Zeit>\`, j
 | `kernel.log`, `zustand.txt` | GPU-Fehler (Xid), Neustarts, Container, `nvidia-smi -q` |
 | `bench\` | Ergebnisse je Variante |
 
-Auf dem eigenen Rechner: `logs\gpu-ps1.log` (jeder Befehl mit Zeit und Fehler) und `results\<datei>.<variante>.log` zu jedem `embed`.
+Auf dem eigenen Rechner: `logs\gpu-ps1.log` (jeder Befehl mit Zeit und Fehler) und `results\<datei>.<variante>-1024.log` zu jedem `embed`.
 Eingebettete Texte, Chats und der API-Key werden nicht geloggt.
 
 ### Automatischer PR nach jedem Lauf

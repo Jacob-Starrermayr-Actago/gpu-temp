@@ -21,7 +21,7 @@ OUT = pathlib.Path(os.environ.get("OUT_DIR", HERE / "out"))
 HOST, PORT = "127.0.0.1", int(os.environ.get("PORT", 8000))
 PREFIX = "Instruct: Given a web search query, retrieve relevant passages that answer the query\nQuery:"
 BATCH, WORKERS = 16, 16
-DIMS = (4096, 1024)
+DIMS = (1024, 4096)  # 1024 ist das Grundrezept
 _local = threading.local()
 
 

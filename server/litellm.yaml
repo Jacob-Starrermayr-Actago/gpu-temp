@@ -3,6 +3,7 @@ model_list:
     litellm_params:
       model: hosted_vllm/emb
       api_base: http://127.0.0.1:8000/v1
+      dimensions: 1024 # Grundrezept, gilt ohne eigene Angabe in der Anfrage
     model_info:
       mode: embedding
   - model_name: muse-glimmer-1.5

@@ -4,8 +4,8 @@
 """Bettet eine JSONL-Datei ein und speichert laufend lokal. Normalerweise ueber: .\\gpu.ps1 embed -File texte.jsonl
 
 Eingabe: eine Zeile pro Text, {"id": "d1", "text": "..."}
-Ausgabe: results/<dateiname>.<variante>.sqlite, Tabelle vectors(id, vec), daneben ein Protokoll als .log
-         lesen mit numpy: np.frombuffer(vec, dtype="<f4")
+Ausgabe: results/<dateiname>.<variante>-1024.sqlite, Tabelle vectors(id, vec), daneben ein Protokoll als .log
+         lesen mit numpy: np.frombuffer(vec, dtype="<f4"), 1024 Werte, auf Laenge 1 normiert
 Neu starten macht genau da weiter, wo es aufgehoert hat.
 Exit-Code 0 = fertig, 2 = Server nicht mehr erreichbar (Fortschritt ist gespeichert).
 """
@@ -23,6 +23,7 @@ import time
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 
 BATCH, WORKERS = 16, 16
+DIM = 1024  # Grundrezept, Fragen und Dokumente muessen gleich viele Dimensionen haben
 PAUSES = (2, 5, 10, 15)  # Wartezeiten zwischen den Versuchen, danach gilt der Server als weg
 local = threading.local()
 gone = threading.Event()
@@ -44,7 +45,7 @@ class BadInput(Exception):
 def post(port, texts):
     if getattr(local, "conn", None) is None:
         local.conn = http.client.HTTPConnection("127.0.0.1", port, timeout=120)
-    body = json.dumps({"model": "emb", "input": texts, "encoding_format": "base64"})
+    body = json.dumps({"model": "emb", "input": texts, "dimensions": DIM, "encoding_format": "base64"})
     try:
         local.conn.request("POST", "/v1/embeddings", body, {"Content-Type": "application/json"})
         resp = local.conn.getresponse()
@@ -58,7 +59,10 @@ def post(port, texts):
     if resp.status != 200:
         raise OSError(f"HTTP {resp.status}: {raw[:200]!r}")
     rows = sorted(json.loads(raw)["data"], key=lambda r: r["index"])
-    return [base64.b64decode(r["embedding"]) for r in rows]
+    vecs = [base64.b64decode(r["embedding"]) for r in rows]
+    if any(len(v) != DIM * 4 for v in vecs):
+        raise ValueError(f"Server liefert {len(vecs[0]) // 4} statt {DIM} Dimensionen")
+    return vecs
 
 
 def post_retry(port, texts):
@@ -111,7 +115,7 @@ def main():
     a = ap.parse_args()
 
     a.out.mkdir(parents=True, exist_ok=True)
-    target = a.out / f"{a.file.stem}.{a.variant}.sqlite"  # je Variante eine Datei, nie mischen
+    target = a.out / f"{a.file.stem}.{a.variant}-{DIM}.sqlite"  # je Variante eine Datei, nie mischen
     logging.basicConfig(filename=target.with_suffix(".log"), encoding="utf-8", level=logging.INFO,
                         format="%(asctime)s %(message)s", datefmt="%Y-%m-%dT%H:%M:%S%z")
     db = sqlite3.connect(target)
