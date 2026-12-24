@@ -4,6 +4,7 @@
 
 Mietet eine RTX PRO 6000 bei UpCloud und startet Qwen3-Embedding-8B in 4 Bit (Darkstar NVFP4) mit vLLM.
 Auf Wunsch läuft Muse Glimmer 1.5 30B (Chat, Bilder, Videos) auf derselben Karte mit.
+Dazu gibt es einen Reranker (Nemotron 3.5 Rerank 8B oder Qwen3-Reranker-8B, beide NVFP4).
 Öffentlich erreichbar über LiteLLM mit API-Key und HTTPS.
 
 ## Voraussetzungen
@@ -16,6 +17,7 @@ Für die PRs mit den Logs außerdem [gh](https://cli.github.com/), angemeldet mi
 
 ```powershell
 .\gpu.ps1 start              # mietet als Spot und richtet alles ein, ab hier kostet es
+.\gpu.ps1 rerank             # optional: Reranker dazu starten
 .\gpu.ps1 muse               # optional: Muse Glimmer 1.5 dazu starten
 .\gpu.ps1 bench              # optional: Suchqualität und Tempo auf Deutsch, Bericht landet in results\
 .\gpu.ps1 down               # holt die Logs, löscht dann Server und Disk
@@ -61,11 +63,44 @@ client.embeddings.create(model="qwen3-embedding-8b", input=["Text"])  # 1024 Dim
   ist ein Vektor rund 22 KB groß, als base64 5,5 KB. Bei Volllast sind das etwa 65 und 16 Mbit/s, sonst bremst die Leitung
   statt der GPU. 64 Texte pro Anfrage und 16 Anfragen gleichzeitig reichen.
 - Andere Größen gehen mit `dimensions`, zum Beispiel 4096. Nie zwei Größen in einem Index mischen.
-- Von außen offen sind nur `/v1/embeddings`, `/v1/chat/completions` und `/v1/models`, alles andere gibt 404. vLLM und LiteLLM hören nur auf 127.0.0.1.
+- Von außen offen sind nur `/v1/embeddings`, `/v1/rerank`, `/v1/chat/completions` und `/v1/models`, alles andere gibt 404. vLLM und LiteLLM hören nur auf 127.0.0.1.
 - Ein falscher Key gibt 400 („No connected db"), kein Key gibt 401. Mehrere Keys oder Limits bräuchten Postgres.
 - Der Key bleibt gleich, auch auf einem neuen Server, solange `.litellm.env` lokal existiert. Datei löschen und `gateway`
   auf einem neuen Server starten erzeugt einen neuen. Die IP ändert sich nach `down` wahrscheinlich.
 - LiteLLM nie auf `latest` stellen: v1.107.0 wurde im Oktober 2026 manipuliert verteilt. Die Version steht fest in `server/config.sh`.
+
+## Reranker
+
+`.\gpu.ps1 rerank` startet einen Reranker neben Darkstar, erreichbar unter `/v1/rerank` im Format von Cohere, Modellname `reranker`:
+
+```python
+requests.post("https://<IP>/v1/rerank", headers={"Authorization": "Bearer sk-..."},
+              json={"model": "reranker", "query": "Frage", "documents": ["Text A", "Text B"], "top_n": 2})
+```
+
+| `-Reranker` | Modell | Lizenz |
+|---|---|---|
+| `nemotron` (Standard) | Nemotron 3.5 Rerank 8B, Quant von Darkstar, mit genau dieser vLLM-Version vermessen | OpenMDW-1.1 |
+| `qwen3` | Qwen3-Reranker-8B, Quant von excpt, auf Deutsch getestet | Apache-2.0 |
+| `qwen3-recht` | derselbe, die eingebaute Anweisung nennt deutsche Rechtstexte statt Websuche | Apache-2.0 |
+
+- Es läuft immer nur einer. Sein Anteil am GPU-Speicher ist `RERANK_MEM` in `server/config.sh` (0.12, rund 11 GB).
+- Alle Werte liegen zwischen 0 und 1, die Skalen sind aber verschieden. Nemotron liegt laut Modellkarte meist zwischen 0,02 und 0,12.
+  **Eine Schwelle vom alten Reranker nie übernehmen**, sondern mit `rerank-test` neu bestimmen.
+- Beim Start prüft `rerank.sh` an einem Beispiel, ob die passende Stelle vorn liegt. Eine falsche Vorlage fiele sonst nicht auf.
+
+### Reranker vergleichen
+
+`.\gpu.ps1 rerank-test` misst alle drei nacheinander auf eigenen Fragen und holt die Ergebnisse nach `results\rerank\`:
+
+- wie oft die richtige Stelle in den Top 5 und auf Platz 1 landet, für 20 bis 200 Kandidaten
+- welche Schwelle passt, gemessen an Fragen ohne passenden Kandidaten
+- wie lange eine Frage dauert, auch während nebenher eine große Einbettung läuft
+
+Die Testdaten liegen in `data\rerank\`, das Format steht oben in `server/rerank_test.py`. Nach einem Abbruch nochmal starten, fertige
+Werte bleiben. `-Reranker nemotron,qwen3` nimmt nur diese, `-Share 0.5` nur die Hälfte der Fragen. Ist die GPU schon weg, wertet
+`uv run --no-project python server\rerank_test.py bericht` die gespeicherten Werte neu aus. Daten und Ergebnisse bleiben lokal,
+sie kommen nicht in den PR mit den Logs.
 
 ## Muse Glimmer 1.5
 
@@ -162,8 +197,8 @@ Deshalb holen `bench`, `embed` und `down` die Logs vorher nach `logs\<Zeit>\`, j
 | Datei | Inhalt |
 |---|---|
 | `alles.log` | komplettes Systemlog der Reihe nach, auch SSH und Herunterfahren |
-| `ablauf.log` | Ausgaben von `setup`, `serve`, `muse`, `gateway`, `bench` |
-| `vllm.log`, `muse.log`, `litellm.log`, `caddy.log` | die Dienste (`vllm.log` ist Darkstar), in `caddy.log` jede API-Anfrage mit IP, Status, Dauer und Größe |
+| `ablauf.log` | Ausgaben von `setup`, `serve`, `rerank`, `muse`, `gateway`, `bench` |
+| `vllm.log`, `rerank.log`, `muse.log`, `litellm.log`, `caddy.log` | die Dienste (`vllm.log` ist Darkstar), in `caddy.log` jede API-Anfrage mit IP, Status, Dauer und Größe |
 | `gpu.csv` | alle 10 s Auslastung, Speicher, Temperatur, Watt, Takt, Drosselung, ECC-Fehler, RAM, Disk |
 | `vllm-metrics.txt` | alle 10 s Tokens, Warteschlange und Laufzeiten aus vLLM |
 | `kernel.log`, `zustand.txt` | GPU-Fehler (Xid), Neustarts, Container, `nvidia-smi -q` |
@@ -174,12 +209,12 @@ Eingebettete Texte, Chats und der API-Key werden nicht geloggt.
 
 ### Automatischer PR nach jedem Lauf
 
-Kommt 5 Minuten lang keine Anfrage bei Darkstar oder Muse an, entsteht hier im Repo ein PR mit Zeitraum, Kennzahlen und den Logs seit
-dem letzten PR, abgelegt unter `laeufe/<Zeit>/`. Das gilt für API, `embed` und `bench`. `down` nimmt den letzten Lauf auch
+Kommt 5 Minuten lang keine Anfrage bei Darkstar, Reranker oder Muse an, entsteht hier im Repo ein PR mit Zeitraum, Kennzahlen und den Logs seit
+dem letzten PR, abgelegt unter `laeufe/<Zeit>/`. Das gilt für API, `embed`, `bench` und `rerank-test`. `down` nimmt den letzten Lauf auch
 ohne die 5 Minuten mit.
 
 - Den PR erstellt der eigene Rechner, auf dem Server liegt kein GitHub-Zugang. Dafür läuft `.\gpu.ps1 watch` unsichtbar im
-  Hintergrund, gestartet von `serve`, `muse`, `embed`, `bench` und `resume`. Es endet von selbst, wenn der Server aus ist.
+  Hintergrund, gestartet von `serve`, `rerank`, `rerank-test`, `muse`, `embed`, `bench` und `resume`. Es endet von selbst, wenn der Server aus ist.
 - War der Rechner aus, kommen die PRs beim nächsten `serve`, `embed`, `bench`, `watch` oder `down` nach.
 - Das Repo ist öffentlich: IPs, Mailadressen, Keys und in Fehlern zitierte Texte werden vorher ersetzt (`<IP-1>`, `<MAIL>`,
   `<KEY>`, `<TEXT>`). `alles.log` mit den SSH-Logins bleibt lokal.

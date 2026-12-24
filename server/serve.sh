@@ -25,24 +25,12 @@ if [ "$(docker inspect -f '{{.State.Running}} {{.Config.Labels.variant}}' emb 2>
   exit 0
 fi
 
-env=(-e HF_HUB_OFFLINE=1
-  -e VLLM_BATCH_INVARIANT="${STABLE:-0}"
-  -e VLLM_CACHE_ROOT=/cache/vllm -e TRITON_CACHE_DIR=/cache/triton
-  -e TORCHINDUCTOR_CACHE_DIR=/cache/inductor -e FLASHINFER_WORKSPACE_BASE=/cache/flashinfer
-  -e VLLM_FLASHINFER_AUTOTUNE_CACHE_DIR=/cache/fi-autotune)
-
-# CUDA-13-Images brauchen Treiber R580+; fuer aeltere gibt es einen Kompatibilitaetsmodus.
-driver=$(nvidia-smi --query-gpu=driver_version --format=csv,noheader | head -n1)
-if [ "${driver%%.*}" -lt 580 ]; then
-  echo "Treiber $driver ist aelter als 580, nutze CUDA-Kompatibilitaetsmodus"
-  env+=(-e VLLM_ENABLE_CUDA_COMPATIBILITY=1)
-fi
-
+set_vllm_env
 fetch_model "$model"
 fetch_model "${tokenizer:=$model}"
 docker rm -f emb >/dev/null 2>&1 || true
 docker run -d --name emb "${DOCKER_LOG[@]}" --label variant="$label" --gpus all --ipc=host -p 127.0.0.1:8000:8000 \
-  -v "$MODELS":/models:ro -v "$CACHE":/cache "${env[@]}" "$IMAGE" \
+  -v "$MODELS":/models:ro -v "$CACHE":/cache "${vllm_env[@]}" "$IMAGE" \
   "/models/$model" --tokenizer "/models/$tokenizer" --served-model-name emb \
   --runner pooling --hf-overrides '{"is_matryoshka": true}' \
   --max-model-len 28672 --enable-chunked-prefill --max-num-batched-tokens 8192 \
@@ -52,18 +40,7 @@ echo "Starte $variant ..."
 for _ in $(seq 1 240); do
   if curl -sf http://127.0.0.1:8000/health >/dev/null; then
     docker logs emb 2>&1 | grep -oE 'Model loading took [0-9.]+ GiB|Using [A-Za-z0-9]+ for [A-Za-z0-9 -]+' | sort -u || true
-    if [[ $variant == nvfp4* ]]; then
-      # vLLM weicht sonst still auf Rechenkerne aus, die langsam sind oder nur die Gewichte in 4 Bit nutzen.
-      kernel=$(docker logs emb 2>&1 | grep -oE 'Using [A-Za-z0-9]+ for NVFP4 GEMM' | awk '{print $2}' | sort -u | paste -sd' ' || true)
-      if [ -z "$kernel" ]; then
-        echo "WARNUNG: Im Log steht nicht, mit welchem NVFP4-Kern vLLM rechnet. Pruefen mit: docker logs emb | grep -i nvfp4"
-      elif ! [[ $kernel =~ ^(Cutlass|FlashInferCutlass|FlashInferCuteDsl)NvFp4LinearKernel$ ]]; then
-        echo "FEHLER: vLLM rechnet nicht mit einem schnellen NVFP4-Kern, sondern mit: $kernel"
-        docker logs emb 2>&1 | grep -iE 'warn.*(nvfp4|kernel|quant)|LinearKernel:' | head -n 15 || true
-        docker rm -f emb >/dev/null
-        exit 1
-      fi
-    fi
+    [[ $variant != nvfp4* ]] || check_nvfp4_kernel emb
     echo "$variant bereit"
     exit 0
   fi

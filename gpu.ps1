@@ -1,12 +1,16 @@
 # Steuert den GPU-Server bei UpCloud. Beispiele stehen in der README.
 param(
     [Parameter(Mandatory, Position = 0)]
-    [ValidateSet('start', 'up', 'setup', 'bench', 'serve', 'muse', 'gateway', 'embed', 'check', 'logs', 'watch', 'resume', 'tunnel', 'ssh', 'extend', 'status', 'down')]
+    [ValidateSet('start', 'up', 'setup', 'bench', 'serve', 'rerank', 'rerank-test', 'muse', 'gateway', 'embed', 'check', 'logs', 'watch', 'resume', 'tunnel', 'ssh', 'extend', 'status', 'down')]
     [string]$Command,
     [Parameter(Position = 1)]
     [ValidateSet('bf16', 'fp8', 'nvfp4', 'nvfp4-ds')]
     [string]$Variant = 'nvfp4-ds',
     [string]$File,
+    [ValidateSet('nemotron', 'qwen3', 'qwen3-recht')]
+    [string[]]$Reranker,
+    [ValidateRange(0.01, 1)]
+    [double]$Share = 1,
     [switch]$OnDemand,
     [switch]$OrOnDemand,
     [switch]$Force,
@@ -265,6 +269,37 @@ switch ($Command) {
         Invoke-Remote (Get-PublicIp) "STABLE=1 /opt/stack/server/serve.sh $Variant"
         Start-Watcher
     }
+    'rerank' {
+        $name = if ($Reranker) { $Reranker[0] } else { 'nemotron' }
+        Invoke-Remote (Get-PublicIp) "/opt/stack/server/rerank.sh $name"
+        Start-Watcher
+    }
+    'rerank-test' {
+        # Misst alle Reranker nacheinander neben Darkstar. Nach einem Abbruch einfach nochmal starten, fertige Werte bleiben.
+        if (-not (Test-Path "$PSScriptRoot\data\rerank\fragen.jsonl.gz")) { throw 'Testdaten fehlen: data\rerank, Format steht in server\rerank_test.py' }
+        $names = if ($Reranker) { $Reranker } else { 'nemotron', 'qwen3', 'qwen3-recht' }
+        $target = "$PSScriptRoot\results\rerank"
+        $ip = Get-PublicIp
+        Invoke-Remote $ip 'mkdir -p /opt/stack/data /opt/stack/results/rerank'
+        & scp @SshOpts -q -r "$PSScriptRoot\data\rerank" "root@${ip}:/opt/stack/data/"
+        if ($LASTEXITCODE -ne 0) { throw 'Testdaten konnten nicht uebertragen werden' }
+        New-Item -ItemType Directory -Force $target | Out-Null
+        Invoke-Remote $ip "STABLE=1 /opt/stack/server/serve.sh $Variant"
+        Start-Watcher
+        $test = '/opt/venv/bin/python -u /opt/stack/server/rerank_test.py'
+        $failed = @()
+        foreach ($name in $names) {
+            # Scheitert einer, trotzdem mit dem naechsten weiter: Die Miete laeuft.
+            try { Invoke-Remote $ip "/opt/stack/server/rerank.sh $name && $test last $name && $test werte $name --anteil $Share" }
+            catch { "$name abgebrochen: $_"; $failed += $name }
+            & scp @SshOpts -q -r "root@${ip}:/opt/stack/results/rerank/." $target
+            if ($LASTEXITCODE -ne 0) { throw 'Ergebnisse konnten nicht geholt werden. Ursache: .\gpu.ps1 check' }
+        }
+        & uv run --quiet --no-project python "$PSScriptRoot\server\rerank_test.py" bericht
+        if ($LASTEXITCODE -ne 0) { throw 'Bericht fehlgeschlagen, die Werte liegen in results\rerank' }
+        "Bericht: $target\bericht.md"
+        if ($failed) { throw "Nicht fertig: $($failed -join ', '). Nochmal starten macht dort weiter." }
+    }
     'muse' {
         Invoke-Remote (Get-PublicIp) '/opt/stack/server/muse.sh'
         Start-Watcher
@@ -278,7 +313,7 @@ switch ($Command) {
         Invoke-Remote $ip "PUBLIC_IP=$ip /opt/stack/server/gateway.sh"
         & scp @SshOpts -q "root@${ip}:/opt/stack/server/litellm.env" $KeyFile
         if ($LASTEXITCODE -ne 0) { throw 'Key konnte nicht geholt werden' }
-        "API-Key steht in $KeyFile (LITELLM_MASTER_KEY), Modellnamen: qwen3-embedding-8b und muse-glimmer-1.5"
+        "API-Key steht in $KeyFile (LITELLM_MASTER_KEY), Modellnamen: qwen3-embedding-8b, reranker und muse-glimmer-1.5"
     }
     'embed' {
         if (-not $File -or -not (Test-Path $File)) { throw 'Datei fehlt: .\gpu.ps1 embed -File texte.jsonl' }

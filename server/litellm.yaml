@@ -6,6 +6,12 @@ model_list:
       dimensions: 1024 # Grundrezept, gilt ohne eigene Angabe in der Anfrage
     model_info:
       mode: embedding
+  - model_name: reranker
+    litellm_params:
+      model: hosted_vllm/rerank
+      api_base: http://127.0.0.1:8003
+    model_info:
+      mode: rerank
   - model_name: muse-glimmer-1.5
     litellm_params:
       model: hosted_vllm/muse
