@@ -1,0 +1,5 @@
+2026-12-23T18:18:47+01:00 gpu1 gpu-stack[76366]: === serve.sh nvfp4-ds
+2026-12-23T18:18:48+01:00 gpu1 gpu-stack[76366]: Starte nvfp4-ds ...
+2026-12-23T18:19:58+01:00 gpu1 gpu-stack[76366]: Model loading took 4.81 GiB
+2026-12-23T18:19:58+01:00 gpu1 gpu-stack[76366]: Using CutlassNvFp4LinearKernel for NVFP4 GEMM
+2026-12-23T18:19:58+01:00 gpu1 gpu-stack[76366]: nvfp4-ds bereit
