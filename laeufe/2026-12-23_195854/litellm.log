@@ -1,0 +1,290 @@
+2026-12-23T19:58:31+01:00 gpu1 c5e481bdca9c[1123]: INFO:     Shutting down
+2026-12-23T19:58:31+01:00 gpu1 c5e481bdca9c[1123]: INFO:     Waiting for application shutdown.
+2026-12-23T19:58:31+01:00 gpu1 c5e481bdca9c[1123]: INFO:     Application shutdown complete.
+2026-12-23T19:58:31+01:00 gpu1 c5e481bdca9c[1123]: INFO:     Finished server process [1]
+2026-12-23T19:58:44+01:00 gpu1 c5e481bdca9c[1123]: INFO:     Started server process [1]
+2026-12-23T19:58:44+01:00 gpu1 c5e481bdca9c[1123]: INFO:     Waiting for application startup.
+2026-12-23T19:58:44+01:00 gpu1 c5e481bdca9c[1123]: 
+2026-12-23T19:58:44+01:00 gpu1 c5e481bdca9c[1123]:    ██╗     ██╗████████╗███████╗██╗     ██╗     ███╗   ███╗
+2026-12-23T19:58:44+01:00 gpu1 c5e481bdca9c[1123]:    ██║     ██║╚══██╔══╝██╔════╝██║     ██║     ████╗ ████║
+2026-12-23T19:58:44+01:00 gpu1 c5e481bdca9c[1123]:    ██║     ██║   ██║   █████╗  ██║     ██║     ██╔████╔██║
+2026-12-23T19:58:44+01:00 gpu1 c5e481bdca9c[1123]:    ██║     ██║   ██║   ██╔══╝  ██║     ██║     ██║╚██╔╝██║
+2026-12-23T19:58:44+01:00 gpu1 c5e481bdca9c[1123]:    ███████╗██║   ██║   ███████╗███████╗███████╗██║ ╚═╝ ██║
+2026-12-23T19:58:44+01:00 gpu1 c5e481bdca9c[1123]:    ╚══════╝╚═╝   ╚═╝   ╚══════╝╚══════╝╚══════╝╚═╝     ╚═╝
+2026-12-23T19:58:44+01:00 gpu1 c5e481bdca9c[1123]: 
+2026-12-23T19:58:44+01:00 gpu1 c5e481bdca9c[1123]: 18:58:44 - LiteLLM Proxy:WARNING: login_throttle.py:126 - trusted_proxy_ranges is not set or not a valid list of ranges, so failed Admin UI sign-in attempts are limited per source address and username only. Set it to the address ranges of the proxies in front of LiteLLM, or to an empty list when clients connect directly, to also limit each source address across usernames.
+2026-12-23T19:58:44+01:00 gpu1 c5e481bdca9c[1123]: INFO:     Application startup complete.
+2026-12-23T19:58:44+01:00 gpu1 c5e481bdca9c[1123]: INFO:     Uvicorn running on http://127.0.0.1:4000 (Press CTRL+C to quit)
+2026-12-23T19:58:46+01:00 gpu1 c5e481bdca9c[1123]: 
+2026-12-23T19:58:46+01:00 gpu1 c5e481bdca9c[1123]: #------------------------------------------------------------#
+2026-12-23T19:58:46+01:00 gpu1 c5e481bdca9c[1123]: #                                                            #
+2026-12-23T19:58:46+01:00 gpu1 c5e481bdca9c[1123]: #              'I don't like how this works...'               #
+2026-12-23T19:58:46+01:00 gpu1 c5e481bdca9c[1123]: #        https://github.com/BerriAI/litellm/issues/new        #
+2026-12-23T19:58:46+01:00 gpu1 c5e481bdca9c[1123]: #                                                            #
+2026-12-23T19:58:46+01:00 gpu1 c5e481bdca9c[1123]: #------------------------------------------------------------#
+2026-12-23T19:58:46+01:00 gpu1 c5e481bdca9c[1123]: 
+2026-12-23T19:58:46+01:00 gpu1 c5e481bdca9c[1123]:  Thank you for using LiteLLM! - Krrish & Ishaan
+2026-12-23T19:58:46+01:00 gpu1 c5e481bdca9c[1123]: 
+2026-12-23T19:58:46+01:00 gpu1 c5e481bdca9c[1123]: 
+2026-12-23T19:58:46+01:00 gpu1 c5e481bdca9c[1123]: 
+2026-12-23T19:58:46+01:00 gpu1 c5e481bdca9c[1123]: Give Feedback / Get Help: https://github.com/BerriAI/litellm/issues/new
+2026-12-23T19:58:46+01:00 gpu1 c5e481bdca9c[1123]: 
+2026-12-23T19:58:46+01:00 gpu1 c5e481bdca9c[1123]: 
+2026-12-23T19:58:46+01:00 gpu1 c5e481bdca9c[1123]: LiteLLM: Proxy initialized with Config, Set models:
+2026-12-23T19:58:46+01:00 gpu1 c5e481bdca9c[1123]:     qwen3-embedding-8b
+2026-12-23T19:58:46+01:00 gpu1 c5e481bdca9c[1123]:     muse-glimmer-1.5
+2026-12-23T19:58:46+01:00 gpu1 c5e481bdca9c[1123]:     qwen4-35b-a3b
+2026-12-23T19:58:46+01:00 gpu1 c5e481bdca9c[1123]: INFO:     127.0.0.1:38172 - "GET /health/readiness HTTP/1.1" 200 OK
+2026-12-23T19:58:54+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:58:54+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:58:54+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:58:54+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:58:55+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:58:55+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:58:55+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:58:55+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:58:56+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:58:56+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:58:57+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:58:57+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:58:57+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:58:57+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:58:57+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:58:58+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:58:58+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:58:58+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:58:58+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:58:58+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:58:59+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:58:59+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:58:59+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:58:59+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:00+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:01+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:01+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:01+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:01+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:02+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:02+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:03+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:04+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:04+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:04+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:04+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:05+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:05+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:05+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:06+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:06+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:06+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:06+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:07+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:07+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:07+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:08+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:09+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:13+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:18+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:18+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:18+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:18+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:18+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:18+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:18+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:18+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:29+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:29+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:30+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:30+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:30+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:30+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:30+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:30+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:30+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:30+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:30+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:30+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:30+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:30+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:30+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:30+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:30+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:30+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:30+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:31+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:31+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:31+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:31+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:31+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:31+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:31+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:31+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:31+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:31+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:31+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:31+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:31+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:42+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:42+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:44+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T19:59:48+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:01+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:01+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:02+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:02+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:02+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:02+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:02+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:02+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:02+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:02+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:02+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:02+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:03+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:04+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:04+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:04+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:04+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:04+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:04+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:05+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:05+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:05+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:05+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:05+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:07+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:07+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:08+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:08+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:08+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:08+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:09+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:10+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:10+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:10+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:11+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:11+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:11+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:11+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:11+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:11+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:12+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:12+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:12+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:12+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:12+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:13+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:13+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:15+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:16+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:16+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:16+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:16+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:16+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:16+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:16+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:16+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:16+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:16+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:16+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:16+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:17+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:17+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:17+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:17+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:17+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:17+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:17+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:18+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:18+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:18+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:18+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:19+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:20+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:20+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:20+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:20+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:20+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:21+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:21+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:21+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:21+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:21+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:21+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:22+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:22+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:22+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:22+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:22+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:22+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:22+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:23+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:23+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:23+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:24+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:24+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:24+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:28+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:29+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:29+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:30+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:30+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:31+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:35+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:37+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:37+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:37+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:37+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:38+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:38+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:40+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:41+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:41+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:46+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:46+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:47+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:47+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:49+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:49+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:50+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:51+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:52+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:52+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:52+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:52+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:52+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:52+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:52+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:52+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:52+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:53+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:53+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:53+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:53+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:53+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:54+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:54+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:54+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:54+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:54+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:54+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:55+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:55+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:56+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:00:56+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:01:10+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "GET /v1/models HTTP/1.1" 200 OK
+2026-12-23T20:01:41+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:01:41+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:01:41+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:01:41+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:01:42+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:01:42+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:01:42+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:01:53+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:02:22+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:02:23+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:02:23+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:02:24+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:02:26+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:02:28+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-23T20:02:30+01:00 gpu1 c5e481bdca9c[1123]: INFO:     <IP-5>:0 - "POST /v1/chat/completions HTTP/1.1" 200 OK

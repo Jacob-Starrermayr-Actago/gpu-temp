@@ -1,0 +1,4 @@
+2026-12-23T19:58:10+01:00 gpu1 gpu-stack[97445]: GPU KV cache size: 4,016,510 tokens
+2026-12-23T19:58:10+01:00 gpu1 gpu-stack[97445]: Maximum concurrency for 1,048,576 tokens per request: 3.83x
+2026-12-23T19:58:10+01:00 gpu1 gpu-stack[97445]: Model loading took 23.05 GiB
+2026-12-23T19:58:10+01:00 gpu1 gpu-stack[97445]: Qwen4 bereit
