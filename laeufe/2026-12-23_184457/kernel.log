@@ -1,0 +1,7 @@
+2026-12-23T18:46:53+01:00 gpu1 kernel: docker0: port 2(vethb78a093) entered blocking state
+2026-12-23T18:46:53+01:00 gpu1 kernel: docker0: port 2(vethb78a093) entered disabled state
+2026-12-23T18:46:53+01:00 gpu1 kernel: vethb78a093: entered allmulticast mode
+2026-12-23T18:46:53+01:00 gpu1 kernel: vethb78a093: entered promiscuous mode
+2026-12-23T18:46:53+01:00 gpu1 kernel: eth0: renamed from veth8108d22
+2026-12-23T18:46:53+01:00 gpu1 kernel: docker0: port 2(vethb78a093) entered blocking state
+2026-12-23T18:46:53+01:00 gpu1 kernel: docker0: port 2(vethb78a093) entered forwarding state
