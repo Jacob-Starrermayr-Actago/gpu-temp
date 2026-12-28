@@ -1,0 +1,694 @@
+2026-12-28T13:14:30+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:51860 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T13:14:40+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:34732 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T13:14:50+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:58854 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T13:15:00+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:60162 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T13:15:10+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:50760 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T13:15:20+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:57148 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T13:15:30+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:60720 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T13:15:40+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:50628 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T13:15:50+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:47792 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T13:16:00+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:48028 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T13:16:03+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:48040 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:16:04+01:00 gpu1 717e70cc1f16[4927]: (APIServer pid=1) INFO 12-28 12:16:04 [loggers.py:335] Engine 000: Avg prompt throughput: 1929.0 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%
+2026-12-28T13:16:06+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:48040 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:16:07+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:48040 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:16:08+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:48040 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:16:09+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:48040 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:16:10+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:48040 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:16:10+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:39758 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T13:16:13+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:48040 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:16:14+01:00 gpu1 717e70cc1f16[4927]: (APIServer pid=1) INFO 12-28 12:16:14 [loggers.py:335] Engine 000: Avg prompt throughput: 14607.9 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%
+2026-12-28T13:16:14+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:48040 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:16:15+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:48040 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:16:17+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:48040 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:16:20+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:35996 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T13:16:22+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:48040 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:16:23+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:48040 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:16:24+01:00 gpu1 717e70cc1f16[4927]: (APIServer pid=1) INFO 12-28 12:16:24 [loggers.py:335] Engine 000: Avg prompt throughput: 13074.0 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%
+2026-12-28T13:16:24+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:48040 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:16:27+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:48040 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:16:30+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:40474 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:16:31+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:40490 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T13:16:31+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:40474 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:16:33+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:40474 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:16:34+01:00 gpu1 717e70cc1f16[4927]: (APIServer pid=1) INFO 12-28 12:16:34 [loggers.py:335] Engine 000: Avg prompt throughput: 11477.6 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 0 reqs, Waiting: 70 reqs, GPU KV cache usage: 0.0%
+2026-12-28T13:16:34+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:40474 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:16:35+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:40474 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:16:36+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:40474 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:16:37+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:40474 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:16:38+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:40474 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:16:38+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:59782 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:16:39+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:40474 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:16:39+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:59788 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:16:41+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:59792 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T13:16:41+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:59782 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:16:44+01:00 gpu1 717e70cc1f16[4927]: (APIServer pid=1) INFO 12-28 12:16:44 [loggers.py:335] Engine 000: Avg prompt throughput: 19279.0 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%
+2026-12-28T13:16:45+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:59782 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:16:47+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:50844 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:16:47+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:59782 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:16:48+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:50850 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:16:49+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:59782 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:16:51+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:50854 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T13:16:52+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:50850 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:16:52+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:59782 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:16:54+01:00 gpu1 717e70cc1f16[4927]: (APIServer pid=1) INFO 12-28 12:16:54 [loggers.py:335] Engine 000: Avg prompt throughput: 18358.3 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%
+2026-12-28T13:16:56+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:59782 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:17:01+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:42584 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T13:17:02+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:42590 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:17:02+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:42596 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:17:02+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:42590 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:17:03+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:42596 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:17:04+01:00 gpu1 717e70cc1f16[4927]: (APIServer pid=1) INFO 12-28 12:17:04 [loggers.py:335] Engine 000: Avg prompt throughput: 14365.1 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 0 reqs, Waiting: 207 reqs, GPU KV cache usage: 0.0%
+2026-12-28T13:17:04+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:42590 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:17:04+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:42596 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:17:04+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:42608 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:17:05+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:42622 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:17:05+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:42634 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:17:05+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:42648 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:17:06+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:42590 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:17:06+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:42596 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:17:06+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:59928 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:17:07+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:42608 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:17:07+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:42634 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:17:08+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:42622 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:17:08+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:42590 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:17:08+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:42596 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:17:09+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:42648 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:17:09+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:59928 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:17:09+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:42608 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:17:10+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:42634 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:17:10+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:42622 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:17:10+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:42590 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:17:11+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:59940 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:17:11+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:59956 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T13:17:11+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:42596 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:17:12+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:42648 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:17:12+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:42608 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:17:12+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:59928 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:17:13+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:42622 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:17:13+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:42634 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:17:13+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:42590 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:17:14+01:00 gpu1 717e70cc1f16[4927]: (APIServer pid=1) INFO 12-28 12:17:14 [loggers.py:335] Engine 000: Avg prompt throughput: 68472.6 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 0 reqs, Waiting: 362 reqs, GPU KV cache usage: 0.0%
+2026-12-28T13:17:14+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:59940 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:17:14+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:42648 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:17:15+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:42596 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:17:15+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:42622 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:17:15+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:59928 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:17:16+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:42608 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:17:16+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:42634 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:17:16+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:42590 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:17:17+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:59940 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:17:18+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:42622 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:17:19+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:59928 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:17:21+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:47208 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T13:17:23+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:42622 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:17:24+01:00 gpu1 717e70cc1f16[4927]: (APIServer pid=1) INFO 12-28 12:17:24 [loggers.py:335] Engine 000: Avg prompt throughput: 29088.1 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%
+2026-12-28T13:17:28+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:42622 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:17:28+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:45046 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:17:29+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:45056 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:17:29+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:45066 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:17:30+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:45070 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:17:30+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:45074 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:17:30+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:42622 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:17:31+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:45088 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T13:17:34+01:00 gpu1 717e70cc1f16[4927]: (APIServer pid=1) INFO 12-28 12:17:34 [loggers.py:335] Engine 000: Avg prompt throughput: 16736.0 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%
+2026-12-28T13:17:41+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:36864 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T13:17:44+01:00 gpu1 717e70cc1f16[4927]: (APIServer pid=1) INFO 12-28 12:17:44 [loggers.py:335] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%
+2026-12-28T13:17:51+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:59910 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T13:18:01+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:33216 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T13:18:11+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:55970 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T13:18:21+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:40702 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T13:18:32+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:44490 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T13:18:42+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:52390 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T13:18:52+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:56310 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T13:19:02+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:44842 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T13:19:12+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:53696 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T13:19:22+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:60382 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T13:19:32+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:43018 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T13:19:42+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:58812 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T13:19:52+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:60220 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T13:20:02+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:44370 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T13:20:12+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:34196 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T13:20:17+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:38750 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:20:20+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:38750 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:20:21+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:38760 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:20:22+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:38762 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:20:23+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:38800 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T13:20:24+01:00 gpu1 717e70cc1f16[4927]: (APIServer pid=1) INFO 12-28 12:20:24 [loggers.py:335] Engine 000: Avg prompt throughput: 10278.4 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 0 reqs, Waiting: 412 reqs, GPU KV cache usage: 0.0%
+2026-12-28T13:20:24+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:38772 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:20:25+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:38782 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:20:27+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:38784 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:20:29+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:38750 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:20:30+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:38794 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:20:31+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:38760 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:20:33+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:38772 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:20:33+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:56482 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T13:20:34+01:00 gpu1 717e70cc1f16[4927]: (APIServer pid=1) INFO 12-28 12:20:34 [loggers.py:335] Engine 000: Avg prompt throughput: 14559.9 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 0 reqs, Waiting: 66 reqs, GPU KV cache usage: 0.0%
+2026-12-28T13:20:35+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:38762 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:20:36+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:38750 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:20:37+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:38794 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:20:39+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:56492 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:20:41+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:36472 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:20:42+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:38750 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:20:43+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:36490 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T13:20:43+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:38762 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:20:44+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:38794 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:20:44+01:00 gpu1 717e70cc1f16[4927]: (APIServer pid=1) INFO 12-28 12:20:44 [loggers.py:335] Engine 000: Avg prompt throughput: 17722.8 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 0 reqs, Waiting: 94 reqs, GPU KV cache usage: 0.0%
+2026-12-28T13:20:44+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:36480 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:20:52+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:38984 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:20:53+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:39010 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T13:20:54+01:00 gpu1 717e70cc1f16[4927]: (APIServer pid=1) INFO 12-28 12:20:54 [loggers.py:335] Engine 000: Avg prompt throughput: 5792.9 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 0 reqs, Waiting: 104 reqs, GPU KV cache usage: 0.0%
+2026-12-28T13:20:54+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:38986 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:20:55+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:38996 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:20:56+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:38984 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:20:58+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:38986 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:21:00+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:38996 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:21:01+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:46182 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:21:03+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:46190 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:21:03+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:46206 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T13:21:04+01:00 gpu1 717e70cc1f16[4927]: (APIServer pid=1) INFO 12-28 12:21:04 [loggers.py:335] Engine 000: Avg prompt throughput: 16131.8 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 0 reqs, Waiting: 238 reqs, GPU KV cache usage: 0.0%
+2026-12-28T13:21:04+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:38984 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:21:05+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:46202 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:21:07+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:38986 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:21:08+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:38996 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:21:10+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:46182 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:21:11+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:46190 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:21:12+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:38984 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:21:13+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:58552 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:21:13+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:58566 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T13:21:14+01:00 gpu1 717e70cc1f16[4927]: (APIServer pid=1) INFO 12-28 12:21:14 [loggers.py:335] Engine 000: Avg prompt throughput: 16139.4 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 0 reqs, Waiting: 367 reqs, GPU KV cache usage: 0.0%
+2026-12-28T13:21:15+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:46202 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:21:16+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:38986 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:21:17+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:38996 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:21:19+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:46182 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:21:19+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:58552 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:21:20+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:46190 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:21:21+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:38984 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:21:23+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:56250 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T13:21:24+01:00 gpu1 717e70cc1f16[4927]: (APIServer pid=1) INFO 12-28 12:21:24 [loggers.py:335] Engine 000: Avg prompt throughput: 18158.8 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%
+2026-12-28T13:21:31+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:52582 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:21:33+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:52586 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:21:33+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:52638 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T13:21:34+01:00 gpu1 717e70cc1f16[4927]: (APIServer pid=1) INFO 12-28 12:21:34 [loggers.py:335] Engine 000: Avg prompt throughput: 6490.1 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 0 reqs, Waiting: 254 reqs, GPU KV cache usage: 0.0%
+2026-12-28T13:21:34+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:52594 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:21:37+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:52606 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:21:38+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:52616 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:21:40+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:52630 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:21:41+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:52586 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:21:43+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:52594 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:21:43+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:50162 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T13:21:44+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:50110 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:21:44+01:00 gpu1 717e70cc1f16[4927]: (APIServer pid=1) INFO 12-28 12:21:44 [loggers.py:335] Engine 000: Avg prompt throughput: 15280.1 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 0 reqs, Waiting: 497 reqs, GPU KV cache usage: 0.0%
+2026-12-28T13:21:46+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:50126 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:21:47+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:50134 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:21:49+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:50146 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:21:51+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:52606 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:21:52+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:50148 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:21:53+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:44858 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T13:21:54+01:00 gpu1 717e70cc1f16[4927]: (APIServer pid=1) INFO 12-28 12:21:54 [loggers.py:335] Engine 000: Avg prompt throughput: 13744.0 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 0 reqs, Waiting: 65 reqs, GPU KV cache usage: 0.0%
+2026-12-28T13:21:54+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:44848 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:22:03+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:49008 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T13:22:04+01:00 gpu1 717e70cc1f16[4927]: (APIServer pid=1) INFO 12-28 12:22:04 [loggers.py:335] Engine 000: Avg prompt throughput: 1715.3 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%
+2026-12-28T13:22:08+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:37140 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:22:10+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:37140 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:22:10+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:37148 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:22:11+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:37162 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:22:13+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:37140 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:22:13+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:37148 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:22:14+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:37164 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T13:22:14+01:00 gpu1 717e70cc1f16[4927]: (APIServer pid=1) INFO 12-28 12:22:14 [loggers.py:335] Engine 000: Avg prompt throughput: 12554.4 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%
+2026-12-28T13:22:15+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:37162 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:22:16+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:37148 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:22:16+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:37140 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:22:17+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:48768 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:22:18+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:37162 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:22:19+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:37148 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:22:20+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:48768 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:22:21+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:37162 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:22:22+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:37140 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:22:23+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:37148 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:22:23+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:48782 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:22:24+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:48786 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T13:22:24+01:00 gpu1 717e70cc1f16[4927]: (APIServer pid=1) INFO 12-28 12:22:24 [loggers.py:335] Engine 000: Avg prompt throughput: 25283.2 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%
+2026-12-28T13:22:24+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:48768 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:22:25+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:37140 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:22:26+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:37162 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:22:28+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:37148 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:22:29+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:48782 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:22:29+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:48768 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:22:30+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:37162 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:22:31+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:37140 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:22:33+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:48782 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:22:34+01:00 gpu1 717e70cc1f16[4927]: (APIServer pid=1) INFO 12-28 12:22:34 [loggers.py:335] Engine 000: Avg prompt throughput: 23209.6 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 0 reqs, Waiting: 41 reqs, GPU KV cache usage: 0.0%
+2026-12-28T13:22:34+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:48768 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:22:34+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:43916 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T13:22:40+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:35172 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:22:41+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:35172 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:22:42+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:35176 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:22:42+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:35172 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:22:44+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:35176 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:22:44+01:00 gpu1 717e70cc1f16[4927]: (APIServer pid=1) INFO 12-28 12:22:44 [loggers.py:335] Engine 000: Avg prompt throughput: 12992.0 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 0 reqs, Waiting: 189 reqs, GPU KV cache usage: 0.0%
+2026-12-28T13:22:44+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:35198 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T13:22:44+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:35172 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:22:45+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:35190 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:22:47+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:35176 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:22:49+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:35190 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:22:50+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:35176 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:22:51+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:35172 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:22:51+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:35190 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:22:53+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:35176 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:22:53+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:35482 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:22:53+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:35172 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:22:54+01:00 gpu1 717e70cc1f16[4927]: (APIServer pid=1) INFO 12-28 12:22:54 [loggers.py:335] Engine 000: Avg prompt throughput: 25318.0 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%
+2026-12-28T13:22:54+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:35488 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T13:22:55+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:35190 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:22:56+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:35482 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:22:57+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:35176 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:22:57+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:35172 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:22:58+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:52574 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:22:59+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:35190 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:23:00+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:35482 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:23:00+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:35176 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:23:01+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:35172 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:23:02+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:52574 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:23:02+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:35190 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:23:03+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:52578 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:23:04+01:00 gpu1 717e70cc1f16[4927]: (APIServer pid=1) INFO 12-28 12:23:04 [loggers.py:335] Engine 000: Avg prompt throughput: 29966.7 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 0 reqs, Waiting: 228 reqs, GPU KV cache usage: 0.0%
+2026-12-28T13:23:04+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:52588 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:23:04+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:52598 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T13:23:04+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:35172 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:23:05+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:52574 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:23:06+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:35482 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:23:11+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:34418 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:23:12+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:34430 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:23:13+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:34418 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:23:13+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:34430 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:23:14+01:00 gpu1 717e70cc1f16[4927]: (APIServer pid=1) INFO 12-28 12:23:14 [loggers.py:335] Engine 000: Avg prompt throughput: 17432.2 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 0 reqs, Waiting: 193 reqs, GPU KV cache usage: 0.0%
+2026-12-28T13:23:14+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:34456 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T13:23:14+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:34446 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:23:15+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:34448 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:23:16+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:34418 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:23:16+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:34430 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:23:17+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:34446 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:23:18+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:46358 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:23:19+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:34430 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:23:20+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:46358 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:23:21+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:34448 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:23:21+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:34430 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:23:23+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:46358 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:23:24+01:00 gpu1 717e70cc1f16[4927]: (APIServer pid=1) INFO 12-28 12:23:24 [loggers.py:335] Engine 000: Avg prompt throughput: 26896.9 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 0 reqs, Waiting: 25 reqs, GPU KV cache usage: 0.0%
+2026-12-28T13:23:24+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:34430 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:23:24+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:46366 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T13:23:25+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:46358 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:23:28+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:35792 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:23:29+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:46358 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:23:33+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:46358 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:23:34+01:00 gpu1 717e70cc1f16[4927]: (APIServer pid=1) INFO 12-28 12:23:34 [loggers.py:335] Engine 000: Avg prompt throughput: 9670.4 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%
+2026-12-28T13:23:34+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:38080 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T13:23:36+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:38088 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:23:37+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:38104 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:23:38+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:38088 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:23:44+01:00 gpu1 717e70cc1f16[4927]: (APIServer pid=1) INFO 12-28 12:23:44 [loggers.py:335] Engine 000: Avg prompt throughput: 6611.0 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%
+2026-12-28T13:23:44+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:51016 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T13:23:47+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:51026 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:23:48+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:51026 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:23:50+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:51026 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:23:52+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:51026 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:23:53+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:51030 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:23:54+01:00 gpu1 717e70cc1f16[4927]: (APIServer pid=1) INFO 12-28 12:23:54 [loggers.py:335] Engine 000: Avg prompt throughput: 12283.1 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 0 reqs, Waiting: 51 reqs, GPU KV cache usage: 0.0%
+2026-12-28T13:23:54+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:51026 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:23:54+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:58128 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T13:23:55+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:51030 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:23:56+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:51026 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:23:57+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:51030 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:23:58+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:51026 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:23:58+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:51030 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:23:59+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:51026 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:23:59+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:51030 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:24:00+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:51026 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:24:00+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:51030 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:24:01+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:51026 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:24:01+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:51030 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:24:01+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:51026 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:24:04+01:00 gpu1 717e70cc1f16[4927]: (APIServer pid=1) INFO 12-28 12:24:04 [loggers.py:335] Engine 000: Avg prompt throughput: 27255.0 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%
+2026-12-28T13:24:04+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:43354 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T13:24:07+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:51026 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:24:09+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:51026 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:24:10+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:43360 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:24:10+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:51026 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:24:14+01:00 gpu1 717e70cc1f16[4927]: (APIServer pid=1) INFO 12-28 12:24:14 [loggers.py:335] Engine 000: Avg prompt throughput: 9017.5 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%
+2026-12-28T13:24:14+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:43360 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:24:15+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:50404 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T13:24:15+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:51026 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:24:15+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:43364 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:24:24+01:00 gpu1 717e70cc1f16[4927]: (APIServer pid=1) INFO 12-28 12:24:24 [loggers.py:335] Engine 000: Avg prompt throughput: 8238.8 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%
+2026-12-28T13:24:25+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:42524 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T13:24:34+01:00 gpu1 717e70cc1f16[4927]: (APIServer pid=1) INFO 12-28 12:24:34 [loggers.py:335] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%
+2026-12-28T13:24:35+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:50840 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T13:24:45+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:59252 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T13:24:55+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:36360 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T13:25:05+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:49500 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T13:25:15+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:42008 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T13:25:25+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:54618 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T13:25:30+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:54624 - "GET /health HTTP/1.1" 200 OK
+2026-12-28T13:25:34+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:54626 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:25:35+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:49300 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T13:25:35+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:54626 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:25:36+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:54626 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:25:36+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:49308 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:25:37+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:54626 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:25:37+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:49308 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:25:39+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:54626 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:25:39+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:49308 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:25:40+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:54626 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:25:41+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:49308 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:25:43+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:54626 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:25:44+01:00 gpu1 717e70cc1f16[4927]: (APIServer pid=1) INFO 12-28 12:25:44 [loggers.py:335] Engine 000: Avg prompt throughput: 26731.8 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%
+2026-12-28T13:25:44+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:49308 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:25:44+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:54626 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:25:45+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:58732 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T13:25:46+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:49308 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:25:47+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:54626 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:25:47+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:49308 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:25:49+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:54626 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:25:53+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:58738 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:25:54+01:00 gpu1 717e70cc1f16[4927]: (APIServer pid=1) INFO 12-28 12:25:54 [loggers.py:335] Engine 000: Avg prompt throughput: 17632.2 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%
+2026-12-28T13:25:55+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:53264 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:25:55+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:53268 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T13:25:58+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:58738 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:25:58+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:53264 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:25:59+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:58738 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:26:04+01:00 gpu1 717e70cc1f16[4927]: (APIServer pid=1) INFO 12-28 12:26:04 [loggers.py:335] Engine 000: Avg prompt throughput: 8698.5 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%
+2026-12-28T13:26:05+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:48466 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T13:26:06+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:48450 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:26:07+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:48480 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:26:09+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:48450 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:26:11+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:48480 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:26:13+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:48450 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:26:14+01:00 gpu1 717e70cc1f16[4927]: (APIServer pid=1) INFO 12-28 12:26:14 [loggers.py:335] Engine 000: Avg prompt throughput: 12231.5 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 0 reqs, Waiting: 351 reqs, GPU KV cache usage: 0.0%
+2026-12-28T13:26:14+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:48492 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:26:15+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:48480 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:26:16+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:55508 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T13:26:17+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:48500 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:26:19+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:48516 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:26:20+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:48450 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:26:22+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:48532 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:26:23+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:48492 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:26:24+01:00 gpu1 717e70cc1f16[4927]: (APIServer pid=1) INFO 12-28 12:26:24 [loggers.py:335] Engine 000: Avg prompt throughput: 15375.0 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 0 reqs, Waiting: 755 reqs, GPU KV cache usage: 0.0%
+2026-12-28T13:26:25+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:48480 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:26:26+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:56954 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T13:26:27+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:48516 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:26:28+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:48500 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:26:29+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:48450 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:26:31+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:55524 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:26:33+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:55540 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:26:34+01:00 gpu1 717e70cc1f16[4927]: (APIServer pid=1) INFO 12-28 12:26:34 [loggers.py:335] Engine 000: Avg prompt throughput: 14486.1 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 0 reqs, Waiting: 658 reqs, GPU KV cache usage: 0.0%
+2026-12-28T13:26:34+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:55546 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:26:35+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:48532 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:26:35+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:48492 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:26:36+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:43490 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T13:26:36+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:48480 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:26:36+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:56962 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:26:37+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:48516 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:26:37+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:48450 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:26:37+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:56976 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:26:43+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:43498 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:26:44+01:00 gpu1 717e70cc1f16[4927]: (APIServer pid=1) INFO 12-28 12:26:44 [loggers.py:335] Engine 000: Avg prompt throughput: 22283.0 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 0 reqs, Waiting: 270 reqs, GPU KV cache usage: 0.0%
+2026-12-28T13:26:44+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:43508 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:26:46+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:43516 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:26:46+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:37976 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T13:26:47+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:43520 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:26:49+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:43498 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:26:51+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:43508 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:26:52+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:37942 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:26:54+01:00 gpu1 717e70cc1f16[4927]: (APIServer pid=1) INFO 12-28 12:26:54 [loggers.py:335] Engine 000: Avg prompt throughput: 16137.1 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 0 reqs, Waiting: 1210 reqs, GPU KV cache usage: 0.0%
+2026-12-28T13:26:54+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:37952 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:26:55+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:37962 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:26:56+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:33636 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T13:26:57+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:37970 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:26:58+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:37988 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:27:00+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:43516 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:27:02+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:37990 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:27:03+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:43520 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:27:04+01:00 gpu1 717e70cc1f16[4927]: (APIServer pid=1) INFO 12-28 12:27:04 [loggers.py:335] Engine 000: Avg prompt throughput: 16144.1 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 0 reqs, Waiting: 1895 reqs, GPU KV cache usage: 0.0%
+2026-12-28T13:27:05+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:37996 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:27:06+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:40138 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T13:27:06+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:43498 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:27:08+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:38000 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:27:10+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:38014 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:27:11+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:43508 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:27:12+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:37942 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:27:13+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:38020 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:27:14+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:37952 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:27:14+01:00 gpu1 717e70cc1f16[4927]: (APIServer pid=1) INFO 12-28 12:27:14 [loggers.py:335] Engine 000: Avg prompt throughput: 20220.9 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 0 reqs, Waiting: 1774 reqs, GPU KV cache usage: 0.0%
+2026-12-28T13:27:14+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:33620 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:27:15+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:33622 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:27:15+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:33634 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:27:16+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:37962 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:27:16+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:37970 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:27:16+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:35702 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T13:27:16+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:33644 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:27:17+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:37988 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:27:17+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:33648 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:27:17+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:33650 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:27:18+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:43516 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:27:18+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:37990 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:27:18+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:43520 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:27:19+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:40108 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:27:19+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:40120 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:27:19+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:40126 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:27:20+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:37996 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:27:20+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:43498 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:27:20+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:38000 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:27:24+01:00 gpu1 717e70cc1f16[4927]: (APIServer pid=1) INFO 12-28 12:27:24 [loggers.py:335] Engine 000: Avg prompt throughput: 43958.3 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%
+2026-12-28T13:27:26+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:51868 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T13:27:27+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:51842 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:27:30+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:51852 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:27:31+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:51858 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:27:32+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:51870 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:27:34+01:00 gpu1 717e70cc1f16[4927]: (APIServer pid=1) INFO 12-28 12:27:34 [loggers.py:335] Engine 000: Avg prompt throughput: 11492.1 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 0 reqs, Waiting: 809 reqs, GPU KV cache usage: 0.0%
+2026-12-28T13:27:34+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:51842 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:27:35+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:51872 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:27:36+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:34438 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T13:27:36+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:51884 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:27:39+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:51894 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:27:40+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:51852 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:27:42+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:51908 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:27:43+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:51924 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:27:44+01:00 gpu1 717e70cc1f16[4927]: (APIServer pid=1) INFO 12-28 12:27:44 [loggers.py:335] Engine 000: Avg prompt throughput: 15326.9 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 0 reqs, Waiting: 957 reqs, GPU KV cache usage: 0.0%
+2026-12-28T13:27:45+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:51934 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:27:46+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:51942 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:27:46+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:45532 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T13:27:48+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:51858 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:27:50+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:51870 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:27:51+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:51842 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:27:53+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:51872 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:27:54+01:00 gpu1 717e70cc1f16[4927]: (APIServer pid=1) INFO 12-28 12:27:54 [loggers.py:335] Engine 000: Avg prompt throughput: 14518.3 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 0 reqs, Waiting: 1260 reqs, GPU KV cache usage: 0.0%
+2026-12-28T13:27:54+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:51884 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:27:56+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:34454 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:27:56+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:57400 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T13:27:57+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:51894 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:27:58+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:51852 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:27:59+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:51908 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:28:01+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:51924 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:28:02+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:45518 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:28:02+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:45502 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:28:03+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:51934 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:28:04+01:00 gpu1 717e70cc1f16[4927]: (APIServer pid=1) INFO 12-28 12:28:04 [loggers.py:335] Engine 000: Avg prompt throughput: 22586.5 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 0 reqs, Waiting: 419 reqs, GPU KV cache usage: 0.0%
+2026-12-28T13:28:04+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:51942 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:28:05+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:51858 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:28:05+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:45546 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:28:06+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:51870 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:28:07+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:51842 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:28:07+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:33678 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T13:28:09+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:33684 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:28:10+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:33692 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:28:11+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:33684 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:28:12+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:33692 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:28:14+01:00 gpu1 717e70cc1f16[4927]: (APIServer pid=1) INFO 12-28 12:28:14 [loggers.py:335] Engine 000: Avg prompt throughput: 20352.6 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 0 reqs, Waiting: 32 reqs, GPU KV cache usage: 0.0%
+2026-12-28T13:28:14+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:33684 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:28:14+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:33692 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:28:17+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:55202 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T13:28:17+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:33684 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:28:19+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:33692 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:28:20+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:33684 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:28:23+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:33692 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:28:24+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:33684 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:28:24+01:00 gpu1 717e70cc1f16[4927]: (APIServer pid=1) INFO 12-28 12:28:24 [loggers.py:335] Engine 000: Avg prompt throughput: 15792.7 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 0 reqs, Waiting: 70 reqs, GPU KV cache usage: 0.0%
+2026-12-28T13:28:24+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:55208 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:28:25+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:33692 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:28:27+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:59306 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T13:28:28+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:55208 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:28:30+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:33692 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:28:31+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:55208 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:28:32+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:33692 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:28:32+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:59314 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:28:33+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:59314 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:28:34+01:00 gpu1 717e70cc1f16[4927]: (APIServer pid=1) INFO 12-28 12:28:34 [loggers.py:335] Engine 000: Avg prompt throughput: 17882.9 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 0 reqs, Waiting: 242 reqs, GPU KV cache usage: 0.0%
+2026-12-28T13:28:34+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:55208 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:28:35+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:33692 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:28:36+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:59330 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:28:37+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:59314 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:28:37+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:38158 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T13:28:37+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:33692 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:28:37+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:55208 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:28:38+01:00 gpu1 717e70cc1f16[4927]: INFO:     <IP-1>:59330 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:30:01+01:00 gpu1 77acc54028a7[4927]: (APIServer pid=1) INFO 12-28 12:30:01 [api_utils.py:347] 
+2026-12-28T13:30:01+01:00 gpu1 77acc54028a7[4927]: (APIServer pid=1) INFO 12-28 12:30:01 [api_utils.py:347]        █     █     █▄   ▄█
+2026-12-28T13:30:01+01:00 gpu1 77acc54028a7[4927]: (APIServer pid=1) INFO 12-28 12:30:01 [api_utils.py:347]  ▄▄ ▄█ █     █     █ ▀▄▀ █  version 0.32.0
+2026-12-28T13:30:01+01:00 gpu1 77acc54028a7[4927]: (APIServer pid=1) INFO 12-28 12:30:01 [api_utils.py:347]   █▄█▀ █     █     █     █  model   /models/rr-nemotron
+2026-12-28T13:30:01+01:00 gpu1 77acc54028a7[4927]: (APIServer pid=1) INFO 12-28 12:30:01 [api_utils.py:347]    ▀▀  ▀▀▀▀▀ ▀▀▀▀▀ ▀     ▀
+2026-12-28T13:30:01+01:00 gpu1 77acc54028a7[4927]: (APIServer pid=1) INFO 12-28 12:30:01 [api_utils.py:347] 
+2026-12-28T13:30:01+01:00 gpu1 77acc54028a7[4927]: (APIServer pid=1) INFO 12-28 12:30:01 [api_utils.py:286] non-default args: {'model_tag': '/models/rr-nemotron', 'chat_template': '/models/rr-nemotron/chat_template.jinja', 'chat_template_content_format': 'openai', 'model': '/models/rr-nemotron', 'runner': 'pooling', 'max_model_len': 8192, 'served_model_name': ['rerank'], 'pooler_config': PoolerConfig(task=None, pooling_type=None, seq_pooling_type='MEAN', tok_pooling_type=None, use_activation=True, enable_flash_late_interaction=True, dimensions=None, enable_chunked_processing=False, max_embed_len=None, logit_mean=None, logit_sigma=None, step_tag_id=None, returned_token_ids=None), 'gpu_memory_utilization': 0.12, 'limit_mm_per_prompt': {'image': 1}, 'max_num_batched_tokens': 8192}
+2026-12-28T13:30:01+01:00 gpu1 77acc54028a7[4927]: [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='yarn': {'apply_yarn_scaling'}
+2026-12-28T13:30:01+01:00 gpu1 77acc54028a7[4927]: [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='yarn': {'apply_yarn_scaling'}
+2026-12-28T13:30:01+01:00 gpu1 77acc54028a7[4927]: [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='yarn': {'apply_yarn_scaling'}
+2026-12-28T13:30:01+01:00 gpu1 77acc54028a7[4927]: (APIServer pid=1) INFO 12-28 12:30:01 [config.py:1098] Found sentence-transformers tokenize configuration.
+2026-12-28T13:30:01+01:00 gpu1 77acc54028a7[4927]: (APIServer pid=1) WARNING 12-28 12:30:01 [dynamic_module.py:61] Unable to load model.Mistral3ForSequenceClassification from /models/rr-nemotron on HF Hub.
+2026-12-28T13:30:01+01:00 gpu1 77acc54028a7[4927]: (APIServer pid=1) WARNING 12-28 12:30:01 [dynamic_module.py:61] Traceback (most recent call last):
+2026-12-28T13:30:01+01:00 gpu1 77acc54028a7[4927]: (APIServer pid=1) WARNING 12-28 12:30:01 [dynamic_module.py:61]   File "/usr/local/lib/python3.12/dist-packages/vllm/transformers_utils/dynamic_module.py", line 36, in try_get_class_from_dynamic_module
+2026-12-28T13:30:01+01:00 gpu1 77acc54028a7[4927]: (APIServer pid=1) WARNING 12-28 12:30:01 [dynamic_module.py:61]     resolve_trust_remote_code(
+2026-12-28T13:30:01+01:00 gpu1 77acc54028a7[4927]: (APIServer pid=1) WARNING 12-28 12:30:01 [dynamic_module.py:61]   File "/usr/local/lib/python3.12/dist-packages/transformers/dynamic_module_utils.py", line 788, in resolve_trust_remote_code
+2026-12-28T13:30:01+01:00 gpu1 77acc54028a7[4927]: (APIServer pid=1) WARNING 12-28 12:30:01 [dynamic_module.py:61]     raise ValueError(
+2026-12-28T13:30:01+01:00 gpu1 77acc54028a7[4927]: (APIServer pid=1) WARNING 12-28 12:30:01 [dynamic_module.py:61] ValueError: The repository /models/rr-nemotron contains custom code which must be executed to correctly load the model. You can inspect the repository content at /models/rr-nemotron .
+2026-12-28T13:30:01+01:00 gpu1 77acc54028a7[4927]: (APIServer pid=1) WARNING 12-28 12:30:01 [dynamic_module.py:61]  You can inspect the repository content at https://hf.co//models/rr-nemotron.
+2026-12-28T13:30:01+01:00 gpu1 77acc54028a7[4927]: (APIServer pid=1) WARNING 12-28 12:30:01 [dynamic_module.py:61] Please pass the argument `trust_remote_code=True` to allow custom code to be run.
+2026-12-28T13:30:01+01:00 gpu1 77acc54028a7[4927]: (APIServer pid=1) WARNING 12-28 12:30:01 [dynamic_module.py:61] Unable to load model.Mistral3ForSequenceClassification from /models/rr-nemotron on HF Hub.
+2026-12-28T13:30:01+01:00 gpu1 77acc54028a7[4927]: (APIServer pid=1) WARNING 12-28 12:30:01 [dynamic_module.py:61] Traceback (most recent call last):
+2026-12-28T13:30:01+01:00 gpu1 77acc54028a7[4927]: (APIServer pid=1) WARNING 12-28 12:30:01 [dynamic_module.py:61]   File "/usr/local/lib/python3.12/dist-packages/vllm/transformers_utils/dynamic_module.py", line 36, in try_get_class_from_dynamic_module
+2026-12-28T13:30:01+01:00 gpu1 77acc54028a7[4927]: (APIServer pid=1) WARNING 12-28 12:30:01 [dynamic_module.py:61]     resolve_trust_remote_code(
+2026-12-28T13:30:01+01:00 gpu1 77acc54028a7[4927]: (APIServer pid=1) WARNING 12-28 12:30:01 [dynamic_module.py:61]   File "/usr/local/lib/python3.12/dist-packages/transformers/dynamic_module_utils.py", line 788, in resolve_trust_remote_code
+2026-12-28T13:30:01+01:00 gpu1 77acc54028a7[4927]: (APIServer pid=1) WARNING 12-28 12:30:01 [dynamic_module.py:61]     raise ValueError(
+2026-12-28T13:30:01+01:00 gpu1 77acc54028a7[4927]: (APIServer pid=1) WARNING 12-28 12:30:01 [dynamic_module.py:61] ValueError: The repository /models/rr-nemotron contains custom code which must be executed to correctly load the model. You can inspect the repository content at /models/rr-nemotron .
+2026-12-28T13:30:01+01:00 gpu1 77acc54028a7[4927]: (APIServer pid=1) WARNING 12-28 12:30:01 [dynamic_module.py:61]  You can inspect the repository content at https://hf.co//models/rr-nemotron.
+2026-12-28T13:30:01+01:00 gpu1 77acc54028a7[4927]: (APIServer pid=1) WARNING 12-28 12:30:01 [dynamic_module.py:61] Please pass the argument `trust_remote_code=True` to allow custom code to be run.
+2026-12-28T13:30:01+01:00 gpu1 77acc54028a7[4927]: (APIServer pid=1) INFO 12-28 12:30:01 [model.py:1362] Resolved `--convert auto` to `--convert classify`. Pass the value explicitly to silence this message.
+2026-12-28T13:30:01+01:00 gpu1 77acc54028a7[4927]: (APIServer pid=1) INFO 12-28 12:30:01 [model.py:733] Resolved architecture: Mistral3ForSequenceClassification
+2026-12-28T13:30:01+01:00 gpu1 77acc54028a7[4927]: (APIServer pid=1) INFO 12-28 12:30:01 [config.py:978] Found sentence-transformers modules configuration.
+2026-12-28T13:30:01+01:00 gpu1 77acc54028a7[4927]: (APIServer pid=1) INFO 12-28 12:30:01 [config.py:1001] Found pooling configuration.
+2026-12-28T13:30:01+01:00 gpu1 77acc54028a7[4927]: (APIServer pid=1) INFO 12-28 12:30:01 [model.py:2152] Using max model len 8192
+2026-12-28T13:30:01+01:00 gpu1 77acc54028a7[4927]: [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='yarn': {'apply_yarn_scaling'}
+2026-12-28T13:30:01+01:00 gpu1 77acc54028a7[4927]: [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='yarn': {'apply_yarn_scaling'}
+2026-12-28T13:30:01+01:00 gpu1 77acc54028a7[4927]: [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='yarn': {'apply_yarn_scaling'}
+2026-12-28T13:30:03+01:00 gpu1 77acc54028a7[4927]: (APIServer pid=1) INFO 12-28 12:30:03 [kernel.py:467] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])
+2026-12-28T13:30:03+01:00 gpu1 77acc54028a7[4927]: (APIServer pid=1) WARNING 12-28 12:30:03 [vllm.py:1881] Pooling models do not support full cudagraphs. Overriding cudagraph_mode to PIECEWISE.
+2026-12-28T13:30:03+01:00 gpu1 77acc54028a7[4927]: (APIServer pid=1) INFO 12-28 12:30:03 [compilation.py:317] Enabled custom fusions: act_quant
+2026-12-28T13:30:04+01:00 gpu1 77acc54028a7[4927]: [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='yarn': {'apply_yarn_scaling'}
+2026-12-28T13:30:04+01:00 gpu1 77acc54028a7[4927]: [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='yarn': {'apply_yarn_scaling'}
+2026-12-28T13:30:04+01:00 gpu1 77acc54028a7[4927]: [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='yarn': {'apply_yarn_scaling'}
+2026-12-28T13:30:12+01:00 gpu1 77acc54028a7[4927]: (APIServer pid=1) INFO 12-28 12:30:12 [base.py:280] Multi-modal warmup completed in 4.214s
+2026-12-28T13:30:13+01:00 gpu1 77acc54028a7[4927]: (EngineCore pid=147) INFO 12-28 12:30:13 [core.py:133] Initializing a V1 LLM engine (v0.32.0) with config: model='/models/rr-nemotron', speculative_config=None, tokenizer='/models/rr-nemotron', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=False, dtype=torch.bfloat16, max_seq_len=8192, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=modelopt_fp4, quantization_config=None, enforce_eager=False, aux_output_config=AuxOutputConfig(enable_return_routed_experts=False, max_bytes=None), kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, per_request_spec_decode_metrics='none', kv_cache_metrics=False, kv_cache_metrics_sample=0.01, custom_histogram_buckets=None, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=0, served_model_name=rerank, enable_prefix_caching=False, enable_chunked_prefill=False, pooler_config=PoolerConfig(task=None, pooling_type=None, seq_pooling_type='MEAN', tok_pooling_type='ALL', use_activation=True, enable_flash_late_interaction=True, dimensions=None, enable_chunked_processing=False, max_embed_len=None, logit_mean=None, logit_sigma=None, step_tag_id=None, returned_token_ids=None), compilation_config={'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['none'], 'ir_enable_torch_wrap': True, 'splitting_ops': ['vllm::unified_attention_with_output', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::mamba_mixer', 'vllm::short_conv', 'vllm::qwen4_exp_ple_short_conv', 'vllm::qwen4_exp_qsa_with_output', 'vllm::qwen4_exp_qsa_prepare_with_output', 'vllm::linear_attention', 'vllm::qwen_gdn_attention_core', 'vllm::qwen_gdn_attention_core_fused_norm_packed', 'vllm::gdn_attention_core_xpu', 'vllm::olmo_hybrid_gdn_full_forward', 'vllm::sparse_attn_indexer', 'vllm::rocm_aiter_sparse_attn_indexer', 'vllm::deepseek_v4_attention', 'vllm::hpc_rope_norm_forward', 'vllm::unified_kv_cache_update', 'vllm::unified_mla_kv_cache_update'], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'cudagraph_decoder_replay': True, 'decoder_replay_cudagraph_capture_sizes': [], 'decoder_replay_trim_threshold': 768, 'compile_sizes': [], 'compile_ranges_endpoints': [8192], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.PIECEWISE: 1>, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 136, 144, 152, 160, 168, 176, 184, 192, 200, 208, 216, 224, 232, 240, 248, 256, 272, 288, 304, 320, 336, 352, 368, 384, 400, 416, 432, 448, 464, 480, 496, 512], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': False, 'fuse_act_quant': True, 'fuse_attn_quant': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 512, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native']), enable_flashinfer_autotune=True, enable_rocm_segmented_attn_autotune=False, enable_cutedsl_warmup=True, enable_jit_warmup=True, moe_backend='auto', sparse_indexer_topk_backend='auto', linear_backend='auto', linear_backend_per_quant=None)
+2026-12-28T13:30:13+01:00 gpu1 77acc54028a7[4927]: (EngineCore pid=147) INFO 12-28 12:30:13 [parallel_state.py:1906] world_size=1 rank=0 local_rank=0 distributed_init_method=file:///tmp/vllm_dist_0868b98267c84756a37cbe21b85e0d63 backend=nccl
+2026-12-28T13:30:13+01:00 gpu1 77acc54028a7[4927]: (EngineCore pid=147) INFO 12-28 12:30:13 [parallel_state.py:2350] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, ETP rank 0, EP rank N/A, EPLB rank N/A
+2026-12-28T13:30:13+01:00 gpu1 77acc54028a7[4927]: (EngineCore pid=147) INFO 12-28 12:30:13 [gpu_worker.py:518] Using V2 Model Runner
+2026-12-28T13:30:14+01:00 gpu1 77acc54028a7[4927]: (EngineCore pid=147) INFO 12-28 12:30:14 [model_runner.py:392] Loading model from scratch...
+2026-12-28T13:30:14+01:00 gpu1 77acc54028a7[4927]: (EngineCore pid=147) INFO 12-28 12:30:14 [cuda.py:565] Using backend AttentionBackendEnum.FLASH_ATTN for vit attention
+2026-12-28T13:30:14+01:00 gpu1 77acc54028a7[4927]: (EngineCore pid=147) INFO 12-28 12:30:14 [mm_encoder_attention.py:372] Using AttentionBackendEnum.FLASH_ATTN for MMEncoderAttention.
+2026-12-28T13:30:14+01:00 gpu1 77acc54028a7[4927]: (EngineCore pid=147) INFO 12-28 12:30:14 [__init__.py:1240] Using FlashInferCutlassNvFp4LinearKernel for NVFP4 GEMM
+2026-12-28T13:30:15+01:00 gpu1 77acc54028a7[4927]: (EngineCore pid=147) INFO 12-28 12:30:15 [cuda.py:506] Using FLASH_ATTN attention backend out of potential backends: ['FLASH_ATTN', 'TRITON_ATTN', 'FLEX_ATTENTION'].
+2026-12-28T13:30:15+01:00 gpu1 77acc54028a7[4927]: (EngineCore pid=147) INFO 12-28 12:30:15 [flash_attn.py:1117] Using FlashAttention version 2
+2026-12-28T13:30:15+01:00 gpu1 77acc54028a7[4927]: (EngineCore pid=147) INFO 12-28 12:30:15 [base_loader.py:82] Initializing model took 1.226645 seconds
+2026-12-28T13:30:15+01:00 gpu1 77acc54028a7[4927]: (EngineCore pid=147) INFO 12-28 12:30:15 [weight_utils.py:1108] Filesystem type for checkpoints: EXT4. Checkpoint size: 5.68 GiB. Available RAM: 69.64 GiB.
+2026-12-28T13:30:15+01:00 gpu1 77acc54028a7[4927]: (EngineCore pid=147) INFO 12-28 12:30:15 [weight_utils.py:1131] Auto-prefetch is disabled because the filesystem (EXT4) is not a recognized network FS (NFS/Lustre). If you want to force prefetching, start vLLM with --safetensors-load-strategy=prefetch.
+2026-12-28T13:30:15+01:00 gpu1 77acc54028a7[4927]: [77B blob data]
+2026-12-28T13:30:16+01:00 gpu1 77acc54028a7[4927]: [85B blob data]
+2026-12-28T13:30:16+01:00 gpu1 77acc54028a7[4927]: [85B blob data]
+2026-12-28T13:30:16+01:00 gpu1 77acc54028a7[4927]: 
+2026-12-28T13:30:16+01:00 gpu1 77acc54028a7[4927]: (EngineCore pid=147) INFO 12-28 12:30:16 [default_loader.py:501] Loading weights took 0.67 seconds
+2026-12-28T13:30:18+01:00 gpu1 77acc54028a7[4927]: (EngineCore pid=147) INFO 12-28 12:30:18 [model_runner.py:424] Model loading took 5.77 GiB memory and 4.341448 seconds
+2026-12-28T13:30:18+01:00 gpu1 77acc54028a7[4927]: (EngineCore pid=147) INFO 12-28 12:30:18 [torch_utils.py:295] Reducing Torch threads from 16 to 1 for serving. Set OMP_NUM_THREADS in the external environment to override.
+2026-12-28T13:30:18+01:00 gpu1 77acc54028a7[4927]: (EngineCore pid=147) INFO 12-28 12:30:18 [utils.py:347] Using LBNHC KV cache layout.
+2026-12-28T13:30:18+01:00 gpu1 77acc54028a7[4927]: (EngineCore pid=147) INFO 12-28 12:30:18 [kernel_warmup.py:176] JIT kernel warmup starting.
+2026-12-28T13:30:18+01:00 gpu1 77acc54028a7[4927]: (EngineCore pid=147) INFO 12-28 12:30:18 [kernel_warmup.py:189] JIT kernel warmup finished in 0.00s.
+2026-12-28T13:30:18+01:00 gpu1 77acc54028a7[4927]: (EngineCore pid=147) INFO 12-28 12:30:18 [kernel.py:467] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])
+2026-12-28T13:30:18+01:00 gpu1 77acc54028a7[4927]: (EngineCore pid=147) INFO 12-28 12:30:18 [compilation.py:317] Enabled custom fusions: act_quant
+2026-12-28T13:30:18+01:00 gpu1 77acc54028a7[4927]: (EngineCore pid=147) INFO 12-28 12:30:18 [kernel_warmup.py:460] Using FlashInfer autotune cache file: /cache/fi-autotune/9e8d19ca330e6a240a0e35eb9eb1ef6ec483e1bfc38557c549e7050b7b0d762f/autotune_configs_dp0_rank0.json
+2026-12-28T13:30:18+01:00 gpu1 77acc54028a7[4927]: 2026-12-28 12:30:18,794 - INFO - autotuner.py:3691 - flashinfer.jit: [Autotuner]: Loaded 84 configs from /cache/fi-autotune/9e8d19ca330e6a240a0e35eb9eb1ef6ec483e1bfc38557c549e7050b7b0d762f/autotune_configs_dp0_rank0.json
+2026-12-28T13:30:18+01:00 gpu1 77acc54028a7[4927]: 2026-12-28 12:30:18,794 - INFO - autotuner.py:1046 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+2026-12-28T13:30:18+01:00 gpu1 77acc54028a7[4927]: (EngineCore pid=147) INFO 12-28 12:30:18 [kernel_warmup.py:367] Running FlashInfer autotune with 8192 tokens and token buckets (1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 768, 1024, 1280, 1536, 1792, 2048, 2560, 3072, 3584, 4096, 8192).
+2026-12-28T13:30:19+01:00 gpu1 77acc54028a7[4927]: (EngineCore pid=147) INFO 12-28 12:30:19 [caching.py:342] reconstructed serializable fn from standalone compile artifacts. num_artifacts=4 num_submods=35
+2026-12-28T13:30:19+01:00 gpu1 77acc54028a7[4927]: (EngineCore pid=147) INFO 12-28 12:30:19 [decorators.py:319] [backbone] Directly load AOT compilation from path /cache/vllm/torch_compile_cache/torch_aot_compile/f9637bbea5d641d47e5ad0a9db3ec887aa752f28080c7561a38e8b1414f86569/rank_0_0/model
+2026-12-28T13:30:19+01:00 gpu1 77acc54028a7[4927]: (EngineCore pid=147) INFO 12-28 12:30:19 [monitor.py:62] [backbone] torch.compile took 0.16 s in total
+2026-12-28T13:30:21+01:00 gpu1 77acc54028a7[4927]: [1.2K blob data]
+2026-12-28T13:30:36+01:00 gpu1 77acc54028a7[4927]: [1.1K blob data]
+2026-12-28T13:30:41+01:00 gpu1 77acc54028a7[4927]: [2.0K blob data]
+2026-12-28T13:30:44+01:00 gpu1 77acc54028a7[4927]: [1.4K blob data]
+2026-12-28T13:30:44+01:00 gpu1 77acc54028a7[4927]: (EngineCore pid=147) INFO 12-28 12:30:44 [monitor.py:91] [backbone] Initial profiling/warmup run took 25.42 s
+2026-12-28T13:30:44+01:00 gpu1 77acc54028a7[4927]: 2026-12-28 12:30:44,699 - INFO - autotuner.py:1069 - flashinfer.jit: [Autotuner]: Autotuning process ends
+2026-12-28T13:30:44+01:00 gpu1 77acc54028a7[4927]: 2026-12-28 12:30:44,700 - INFO - autotuner.py:3554 - flashinfer.jit: [Autotuner]: Saved 84 configs to /cache/fi-autotune/9e8d19ca330e6a240a0e35eb9eb1ef6ec483e1bfc38557c549e7050b7b0d762f/autotune_configs_dp0_rank0.json (0 new, 84 from previous config)
+2026-12-28T13:30:47+01:00 gpu1 77acc54028a7[4927]: [1.7K blob data]
+2026-12-28T13:30:48+01:00 gpu1 77acc54028a7[4927]: (EngineCore pid=147) INFO 12-28 12:30:48 [model_runner.py:1127] Graph capturing finished in 4 secs, took 0.37 GiB
+2026-12-28T13:30:48+01:00 gpu1 77acc54028a7[4927]: (EngineCore pid=147) INFO 12-28 12:30:48 [jit_monitor.py:84] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+2026-12-28T13:30:49+01:00 gpu1 77acc54028a7[4927]: (EngineCore pid=147) INFO 12-28 12:30:49 [core.py:395] init engine (profile, create kv cache, warmup model) took 30.69 s (compilation: 0.16 s)
+2026-12-28T13:30:49+01:00 gpu1 77acc54028a7[4927]: [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='yarn': {'apply_yarn_scaling'}
+2026-12-28T13:30:49+01:00 gpu1 77acc54028a7[4927]: [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='yarn': {'apply_yarn_scaling'}
+2026-12-28T13:30:49+01:00 gpu1 77acc54028a7[4927]: [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='yarn': {'apply_yarn_scaling'}
+2026-12-28T13:30:50+01:00 gpu1 77acc54028a7[4927]: (EngineCore pid=147) INFO 12-28 12:30:50 [config.py:1098] Found sentence-transformers tokenize configuration.
+2026-12-28T13:30:53+01:00 gpu1 77acc54028a7[4927]: (EngineCore pid=147) INFO 12-28 12:30:53 [kernel.py:467] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])
+2026-12-28T13:30:53+01:00 gpu1 77acc54028a7[4927]: (EngineCore pid=147) INFO 12-28 12:30:53 [core.py:476] Resolved pooling config: pooling_type=MEAN(source=user), tok_pooling_type=ALL(source=model_default), use_activation=True(source=user), supported_tasks=('classify', 'token_classify')
+2026-12-28T13:30:53+01:00 gpu1 77acc54028a7[4927]: (APIServer pid=1) INFO 12-28 12:30:53 [entry.py:136] Supported tasks: ['classify', 'token_classify']
+2026-12-28T13:30:53+01:00 gpu1 77acc54028a7[4927]: (APIServer pid=1) WARNING 12-28 12:30:53 [hf.py:654] You specified `--chat-template-content-format openai` which is different from the detected format 'string'. If our automatic detection is incorrect, please consider opening a GitHub issue so that we can improve it: https://github.com/vllm-project/vllm/issues/new/choose
+2026-12-28T13:30:53+01:00 gpu1 77acc54028a7[4927]: (APIServer pid=1) WARNING 12-28 12:30:53 [utils.py:226] To make v1/embeddings API fast, please install orjson by `pip install orjson`
+2026-12-28T13:30:53+01:00 gpu1 77acc54028a7[4927]: (APIServer pid=1) INFO 12-28 12:30:53 [entry.py:140] Starting vLLM server on http://0.0.0.0:8000
+2026-12-28T13:30:53+01:00 gpu1 77acc54028a7[4927]: (APIServer pid=1) INFO 12-28 12:30:53 [launcher.py:186] Available routes are:
+2026-12-28T13:30:53+01:00 gpu1 77acc54028a7[4927]: (APIServer pid=1) INFO 12-28 12:30:53 [launcher.py:195] Route: /openapi.json, Methods: HEAD, GET
+2026-12-28T13:30:53+01:00 gpu1 77acc54028a7[4927]: (APIServer pid=1) INFO 12-28 12:30:53 [launcher.py:195] Route: /docs, Methods: HEAD, GET
+2026-12-28T13:30:53+01:00 gpu1 77acc54028a7[4927]: (APIServer pid=1) INFO 12-28 12:30:53 [launcher.py:195] Route: /docs/oauth2-redirect, Methods: HEAD, GET
+2026-12-28T13:30:53+01:00 gpu1 77acc54028a7[4927]: (APIServer pid=1) INFO 12-28 12:30:53 [launcher.py:195] Route: /redoc, Methods: HEAD, GET
+2026-12-28T13:30:53+01:00 gpu1 77acc54028a7[4927]: (APIServer pid=1) INFO 12-28 12:30:53 [launcher.py:195] Route: /load, Methods: GET
+2026-12-28T13:30:53+01:00 gpu1 77acc54028a7[4927]: (APIServer pid=1) INFO 12-28 12:30:53 [launcher.py:195] Route: /version, Methods: GET
+2026-12-28T13:30:53+01:00 gpu1 77acc54028a7[4927]: (APIServer pid=1) INFO 12-28 12:30:53 [launcher.py:195] Route: /kv_event_sources, Methods: GET
+2026-12-28T13:30:53+01:00 gpu1 77acc54028a7[4927]: (APIServer pid=1) INFO 12-28 12:30:53 [launcher.py:195] Route: /health, Methods: GET
+2026-12-28T13:30:53+01:00 gpu1 77acc54028a7[4927]: (APIServer pid=1) INFO 12-28 12:30:53 [launcher.py:195] Route: /metrics, Methods: GET
+2026-12-28T13:30:53+01:00 gpu1 77acc54028a7[4927]: (APIServer pid=1) INFO 12-28 12:30:53 [launcher.py:195] Route: /tokenize, Methods: POST
+2026-12-28T13:30:53+01:00 gpu1 77acc54028a7[4927]: (APIServer pid=1) INFO 12-28 12:30:53 [launcher.py:195] Route: /detokenize, Methods: POST
+2026-12-28T13:30:53+01:00 gpu1 77acc54028a7[4927]: (APIServer pid=1) INFO 12-28 12:30:53 [launcher.py:195] Route: /v1/models, Methods: GET
+2026-12-28T13:30:53+01:00 gpu1 77acc54028a7[4927]: (APIServer pid=1) INFO 12-28 12:30:53 [launcher.py:195] Route: /v1/systemone, Methods: POST
+2026-12-28T13:30:53+01:00 gpu1 77acc54028a7[4927]: (APIServer pid=1) INFO 12-28 12:30:53 [launcher.py:195] Route: /ping, Methods: GET
+2026-12-28T13:30:53+01:00 gpu1 77acc54028a7[4927]: (APIServer pid=1) INFO 12-28 12:30:53 [launcher.py:195] Route: /ping, Methods: POST
+2026-12-28T13:30:53+01:00 gpu1 77acc54028a7[4927]: (APIServer pid=1) INFO 12-28 12:30:53 [launcher.py:195] Route: /invocations, Methods: POST
+2026-12-28T13:30:53+01:00 gpu1 77acc54028a7[4927]: (APIServer pid=1) INFO 12-28 12:30:53 [launcher.py:195] Route: /pooling, Methods: POST
+2026-12-28T13:30:53+01:00 gpu1 77acc54028a7[4927]: (APIServer pid=1) INFO 12-28 12:30:53 [launcher.py:195] Route: /classify, Methods: POST
+2026-12-28T13:30:53+01:00 gpu1 77acc54028a7[4927]: (APIServer pid=1) INFO 12-28 12:30:53 [launcher.py:195] Route: /score, Methods: POST
+2026-12-28T13:30:53+01:00 gpu1 77acc54028a7[4927]: (APIServer pid=1) INFO 12-28 12:30:53 [launcher.py:195] Route: /v1/score, Methods: POST
+2026-12-28T13:30:53+01:00 gpu1 77acc54028a7[4927]: (APIServer pid=1) INFO 12-28 12:30:53 [launcher.py:195] Route: /rerank, Methods: POST
+2026-12-28T13:30:53+01:00 gpu1 77acc54028a7[4927]: (APIServer pid=1) INFO 12-28 12:30:53 [launcher.py:195] Route: /v1/rerank, Methods: POST
+2026-12-28T13:30:53+01:00 gpu1 77acc54028a7[4927]: (APIServer pid=1) INFO 12-28 12:30:53 [launcher.py:195] Route: /v2/rerank, Methods: POST
+2026-12-28T13:30:53+01:00 gpu1 77acc54028a7[4927]: INFO:     Started server process [1]
+2026-12-28T13:30:53+01:00 gpu1 77acc54028a7[4927]: INFO:     Waiting for application startup.
+2026-12-28T13:30:53+01:00 gpu1 77acc54028a7[4927]: INFO:     Application startup complete.
+2026-12-28T13:30:55+01:00 gpu1 77acc54028a7[4927]: INFO:     <IP-1>:55898 - "GET /health HTTP/1.1" 200 OK
+2026-12-28T13:30:55+01:00 gpu1 77acc54028a7[4927]: (APIServer pid=1) WARNING 12-28 12:30:55 [api_router.py:93] To indicate that the rerank API is not part of the standard OpenAI API, we have located it at `/rerank`. Please update your client accordingly. (Note: Conforms to JinaAI rerank API)
+2026-12-28T13:30:55+01:00 gpu1 77acc54028a7[4927]: INFO:     <IP-1>:55912 - "POST /v1/rerank HTTP/1.1" 200 OK
+2026-12-28T13:30:58+01:00 gpu1 77acc54028a7[4927]: INFO:     <IP-1>:55926 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T13:31:03+01:00 gpu1 77acc54028a7[4927]: (APIServer pid=1) INFO 12-28 12:31:03 [loggers.py:335] Engine 000: Avg prompt throughput: 12.1 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%
+2026-12-28T13:31:08+01:00 gpu1 77acc54028a7[4927]: INFO:     <IP-1>:39488 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T13:31:13+01:00 gpu1 77acc54028a7[4927]: (APIServer pid=1) INFO 12-28 12:31:13 [loggers.py:335] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%
+2026-12-28T13:31:18+01:00 gpu1 77acc54028a7[4927]: INFO:     <IP-1>:44214 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T13:31:28+01:00 gpu1 77acc54028a7[4927]: INFO:     <IP-1>:50068 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T13:31:38+01:00 gpu1 77acc54028a7[4927]: INFO:     <IP-1>:48100 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T13:31:48+01:00 gpu1 77acc54028a7[4927]: INFO:     <IP-1>:59332 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T13:31:58+01:00 gpu1 77acc54028a7[4927]: INFO:     <IP-1>:45440 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T13:32:08+01:00 gpu1 77acc54028a7[4927]: INFO:     <IP-1>:43250 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T13:32:18+01:00 gpu1 77acc54028a7[4927]: INFO:     <IP-1>:43048 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T13:32:28+01:00 gpu1 77acc54028a7[4927]: INFO:     <IP-1>:50140 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T13:32:38+01:00 gpu1 77acc54028a7[4927]: INFO:     <IP-1>:42200 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T13:32:48+01:00 gpu1 77acc54028a7[4927]: INFO:     <IP-1>:38218 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T13:32:58+01:00 gpu1 77acc54028a7[4927]: INFO:     <IP-1>:44504 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T13:33:08+01:00 gpu1 77acc54028a7[4927]: INFO:     <IP-1>:53490 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T13:33:19+01:00 gpu1 77acc54028a7[4927]: INFO:     <IP-1>:35932 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T13:33:29+01:00 gpu1 77acc54028a7[4927]: INFO:     <IP-1>:57176 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T13:33:39+01:00 gpu1 77acc54028a7[4927]: INFO:     <IP-1>:44282 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T13:33:49+01:00 gpu1 77acc54028a7[4927]: INFO:     <IP-1>:47742 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T13:33:59+01:00 gpu1 77acc54028a7[4927]: INFO:     <IP-1>:60386 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T13:34:09+01:00 gpu1 77acc54028a7[4927]: INFO:     <IP-1>:55240 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T13:34:19+01:00 gpu1 77acc54028a7[4927]: INFO:     <IP-1>:37752 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T13:34:29+01:00 gpu1 77acc54028a7[4927]: INFO:     <IP-1>:56378 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T13:34:39+01:00 gpu1 77acc54028a7[4927]: INFO:     <IP-1>:37048 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T13:34:49+01:00 gpu1 77acc54028a7[4927]: INFO:     <IP-1>:59786 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T13:34:59+01:00 gpu1 77acc54028a7[4927]: INFO:     <IP-1>:43038 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T13:35:09+01:00 gpu1 77acc54028a7[4927]: INFO:     <IP-1>:50028 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T13:35:19+01:00 gpu1 77acc54028a7[4927]: INFO:     <IP-1>:55292 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T13:35:29+01:00 gpu1 77acc54028a7[4927]: INFO:     <IP-1>:41382 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T13:35:40+01:00 gpu1 77acc54028a7[4927]: INFO:     <IP-1>:43408 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T13:35:50+01:00 gpu1 77acc54028a7[4927]: INFO:     <IP-1>:43410 - "GET /metrics HTTP/1.1" 200 OK
