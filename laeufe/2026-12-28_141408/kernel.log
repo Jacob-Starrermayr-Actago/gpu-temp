@@ -1,0 +1,746 @@
+2026-12-28T14:12:59+01:00 gpu1 kernel: docker0: port 5(veth2551d68) entered disabled state
+2026-12-28T14:12:59+01:00 gpu1 kernel: veth5190a64: renamed from eth0
+2026-12-28T14:12:59+01:00 gpu1 kernel: docker0: port 5(veth2551d68) entered disabled state
+2026-12-28T14:12:59+01:00 gpu1 kernel: veth2551d68 (unregistering): left allmulticast mode
+2026-12-28T14:12:59+01:00 gpu1 kernel: veth2551d68 (unregistering): left promiscuous mode
+2026-12-28T14:12:59+01:00 gpu1 kernel: docker0: port 5(veth2551d68) entered disabled state
+2026-12-28T14:12:59+01:00 gpu1 kernel: docker0: port 5(veth491e7ab) entered blocking state
+2026-12-28T14:12:59+01:00 gpu1 kernel: docker0: port 5(veth491e7ab) entered disabled state
+2026-12-28T14:12:59+01:00 gpu1 kernel: veth491e7ab: entered allmulticast mode
+2026-12-28T14:12:59+01:00 gpu1 kernel: veth491e7ab: entered promiscuous mode
+2026-12-28T14:12:59+01:00 gpu1 kernel: eth0: renamed from veth0d913cc
+2026-12-28T14:12:59+01:00 gpu1 kernel: docker0: port 5(veth491e7ab) entered blocking state
+2026-12-28T14:12:59+01:00 gpu1 kernel: docker0: port 5(veth491e7ab) entered forwarding state
+2026-12-28T14:15:08+01:00 gpu1 kernel: docker0: port 4(vethbb1630f) entered disabled state
+2026-12-28T14:15:08+01:00 gpu1 kernel: vetha6628bc: renamed from eth0
+2026-12-28T14:15:08+01:00 gpu1 kernel: docker0: port 4(vethbb1630f) entered disabled state
+2026-12-28T14:15:08+01:00 gpu1 kernel: vethbb1630f (unregistering): left allmulticast mode
+2026-12-28T14:15:08+01:00 gpu1 kernel: vethbb1630f (unregistering): left promiscuous mode
+2026-12-28T14:15:08+01:00 gpu1 kernel: docker0: port 4(vethbb1630f) entered disabled state
+2026-12-28T14:15:08+01:00 gpu1 kernel: docker0: port 5(veth491e7ab) entered disabled state
+2026-12-28T14:15:08+01:00 gpu1 kernel: veth0d913cc: renamed from eth0
+2026-12-28T14:15:09+01:00 gpu1 kernel: docker0: port 5(veth491e7ab) entered disabled state
+2026-12-28T14:15:09+01:00 gpu1 kernel: veth491e7ab (unregistering): left allmulticast mode
+2026-12-28T14:15:09+01:00 gpu1 kernel: veth491e7ab (unregistering): left promiscuous mode
+2026-12-28T14:15:09+01:00 gpu1 kernel: docker0: port 5(veth491e7ab) entered disabled state
+2026-12-28T14:15:09+01:00 gpu1 kernel: docker0: port 4(vetha84b24a) entered blocking state
+2026-12-28T14:15:09+01:00 gpu1 kernel: docker0: port 4(vetha84b24a) entered disabled state
+2026-12-28T14:15:09+01:00 gpu1 kernel: vetha84b24a: entered allmulticast mode
+2026-12-28T14:15:09+01:00 gpu1 kernel: vetha84b24a: entered promiscuous mode
+2026-12-28T14:15:09+01:00 gpu1 kernel: eth0: renamed from vethed114a7
+2026-12-28T14:15:09+01:00 gpu1 kernel: docker0: port 4(vetha84b24a) entered blocking state
+2026-12-28T14:15:09+01:00 gpu1 kernel: docker0: port 4(vetha84b24a) entered forwarding state
+2026-12-28T14:21:28+01:00 gpu1 kernel: docker0: port 1(veth642dfd4) entered disabled state
+2026-12-28T14:21:28+01:00 gpu1 kernel: vethc1b1ce2: renamed from eth0
+2026-12-28T14:21:28+01:00 gpu1 kernel: docker0: port 1(veth642dfd4) entered disabled state
+2026-12-28T14:21:28+01:00 gpu1 kernel: veth642dfd4 (unregistering): left allmulticast mode
+2026-12-28T14:21:28+01:00 gpu1 kernel: veth642dfd4 (unregistering): left promiscuous mode
+2026-12-28T14:21:28+01:00 gpu1 kernel: docker0: port 1(veth642dfd4) entered disabled state
+2026-12-28T14:21:29+01:00 gpu1 kernel: docker0: port 1(vethb04bc0c) entered blocking state
+2026-12-28T14:21:29+01:00 gpu1 kernel: docker0: port 1(vethb04bc0c) entered disabled state
+2026-12-28T14:21:29+01:00 gpu1 kernel: vethb04bc0c: entered allmulticast mode
+2026-12-28T14:21:29+01:00 gpu1 kernel: vethb04bc0c: entered promiscuous mode
+2026-12-28T14:21:29+01:00 gpu1 kernel: eth0: renamed from veth30d0bf3
+2026-12-28T14:21:29+01:00 gpu1 kernel: docker0: port 1(vethb04bc0c) entered blocking state
+2026-12-28T14:21:29+01:00 gpu1 kernel: docker0: port 1(vethb04bc0c) entered forwarding state
+2026-12-28T14:24:42+01:00 gpu1 kernel: docker0: port 4(vetha84b24a) entered disabled state
+2026-12-28T14:24:42+01:00 gpu1 kernel: vethed114a7: renamed from eth0
+2026-12-28T14:24:42+01:00 gpu1 kernel: docker0: port 4(vetha84b24a) entered disabled state
+2026-12-28T14:24:42+01:00 gpu1 kernel: vetha84b24a (unregistering): left allmulticast mode
+2026-12-28T14:24:42+01:00 gpu1 kernel: vetha84b24a (unregistering): left promiscuous mode
+2026-12-28T14:24:42+01:00 gpu1 kernel: docker0: port 4(vetha84b24a) entered disabled state
+2026-12-28T14:24:42+01:00 gpu1 kernel: docker0: port 4(veth493b0bc) entered blocking state
+2026-12-28T14:24:42+01:00 gpu1 kernel: docker0: port 4(veth493b0bc) entered disabled state
+2026-12-28T14:24:42+01:00 gpu1 kernel: veth493b0bc: entered allmulticast mode
+2026-12-28T14:24:42+01:00 gpu1 kernel: veth493b0bc: entered promiscuous mode
+2026-12-28T14:24:42+01:00 gpu1 kernel: eth0: renamed from veth89cf8a6
+2026-12-28T14:24:42+01:00 gpu1 kernel: docker0: port 4(veth493b0bc) entered blocking state
+2026-12-28T14:24:42+01:00 gpu1 kernel: docker0: port 4(veth493b0bc) entered forwarding state
+2026-12-28T14:26:33+01:00 gpu1 kernel: docker0: port 4(veth493b0bc) entered disabled state
+2026-12-28T14:26:33+01:00 gpu1 kernel: veth89cf8a6: renamed from eth0
+2026-12-28T14:26:33+01:00 gpu1 kernel: docker0: port 4(veth493b0bc) entered disabled state
+2026-12-28T14:26:33+01:00 gpu1 kernel: veth493b0bc (unregistering): left allmulticast mode
+2026-12-28T14:26:33+01:00 gpu1 kernel: veth493b0bc (unregistering): left promiscuous mode
+2026-12-28T14:26:33+01:00 gpu1 kernel: docker0: port 4(veth493b0bc) entered disabled state
+2026-12-28T14:26:34+01:00 gpu1 kernel: docker0: port 4(vethb6f5057) entered blocking state
+2026-12-28T14:26:34+01:00 gpu1 kernel: docker0: port 4(vethb6f5057) entered disabled state
+2026-12-28T14:26:34+01:00 gpu1 kernel: vethb6f5057: entered allmulticast mode
+2026-12-28T14:26:34+01:00 gpu1 kernel: vethb6f5057: entered promiscuous mode
+2026-12-28T14:26:34+01:00 gpu1 kernel: eth0: renamed from veth6a190b0
+2026-12-28T14:26:34+01:00 gpu1 kernel: docker0: port 4(vethb6f5057) entered blocking state
+2026-12-28T14:26:34+01:00 gpu1 kernel: docker0: port 4(vethb6f5057) entered forwarding state
+2026-12-28T14:27:00+01:00 gpu1 kernel: gunicorn: worke invoked oom-killer: gfp_mask=0x140cca(GFP_HIGHUSER_MOVABLE|__GFP_COMP), order=0, oom_score_adj=0
+2026-12-28T14:27:00+01:00 gpu1 kernel: CPU: 6 PID: 129595 Comm: gunicorn: worke Tainted: G           OE      6.8.0-155-generic #155-Ubuntu
+2026-12-28T14:27:00+01:00 gpu1 kernel: Hardware name: UpCloud Cloud Server, BIOS 1.17.0-debian-1.17.0-1 04/01/2014
+2026-12-28T14:27:00+01:00 gpu1 kernel: Call Trace:
+2026-12-28T14:27:00+01:00 gpu1 kernel:  <TASK>
+2026-12-28T14:27:00+01:00 gpu1 kernel:  dump_stack_lvl+0x76/0xa0
+2026-12-28T14:27:00+01:00 gpu1 kernel:  dump_stack+0x10/0x20
+2026-12-28T14:27:00+01:00 gpu1 kernel:  dump_header+0x49/0x210
+2026-12-28T14:27:00+01:00 gpu1 kernel:  oom_kill_process+0x118/0x280
+2026-12-28T14:27:00+01:00 gpu1 kernel:  ? oom_evaluate_task+0x143/0x1e0
+2026-12-28T14:27:00+01:00 gpu1 kernel:  out_of_memory+0x103/0x350
+2026-12-28T14:27:00+01:00 gpu1 kernel:  __alloc_pages_may_oom+0x10c/0x1d0
+2026-12-28T14:27:00+01:00 gpu1 kernel:  __alloc_pages_slowpath.constprop.0+0x4d9/0xa70
+2026-12-28T14:27:00+01:00 gpu1 kernel:  __alloc_pages+0x31f/0x350
+2026-12-28T14:27:00+01:00 gpu1 kernel:  alloc_pages_mpol+0x91/0x210
+2026-12-28T14:27:00+01:00 gpu1 kernel:  alloc_pages+0x5b/0xd0
+2026-12-28T14:27:00+01:00 gpu1 kernel:  folio_alloc+0x15/0x40
+2026-12-28T14:27:00+01:00 gpu1 kernel:  filemap_alloc_folio+0xf4/0x100
+2026-12-28T14:27:00+01:00 gpu1 kernel:  __filemap_get_folio+0x199/0x2e0
+2026-12-28T14:27:00+01:00 gpu1 kernel:  filemap_fault+0x308/0x970
+2026-12-28T14:27:00+01:00 gpu1 kernel:  __do_fault+0x3d/0x190
+2026-12-28T14:27:00+01:00 gpu1 kernel:  do_read_fault+0x133/0x200
+2026-12-28T14:27:00+01:00 gpu1 kernel:  do_fault+0xf0/0x260
+2026-12-28T14:27:00+01:00 gpu1 kernel:  handle_pte_fault+0x114/0x1d0
+2026-12-28T14:27:00+01:00 gpu1 kernel:  __handle_mm_fault+0x58a/0x790
+2026-12-28T14:27:00+01:00 gpu1 kernel:  handle_mm_fault+0x18a/0x380
+2026-12-28T14:27:00+01:00 gpu1 kernel:  do_user_addr_fault+0x169/0x6a0
+2026-12-28T14:27:00+01:00 gpu1 kernel:  exc_page_fault+0x83/0x1b0
+2026-12-28T14:27:00+01:00 gpu1 kernel:  asm_exc_page_fault+0x27/0x30
+2026-12-28T14:27:00+01:00 gpu1 kernel: RIP: 0033:0x7e26bf0a8e30
+2026-12-28T14:27:00+01:00 gpu1 kernel: Code: Unable to access opcode bytes at 0x7e26bf0a8e06.
+2026-12-28T14:27:00+01:00 gpu1 kernel: RSP: 002b:00007e23f2afdd68 EFLAGS: 00010246
+2026-12-28T14:27:00+01:00 gpu1 kernel: RAX: 0000000000000000 RBX: 0000000000000000 RCX: 0000000000000000
+2026-12-28T14:27:00+01:00 gpu1 kernel: RDX: 0000000000000000 RSI: 0000000000000002 RDI: 00000000406b9bd0
+2026-12-28T14:27:00+01:00 gpu1 kernel: RBP: 00007e23f2afde10 R08: 0000000000000000 R09: 0000000000000000
+2026-12-28T14:27:00+01:00 gpu1 kernel: R10: 0000000000000000 R11: 0000000000000293 R12: 0000000000000000
+2026-12-28T14:27:00+01:00 gpu1 kernel: R13: 00000000407a9510 R14: 00000000406b9bd0 R15: 00000000407a93b0
+2026-12-28T14:27:00+01:00 gpu1 kernel:  </TASK>
+2026-12-28T14:27:00+01:00 gpu1 kernel: Mem-Info:
+2026-12-28T14:27:00+01:00 gpu1 kernel: active_anon:3917953 inactive_anon:15685893 isolated_anon:0
+                                        active_file:21 inactive_file:86 isolated_file:0
+                                        unevictable:6862 dirty:0 writeback:0
+                                        slab_reclaimable:47707 slab_unreclaimable:101807
+                                        mapped:5260412 shmem:5117058 pagetables:58177
+                                        sec_pagetables:0 bounce:0
+                                        kernel_misc_reclaimable:0
+                                        free:105274 free_pcp:0 free_cma:0
+2026-12-28T14:27:00+01:00 gpu1 kernel: Node 0 active_anon:15671812kB inactive_anon:62743572kB active_file:84kB inactive_file:344kB unevictable:27448kB isolated(anon):0kB isolated(file):0kB mapped:21041648kB dirty:0kB writeback:0kB shmem:20468232kB shmem_thp:0kB shmem_pmdmapped:0kB anon_thp:24576kB writeback_tmp:0kB kernel_stack:23632kB pagetables:232708kB sec_pagetables:0kB all_unreclaimable? no
+2026-12-28T14:27:00+01:00 gpu1 kernel: Node 0 DMA free:11264kB boost:0kB min:12kB low:24kB high:36kB reserved_highatomic:0KB active_anon:0kB inactive_anon:0kB active_file:0kB inactive_file:0kB unevictable:0kB writepending:0kB present:15992kB managed:15360kB mlocked:0kB bounce:0kB free_pcp:0kB local_pcp:0kB free_cma:0kB
+2026-12-28T14:27:00+01:00 gpu1 kernel: lowmem_reserve[]: 0 2918 80288 80288 80288
+2026-12-28T14:27:00+01:00 gpu1 kernel: Node 0 DMA32 free:311900kB boost:0kB min:2456kB low:5444kB high:8432kB reserved_highatomic:0KB active_anon:4532kB inactive_anon:2702772kB active_file:0kB inactive_file:136kB unevictable:0kB writepending:0kB present:3129196kB managed:3063660kB mlocked:0kB bounce:0kB free_pcp:0kB local_pcp:0kB free_cma:0kB
+2026-12-28T14:27:00+01:00 gpu1 kernel: lowmem_reserve[]: 0 0 77369 77369 77369
+2026-12-28T14:27:00+01:00 gpu1 kernel: Node 0 Normal free:97932kB boost:73728kB min:138840kB low:218064kB high:297288kB reserved_highatomic:0KB active_anon:15667300kB inactive_anon:60040780kB active_file:420kB inactive_file:0kB unevictable:27448kB writepending:0kB present:80740352kB managed:79235272kB mlocked:27448kB bounce:0kB free_pcp:0kB local_pcp:0kB free_cma:0kB
+2026-12-28T14:27:00+01:00 gpu1 kernel: lowmem_reserve[]: 0 0 0 0 0
+2026-12-28T14:27:00+01:00 gpu1 kernel: Node 0 DMA: 0*4kB 0*8kB 0*16kB 0*32kB 0*64kB 0*128kB 0*256kB 0*512kB 1*1024kB (U) 1*2048kB (M) 2*4096kB (M) = 11264kB
+2026-12-28T14:27:00+01:00 gpu1 kernel: Node 0 DMA32: 311*4kB (UME) 290*8kB (UME) 325*16kB (UME) 269*32kB (UME) 170*64kB (UME) 158*128kB (UME) 171*256kB (UME) 119*512kB (UME) 73*1024kB (UME) 41*2048kB (UME) 0*4096kB = 311900kB
+2026-12-28T14:27:00+01:00 gpu1 kernel: Node 0 Normal: 6152*4kB (UME) 2913*8kB (UME) 1937*16kB (UME) 596*32kB (UME) 0*64kB 0*128kB 0*256kB 0*512kB 0*1024kB 0*2048kB 0*4096kB = 97976kB
+2026-12-28T14:27:00+01:00 gpu1 kernel: Node 0 hugepages_total=0 hugepages_free=0 hugepages_surp=0 hugepages_size=1048576kB
+2026-12-28T14:27:00+01:00 gpu1 kernel: Node 0 hugepages_total=0 hugepages_free=0 hugepages_surp=0 hugepages_size=2048kB
+2026-12-28T14:27:00+01:00 gpu1 kernel: 5134115 total pagecache pages
+2026-12-28T14:27:00+01:00 gpu1 kernel: 14753 pages in swap cache
+2026-12-28T14:27:00+01:00 gpu1 kernel: Free swap  = 52kB
+2026-12-28T14:27:00+01:00 gpu1 kernel: Total swap = 2097148kB
+2026-12-28T14:27:00+01:00 gpu1 kernel: 20971385 pages RAM
+2026-12-28T14:27:00+01:00 gpu1 kernel: 0 pages HighMem/MovableOnly
+2026-12-28T14:27:00+01:00 gpu1 kernel: 392812 pages reserved
+2026-12-28T14:27:00+01:00 gpu1 kernel: 0 pages hwpoisoned
+2026-12-28T14:27:00+01:00 gpu1 kernel: Tasks state (memory values in pages):
+2026-12-28T14:27:00+01:00 gpu1 kernel: [  pid  ]   uid  tgid total_vm      rss rss_anon rss_file rss_shmem pgtables_bytes swapents oom_score_adj name
+2026-12-28T14:27:00+01:00 gpu1 kernel: [    441]     0   441    43386     1084       96      988         0   368640      160          -250 systemd-journal
+2026-12-28T14:27:00+01:00 gpu1 kernel: [    492]     0   492    72239     6720     4576     2144         0   114688        0         -1000 multipathd
+2026-12-28T14:27:00+01:00 gpu1 kernel: [    504]     0   504     7297     1504      768      736         0    73728        0         -1000 systemd-udevd
+2026-12-28T14:27:00+01:00 gpu1 kernel: [    535]   997   535    22758     1056      128      928         0    86016       96             0 systemd-timesyn
+2026-12-28T14:27:00+01:00 gpu1 kernel: [    719]   992   719     5620     1568      608      960         0    90112       64             0 systemd-resolve
+2026-12-28T14:27:00+01:00 gpu1 kernel: [    853]   998   853     5536     1216      288      928         0    90112        0             0 systemd-network
+2026-12-28T14:27:00+01:00 gpu1 kernel: [    879]     0   879      680      480       32      448         0    49152        0             0 acpid
+2026-12-28T14:27:00+01:00 gpu1 kernel: [    882]     0   882     1706      640        0      640         0    53248       32             0 cron
+2026-12-28T14:27:00+01:00 gpu1 kernel: [    883]   101   883     2477     1120      160      960         0    65536        0          -900 dbus-daemon
+2026-12-28T14:27:00+01:00 gpu1 kernel: [    896]   991   896    95920     1578      586      992         0   106496        0             0 polkitd
+2026-12-28T14:27:00+01:00 gpu1 kernel: [    906]   110   906     1212      576        0      576         0    49152       32             0 nvidia-persiste
+2026-12-28T14:27:00+01:00 gpu1 kernel: [    909]     0   909     4557     1024      128      896         0    77824       96             0 systemd-logind
+2026-12-28T14:27:00+01:00 gpu1 kernel: [    920]     0   920   117231     1504      448     1056         0   139264        0             0 udisksd
+2026-12-28T14:27:00+01:00 gpu1 kernel: [   1131]   103  1131    55628     1353      393      960         0    98304        0             0 rsyslogd
+2026-12-28T14:27:00+01:00 gpu1 kernel: [   1149]     0  1149    98025     1472      480      992         0   126976        0             0 ModemManager
+2026-12-28T14:27:00+01:00 gpu1 kernel: [   1150]     0  1150     1526      512       32      480         0    57344        0             0 agetty
+2026-12-28T14:27:00+01:00 gpu1 kernel: [   1193]     0  1193   934613    10119     9639      480         0   598016       96          -999 containerd
+2026-12-28T14:27:00+01:00 gpu1 kernel: [   1195]     0  1195     3006      960      256      704         0    69632        0         -1000 sshd
+2026-12-28T14:27:00+01:00 gpu1 kernel: [   2883]     0  2883     5068     1376      480      896         0    77824       32           100 systemd
+2026-12-28T14:27:00+01:00 gpu1 kernel: [   2884]     0  2884     5293      734      382      352         0    77824       32           100 (sd-pam)
+2026-12-28T14:27:00+01:00 gpu1 kernel: [   3262]     0  3262     1421      480        0      480         0    57344        0             0 sleep
+2026-12-28T14:27:00+01:00 gpu1 kernel: [   4849]     0  4849   821832     5200     4812      388         0   593920      544             0 containerd
+2026-12-28T14:27:00+01:00 gpu1 kernel: [   4866]     0  4866   762241     7463     6530      933         0   745472     2176             0 dockerd
+2026-12-28T14:27:00+01:00 gpu1 kernel: [   4927]     0  4927   837756    12116    11162      954         0   638976     1728          -500 dockerd
+2026-12-28T14:27:00+01:00 gpu1 kernel: [  11719]     0 11719    78488     1120      160      960         0   114688      160             0 upowerd
+2026-12-28T14:27:00+01:00 gpu1 kernel: [  24416]     0 24416  2133432      520      101      419         0    61440       64             0 nvidia-cuda-mps
+2026-12-28T14:27:00+01:00 gpu1 kernel: [  24667]     0 24667  3389152    16602     1715     7264      7623   409600     3552             0 nvidia-cuda-mps
+2026-12-28T14:27:00+01:00 gpu1 kernel: [  29245]     0 29245     1868      704       64      640         0    57344        0             0 bash
+2026-12-28T14:27:00+01:00 gpu1 kernel: [  88478]     0 88478   317074      910      878       32         0   126976        0          -998 containerd-shim
+2026-12-28T14:27:00+01:00 gpu1 kernel: [  88501]     0 88501  2534841   323973   323877       96         0  5963776    57280             0 vllm
+2026-12-28T14:27:00+01:00 gpu1 kernel: [  88624]     0 88624   473812      928      448      480         0   192512       64          -500 docker-proxy
+2026-12-28T14:27:00+01:00 gpu1 kernel: [  88879]     0 88879     4270     1696     1440      256         0    65536        0             0 python3
+2026-12-28T14:27:00+01:00 gpu1 kernel: [  88880]     0 88880  9281395   553798   523905     8438     21455  8724480        0             0 VLLM::EngineCor
+2026-12-28T14:27:00+01:00 gpu1 kernel: [  96964]     0 96964   317074      980      948       32         0   122880        0          -998 containerd-shim
+2026-12-28T14:27:00+01:00 gpu1 kernel: [  96988]     0 96988  2021988      622      526       96         0  4116480   182464             0 vllm
+2026-12-28T14:27:00+01:00 gpu1 kernel: [  97108]     0 97108   492373     1088      640      448         0   208896        0          -500 docker-proxy
+2026-12-28T14:27:00+01:00 gpu1 kernel: [  97227]     0 97227     4283      416      224      192         0    69632     1216             0 python3
+2026-12-28T14:27:00+01:00 gpu1 kernel: [  97228]     0 97228 10910716   731919   651255     8503     72161 10444800    46304             0 VLLM::EngineCor
+2026-12-28T14:27:00+01:00 gpu1 kernel: [  97292]     0 97292  2519005   315124   315124        0         0  5451776        0             0 VLLM::APIServer
+2026-12-28T14:27:00+01:00 gpu1 kernel: [  97343]     0 97343  2600080   357685   357621       64         0  5820416        0             0 VLLM::APIServer
+2026-12-28T14:27:00+01:00 gpu1 kernel: [  98554]     0 98554     1835      608        0      608         0    57344       32             0 bash
+2026-12-28T14:27:00+01:00 gpu1 kernel: [  98555]     0 98555     1429      480        0      480         0    61440        0             0 tail
+2026-12-28T14:27:00+01:00 gpu1 kernel: [  98556]     0 98556     1673      544       32      512         0    61440        0             0 grep
+2026-12-28T14:27:00+01:00 gpu1 kernel: [  98806]     0 98806   317074     1040      944       96         0   126976        0             1 containerd-shim
+2026-12-28T14:27:00+01:00 gpu1 kernel: [  98831]     0 98831  2339648    29913    29817       96         0  4755456   169664             0 vllm
+2026-12-28T14:27:00+01:00 gpu1 kernel: [  99036]     0 99036     4286      480      256      224         0    69632     1184             0 python3
+2026-12-28T14:27:00+01:00 gpu1 kernel: [  99037]     0 99037 10464279   706493   682652     8512     15329 11702272    54976             0 VLLM::EngineCor
+2026-12-28T14:27:00+01:00 gpu1 kernel: [ 118735]     0 118735     3744     1312      480      832         0    69632        0             0 sshd
+2026-12-28T14:27:00+01:00 gpu1 kernel: [ 118806]     0 118806     1835      640       32      608         0    65536        0             0 bash
+2026-12-28T14:27:00+01:00 gpu1 kernel: [ 118807]     0 118807     1429      480        0      480         0    57344        0             0 tail
+2026-12-28T14:27:00+01:00 gpu1 kernel: [ 118808]     0 118808     1673      576       64      512         0    61440        0             0 grep
+2026-12-28T14:27:00+01:00 gpu1 kernel: [ 124167]     0 124167   317074      921      761      160         0   131072        0          -998 containerd-shim
+2026-12-28T14:27:00+01:00 gpu1 kernel: [ 124190]     0 124190  2433875   268797   268733       64         0  4993024        0             0 vllm
+2026-12-28T14:27:00+01:00 gpu1 kernel: [ 124316]     0 124316   639965     1312      768      544         0   282624        0          -500 docker-proxy
+2026-12-28T14:27:00+01:00 gpu1 kernel: [ 124579]     0 124579     4283     1696     1440      256         0    73728        0             0 python3
+2026-12-28T14:27:00+01:00 gpu1 kernel: [ 124580]     0 124580  9639814   490613   434958     9112     46543  7946240        0             0 VLLM::EngineCor
+2026-12-28T14:27:00+01:00 gpu1 kernel: [ 127809]     0 127809     1835      768       32      736         0    57344        0             0 bash
+2026-12-28T14:27:00+01:00 gpu1 kernel: [ 127811]     0 127811     1835      800       64      736         0    57344        0             0 bash
+2026-12-28T14:27:00+01:00 gpu1 kernel: [ 128702]     0 128702     1835      480       64      416         0    53248        0             0 bash
+2026-12-28T14:27:00+01:00 gpu1 kernel: [ 129235]     0 129235     1868      516       68      448         0    53248        0             0 bash
+2026-12-28T14:27:00+01:00 gpu1 kernel: [ 129241]     0 129241     1835      704       64      640         0    61440        0             0 bash
+2026-12-28T14:27:00+01:00 gpu1 kernel: [ 129329]     0 129329   317022      928      800      128         0   126976        0          -998 containerd-shim
+2026-12-28T14:27:00+01:00 gpu1 kernel: [ 129355]     0 129355    26978     4013     3949       64         0   106496        0             0 gunicorn: maste
+2026-12-28T14:27:00+01:00 gpu1 kernel: [ 129475]     0 129475   436818      768      288      480         0   163840        0          -500 docker-proxy
+2026-12-28T14:27:00+01:00 gpu1 kernel: [ 129508]     0 129508  6307583  1339049   906651     8511    423887 13377536        0             0 gunicorn: worke
+2026-12-28T14:27:00+01:00 gpu1 kernel: [ 129509]     0 129509  6316051  1339744   907375     8482    423887 13447168        0             0 gunicorn: worke
+2026-12-28T14:27:00+01:00 gpu1 kernel: [ 129510]     0 129510  6308110  1339343   906942     8514    423887 13344768        0             0 gunicorn: worke
+2026-12-28T14:27:00+01:00 gpu1 kernel: [ 129511]     0 129511  6308754  1334427   902110     8430    423887 13307904        0             0 gunicorn: worke
+2026-12-28T14:27:00+01:00 gpu1 kernel: [ 129512]     0 129512  6307870  1333624   901215     8535    423874 13303808        0             0 gunicorn: worke
+2026-12-28T14:27:00+01:00 gpu1 kernel: [ 129513]     0 129513  6307755  1339009   906583     8539    423887 13340672        0             0 gunicorn: worke
+2026-12-28T14:27:00+01:00 gpu1 kernel: [ 129514]     0 129514  6308752  1334181   901803     8491    423887 13312000        0             0 gunicorn: worke
+2026-12-28T14:27:00+01:00 gpu1 kernel: [ 129515]     0 129515  6307668  1333586   901117     8582    423887 13303808        0             0 gunicorn: worke
+2026-12-28T14:27:00+01:00 gpu1 kernel: [ 129516]     0 129516  6308119  1325086   892636     8563    423887 13238272        0             0 gunicorn: worke
+2026-12-28T14:27:00+01:00 gpu1 kernel: [ 129519]     0 129519  6309322  1335018   902647     8484    423887 13316096        0             0 gunicorn: worke
+2026-12-28T14:27:00+01:00 gpu1 kernel: [ 129521]     0 129521  6307214  1332703   900345     8471    423887 13307904        0             0 gunicorn: worke
+2026-12-28T14:27:00+01:00 gpu1 kernel: [ 129522]     0 129522  6310542  1336342   903950     8517    423875 13328384        0             0 gunicorn: worke
+2026-12-28T14:27:00+01:00 gpu1 kernel: [ 129743]     0 129743     3743     1344      480      864         0    73728        0             0 sshd
+2026-12-28T14:27:00+01:00 gpu1 kernel: [ 129832]     0 129832     1835      672       32      640         0    57344        0             0 bash
+2026-12-28T14:27:00+01:00 gpu1 kernel: [ 129833]     0 129833     1423      448        0      448         0    57344        0             0 timeout
+2026-12-28T14:27:00+01:00 gpu1 kernel: [ 129834]     0 129834     1835      480       32      448         0    57344        0             0 bash
+2026-12-28T14:27:00+01:00 gpu1 kernel: [ 129901]     0 129901     4382     1783     1111      672         0    86016        0             0 sshd
+2026-12-28T14:27:00+01:00 gpu1 kernel: [ 130019]     0 130019      891      671      191      480         0    49152        0             0 sftp-server
+2026-12-28T14:27:00+01:00 gpu1 kernel: [ 130141]     0 130141     1835      268       44      224         0    57344        0             0 bash
+2026-12-28T14:27:00+01:00 gpu1 kernel: [ 130142]     0 130142    17697      288       64      224         0    57344        0             0 docker
+2026-12-28T14:27:00+01:00 gpu1 kernel: [ 130143]     0 130143     1677      448        0      448         0    57344        0             0 grep
+2026-12-28T14:27:00+01:00 gpu1 kernel: [ 130147]     0 130147     1835      164       36      128         0    45056        0             0 bash
+2026-12-28T14:27:00+01:00 gpu1 kernel: oom-kill:constraint=CONSTRAINT_NONE,nodemask=(null),cpuset=docker-b1641a6391779315681fe487c1536b0edf65cfaab2701266b11a125281a8c3cd.scope,mems_allowed=0,global_oom,task_memcg=/user.slice/user-0.slice/<MAIL>/init.scope,task=systemd,pid=2883,uid=0
+2026-12-28T14:27:00+01:00 gpu1 kernel: Out of memory: Killed process 2883 (systemd) total-vm:20272kB, anon-rss:1920kB, file-rss:3584kB, shmem-rss:0kB, UID:0 pgtables:76kB oom_score_adj:100
+2026-12-28T14:27:00+01:00 gpu1 kernel: gunicorn: worke invoked oom-killer: gfp_mask=0x140cca(GFP_HIGHUSER_MOVABLE|__GFP_COMP), order=0, oom_score_adj=0
+2026-12-28T14:27:00+01:00 gpu1 kernel: CPU: 12 PID: 129579 Comm: gunicorn: worke Tainted: G           OE      6.8.0-155-generic #155-Ubuntu
+2026-12-28T14:27:00+01:00 gpu1 kernel: Hardware name: UpCloud Cloud Server, BIOS 1.17.0-debian-1.17.0-1 04/01/2014
+2026-12-28T14:27:00+01:00 gpu1 kernel: Call Trace:
+2026-12-28T14:27:00+01:00 gpu1 kernel:  <TASK>
+2026-12-28T14:27:00+01:00 gpu1 kernel:  dump_stack_lvl+0x76/0xa0
+2026-12-28T14:27:00+01:00 gpu1 kernel:  dump_stack+0x10/0x20
+2026-12-28T14:27:00+01:00 gpu1 kernel:  dump_header+0x49/0x210
+2026-12-28T14:27:00+01:00 gpu1 kernel:  oom_kill_process+0x118/0x280
+2026-12-28T14:27:00+01:00 gpu1 kernel:  ? oom_evaluate_task+0x143/0x1e0
+2026-12-28T14:27:00+01:00 gpu1 kernel:  out_of_memory+0x103/0x350
+2026-12-28T14:27:00+01:00 gpu1 kernel:  __alloc_pages_may_oom+0x10c/0x1d0
+2026-12-28T14:27:00+01:00 gpu1 kernel:  __alloc_pages_slowpath.constprop.0+0x4d9/0xa70
+2026-12-28T14:27:00+01:00 gpu1 kernel:  __alloc_pages+0x31f/0x350
+2026-12-28T14:27:00+01:00 gpu1 kernel:  alloc_pages_mpol+0x91/0x210
+2026-12-28T14:27:00+01:00 gpu1 kernel:  alloc_pages+0x5b/0xd0
+2026-12-28T14:27:00+01:00 gpu1 kernel:  folio_alloc+0x15/0x40
+2026-12-28T14:27:00+01:00 gpu1 kernel:  filemap_alloc_folio+0xf4/0x100
+2026-12-28T14:27:00+01:00 gpu1 kernel:  __filemap_get_folio+0x199/0x2e0
+2026-12-28T14:27:00+01:00 gpu1 kernel:  filemap_fault+0x308/0x970
+2026-12-28T14:27:00+01:00 gpu1 kernel:  __do_fault+0x3d/0x190
+2026-12-28T14:27:00+01:00 gpu1 kernel:  do_read_fault+0x133/0x200
+2026-12-28T14:27:00+01:00 gpu1 kernel:  do_fault+0xf0/0x260
+2026-12-28T14:27:00+01:00 gpu1 kernel:  handle_pte_fault+0x114/0x1d0
+2026-12-28T14:27:00+01:00 gpu1 kernel:  __handle_mm_fault+0x58a/0x790
+2026-12-28T14:27:00+01:00 gpu1 kernel:  handle_mm_fault+0x18a/0x380
+2026-12-28T14:27:00+01:00 gpu1 kernel:  do_user_addr_fault+0x169/0x6a0
+2026-12-28T14:27:00+01:00 gpu1 kernel:  exc_page_fault+0x83/0x1b0
+2026-12-28T14:27:00+01:00 gpu1 kernel:  asm_exc_page_fault+0x27/0x30
+2026-12-28T14:27:00+01:00 gpu1 kernel: RIP: 0033:0x7e2691bcc220
+2026-12-28T14:27:00+01:00 gpu1 kernel: Code: Unable to access opcode bytes at 0x7e2691bcc1f6.
+2026-12-28T14:27:00+01:00 gpu1 kernel: RSP: 002b:00007e23f2afde18 EFLAGS: 00010202
+2026-12-28T14:27:00+01:00 gpu1 kernel: RAX: 00000000407a93b0 RBX: 00000000407a9510 RCX: 0000000000000002
+2026-12-28T14:27:00+01:00 gpu1 kernel: RDX: 0000000000000000 RSI: 00000000406b9bc0 RDI: 00007e23f2afde50
+2026-12-28T14:27:00+01:00 gpu1 kernel: RBP: 00007e23f2afde90 R08: 00007e23c40008e0 R09: 0000000000000007
+2026-12-28T14:27:00+01:00 gpu1 kernel: R10: 00000000406b9bd0 R11: f732b1a319319972 R12: 00007e23f2afde50
+2026-12-28T14:27:00+01:00 gpu1 kernel: R13: 00000000407a9510 R14: 0000000000000064 R15: 00000000407a93b0
+2026-12-28T14:27:00+01:00 gpu1 kernel:  </TASK>
+2026-12-28T14:27:00+01:00 gpu1 kernel: Mem-Info:
+2026-12-28T14:27:00+01:00 gpu1 kernel: active_anon:9533532 inactive_anon:10070019 isolated_anon:0
+                                        active_file:0 inactive_file:246 isolated_file:0
+                                        unevictable:6862 dirty:0 writeback:0
+                                        slab_reclaimable:47699 slab_unreclaimable:101806
+                                        mapped:5260399 shmem:5117058 pagetables:58156
+                                        sec_pagetables:0 bounce:0
+                                        kernel_misc_reclaimable:0
+                                        free:105376 free_pcp:125 free_cma:0
+2026-12-28T14:27:00+01:00 gpu1 kernel: Node 0 active_anon:38134128kB inactive_anon:40280076kB active_file:0kB inactive_file:984kB unevictable:27448kB isolated(anon):0kB isolated(file):0kB mapped:21041596kB dirty:0kB writeback:0kB shmem:20468232kB shmem_thp:0kB shmem_pmdmapped:0kB anon_thp:24576kB writeback_tmp:0kB kernel_stack:23600kB pagetables:232624kB sec_pagetables:0kB all_unreclaimable? no
+2026-12-28T14:27:00+01:00 gpu1 kernel: Node 0 DMA free:11264kB boost:0kB min:12kB low:24kB high:36kB reserved_highatomic:0KB active_anon:0kB inactive_anon:0kB active_file:0kB inactive_file:0kB unevictable:0kB writepending:0kB present:15992kB managed:15360kB mlocked:0kB bounce:0kB free_pcp:0kB local_pcp:0kB free_cma:0kB
+2026-12-28T14:27:00+01:00 gpu1 kernel: lowmem_reserve[]: 0 2918 80288 80288 80288
+2026-12-28T14:27:00+01:00 gpu1 kernel: Node 0 DMA32 free:311492kB boost:0kB min:2456kB low:5444kB high:8432kB reserved_highatomic:0KB active_anon:1519336kB inactive_anon:1187980kB active_file:0kB inactive_file:60kB unevictable:0kB writepending:0kB present:3129196kB managed:3063660kB mlocked:0kB bounce:0kB free_pcp:500kB local_pcp:0kB free_cma:0kB
+2026-12-28T14:27:00+01:00 gpu1 kernel: lowmem_reserve[]: 0 0 77369 77369 77369
+2026-12-28T14:27:00+01:00 gpu1 kernel: Node 0 Normal free:98748kB boost:335340kB min:400452kB low:479676kB high:558900kB reserved_highatomic:0KB active_anon:36614780kB inactive_anon:39092108kB active_file:0kB inactive_file:772kB unevictable:27448kB writepending:0kB present:80740352kB managed:79235272kB mlocked:27448kB bounce:0kB free_pcp:0kB local_pcp:0kB free_cma:0kB
+2026-12-28T14:27:00+01:00 gpu1 kernel: lowmem_reserve[]: 0 0 0 0 0
+2026-12-28T14:27:00+01:00 gpu1 kernel: Node 0 DMA: 0*4kB 0*8kB 0*16kB 0*32kB 0*64kB 0*128kB 0*256kB 0*512kB 1*1024kB (U) 1*2048kB (M) 2*4096kB (M) = 11264kB
+2026-12-28T14:27:00+01:00 gpu1 kernel: Node 0 DMA32: 211*4kB (UME) 289*8kB (UME) 325*16kB (UME) 269*32kB (UME) 170*64kB (UME) 158*128kB (UME) 171*256kB (UME) 119*512kB (UME) 73*1024kB (UME) 41*2048kB (UME) 0*4096kB = 311492kB
+2026-12-28T14:27:00+01:00 gpu1 kernel: Node 0 Normal: 6419*4kB (UM) 2895*8kB (UME) 1934*16kB (UME) 597*32kB (UME) 0*64kB 0*128kB 0*256kB 0*512kB 0*1024kB 0*2048kB 0*4096kB = 98884kB
+2026-12-28T14:27:00+01:00 gpu1 kernel: Node 0 hugepages_total=0 hugepages_free=0 hugepages_surp=0 hugepages_size=1048576kB
+2026-12-28T14:27:00+01:00 gpu1 kernel: Node 0 hugepages_total=0 hugepages_free=0 hugepages_surp=0 hugepages_size=2048kB
+2026-12-28T14:27:00+01:00 gpu1 kernel: 5134180 total pagecache pages
+2026-12-28T14:27:00+01:00 gpu1 kernel: 14740 pages in swap cache
+2026-12-28T14:27:00+01:00 gpu1 kernel: Free swap  = 248kB
+2026-12-28T14:27:00+01:00 gpu1 kernel: Total swap = 2097148kB
+2026-12-28T14:27:00+01:00 gpu1 kernel: 20971385 pages RAM
+2026-12-28T14:27:00+01:00 gpu1 kernel: 0 pages HighMem/MovableOnly
+2026-12-28T14:27:00+01:00 gpu1 kernel: 392812 pages reserved
+2026-12-28T14:27:00+01:00 gpu1 kernel: 0 pages hwpoisoned
+2026-12-28T14:27:00+01:00 gpu1 kernel: Tasks state (memory values in pages):
+2026-12-28T14:27:00+01:00 gpu1 kernel: [  pid  ]   uid  tgid total_vm      rss rss_anon rss_file rss_shmem pgtables_bytes swapents oom_score_adj name
+2026-12-28T14:27:00+01:00 gpu1 kernel: [    441]     0   441    43386     1020       96      924         0   368640      160          -250 systemd-journal
+2026-12-28T14:27:00+01:00 gpu1 kernel: [    492]     0   492    72239     6720     4576     2144         0   114688        0         -1000 multipathd
+2026-12-28T14:27:00+01:00 gpu1 kernel: [    504]     0   504     7297     1504      768      736         0    73728        0         -1000 systemd-udevd
+2026-12-28T14:27:00+01:00 gpu1 kernel: [    535]   997   535    22758     1056      128      928         0    86016       96             0 systemd-timesyn
+2026-12-28T14:27:00+01:00 gpu1 kernel: [    719]   992   719     5620     1568      608      960         0    90112       64             0 systemd-resolve
+2026-12-28T14:27:00+01:00 gpu1 kernel: [    853]   998   853     5536     1216      288      928         0    90112        0             0 systemd-network
+2026-12-28T14:27:00+01:00 gpu1 kernel: [    879]     0   879      680      480       32      448         0    49152        0             0 acpid
+2026-12-28T14:27:00+01:00 gpu1 kernel: [    882]     0   882     1706      640        0      640         0    53248       32             0 cron
+2026-12-28T14:27:00+01:00 gpu1 kernel: [    883]   101   883     2477     1120      160      960         0    65536        0          -900 dbus-daemon
+2026-12-28T14:27:00+01:00 gpu1 kernel: [    896]   991   896    95920     1546      586      960         0   106496        0             0 polkitd
+2026-12-28T14:27:00+01:00 gpu1 kernel: [    906]   110   906     1212      576        0      576         0    49152       32             0 nvidia-persiste
+2026-12-28T14:27:00+01:00 gpu1 kernel: [    909]     0   909     4557     1024      128      896         0    77824       96             0 systemd-logind
+2026-12-28T14:27:00+01:00 gpu1 kernel: [    920]     0   920   117231     1504      448     1056         0   139264        0             0 udisksd
+2026-12-28T14:27:00+01:00 gpu1 kernel: [   1131]   103  1131    55628     1353      393      960         0    98304        0             0 rsyslogd
+2026-12-28T14:27:00+01:00 gpu1 kernel: [   1149]     0  1149    98025     1472      480      992         0   126976        0             0 ModemManager
+2026-12-28T14:27:00+01:00 gpu1 kernel: [   1150]     0  1150     1526      512       32      480         0    57344        0             0 agetty
+2026-12-28T14:27:00+01:00 gpu1 kernel: [   1193]     0  1193   934613    10183     9639      544         0   598016       96          -999 containerd
+2026-12-28T14:27:00+01:00 gpu1 kernel: [   1195]     0  1195     3006      960      256      704         0    69632        0         -1000 sshd
+2026-12-28T14:27:00+01:00 gpu1 kernel: [   2884]     0  2884     5293      734      382      352         0    77824       32           100 (sd-pam)
+2026-12-28T14:27:00+01:00 gpu1 kernel: [   3262]     0  3262     1421      480        0      480         0    57344        0             0 sleep
+2026-12-28T14:27:00+01:00 gpu1 kernel: [   4849]     0  4849   821832     5136     4812      324         0   593920      544             0 containerd
+2026-12-28T14:27:00+01:00 gpu1 kernel: [   4866]     0  4866   762241     7495     6530      965         0   745472     2176             0 dockerd
+2026-12-28T14:27:00+01:00 gpu1 kernel: [   4927]     0  4927   837756    12180    11162     1018         0   638976     1728          -500 dockerd
+2026-12-28T14:27:00+01:00 gpu1 kernel: [  11719]     0 11719    78488     1120      160      960         0   114688      160             0 upowerd
+2026-12-28T14:27:00+01:00 gpu1 kernel: [  24416]     0 24416  2133432      520      101      419         0    61440       64             0 nvidia-cuda-mps
+2026-12-28T14:27:00+01:00 gpu1 kernel: [  24667]     0 24667  3389152    16538     1715     7200      7623   409600     3552             0 nvidia-cuda-mps
+2026-12-28T14:27:00+01:00 gpu1 kernel: [  29245]     0 29245     1868      704       64      640         0    57344        0             0 bash
+2026-12-28T14:27:00+01:00 gpu1 kernel: [  88478]     0 88478   317074      910      878       32         0   126976        0          -998 containerd-shim
+2026-12-28T14:27:00+01:00 gpu1 kernel: [  88501]     0 88501  2534841   324069   323877      192         0  5963776    57280             0 vllm
+2026-12-28T14:27:00+01:00 gpu1 kernel: [  88624]     0 88624   473812      928      448      480         0   192512       64          -500 docker-proxy
+2026-12-28T14:27:00+01:00 gpu1 kernel: [  88879]     0 88879     4270     1696     1440      256         0    65536        0             0 python3
+2026-12-28T14:27:00+01:00 gpu1 kernel: [  88880]     0 88880  9281395   553862   523905     8502     21455  8724480        0             0 VLLM::EngineCor
+2026-12-28T14:27:00+01:00 gpu1 kernel: [  96964]     0 96964   317074      948      948        0         0   122880        0          -998 containerd-shim
+2026-12-28T14:27:00+01:00 gpu1 kernel: [  96988]     0 96988  2021988      558      526       32         0  4116480   182464             0 vllm
+2026-12-28T14:27:00+01:00 gpu1 kernel: [  97108]     0 97108   492373     1088      640      448         0   208896        0          -500 docker-proxy
+2026-12-28T14:27:00+01:00 gpu1 kernel: [  97227]     0 97227     4283      416      224      192         0    69632     1216             0 python3
+2026-12-28T14:27:00+01:00 gpu1 kernel: [  97228]     0 97228 10910716   731823   651255     8407     72161 10444800    46304             0 VLLM::EngineCor
+2026-12-28T14:27:00+01:00 gpu1 kernel: [  97292]     0 97292  2519005   315188   315124       64         0  5451776        0             0 VLLM::APIServer
+2026-12-28T14:27:00+01:00 gpu1 kernel: [  97343]     0 97343  2600080   357653   357621       32         0  5820416        0             0 VLLM::APIServer
+2026-12-28T14:27:00+01:00 gpu1 kernel: [  98554]     0 98554     1835      608        0      608         0    57344       32             0 bash
+2026-12-28T14:27:00+01:00 gpu1 kernel: [  98555]     0 98555     1429      480        0      480         0    61440        0             0 tail
+2026-12-28T14:27:00+01:00 gpu1 kernel: [  98556]     0 98556     1673      544       32      512         0    61440        0             0 grep
+2026-12-28T14:27:00+01:00 gpu1 kernel: [  98806]     0 98806   317074     1040      944       96         0   126976        0             1 containerd-shim
+2026-12-28T14:27:00+01:00 gpu1 kernel: [  98831]     0 98831  2339648    29945    29817      128         0  4755456   169664             0 vllm
+2026-12-28T14:27:00+01:00 gpu1 kernel: [  99036]     0 99036     4286      480      256      224         0    69632     1184             0 python3
+2026-12-28T14:27:00+01:00 gpu1 kernel: [  99037]     0 99037 10464279   706493   682652     8512     15329 11702272    54976             0 VLLM::EngineCor
+2026-12-28T14:27:00+01:00 gpu1 kernel: [ 118735]     0 118735     3744     1312      480      832         0    69632        0             0 sshd
+2026-12-28T14:27:00+01:00 gpu1 kernel: [ 118806]     0 118806     1835      640       32      608         0    65536        0             0 bash
+2026-12-28T14:27:00+01:00 gpu1 kernel: [ 118807]     0 118807     1429      480        0      480         0    57344        0             0 tail
+2026-12-28T14:27:00+01:00 gpu1 kernel: [ 118808]     0 118808     1673      576       64      512         0    61440        0             0 grep
+2026-12-28T14:27:00+01:00 gpu1 kernel: [ 124167]     0 124167   317074      857      761       96         0   131072        0          -998 containerd-shim
+2026-12-28T14:27:00+01:00 gpu1 kernel: [ 124190]     0 124190  2433875   268797   268733       64         0  4993024        0             0 vllm
+2026-12-28T14:27:00+01:00 gpu1 kernel: [ 124316]     0 124316   639965     1312      768      544         0   282624        0          -500 docker-proxy
+2026-12-28T14:27:00+01:00 gpu1 kernel: [ 124579]     0 124579     4283     1696     1440      256         0    73728        0             0 python3
+2026-12-28T14:27:00+01:00 gpu1 kernel: [ 124580]     0 124580  9639814   490517   434958     9016     46543  7946240        0             0 VLLM::EngineCor
+2026-12-28T14:27:00+01:00 gpu1 kernel: [ 127809]     0 127809     1835      768       32      736         0    57344        0             0 bash
+2026-12-28T14:27:00+01:00 gpu1 kernel: [ 127811]     0 127811     1835      800       64      736         0    57344        0             0 bash
+2026-12-28T14:27:00+01:00 gpu1 kernel: [ 128702]     0 128702     1835      608       64      544         0    53248        0             0 bash
+2026-12-28T14:27:00+01:00 gpu1 kernel: [ 129235]     0 129235     1868      516       68      448         0    53248        0             0 bash
+2026-12-28T14:27:00+01:00 gpu1 kernel: [ 129241]     0 129241     1835      704       64      640         0    61440        0             0 bash
+2026-12-28T14:27:00+01:00 gpu1 kernel: [ 129329]     0 129329   317022      928      800      128         0   126976        0          -998 containerd-shim
+2026-12-28T14:27:00+01:00 gpu1 kernel: [ 129355]     0 129355    26978     4013     3949       64         0   106496        0             0 gunicorn: maste
+2026-12-28T14:27:00+01:00 gpu1 kernel: [ 129475]     0 129475   436818      768      288      480         0   163840        0          -500 docker-proxy
+2026-12-28T14:27:00+01:00 gpu1 kernel: [ 129508]     0 129508  6307583  1339017   906651     8479    423887 13377536        0             0 gunicorn: worke
+2026-12-28T14:27:00+01:00 gpu1 kernel: [ 129509]     0 129509  6316051  1339808   907375     8546    423887 13447168        0             0 gunicorn: worke
+2026-12-28T14:27:00+01:00 gpu1 kernel: [ 129510]     0 129510  6308110  1339375   906942     8546    423887 13344768        0             0 gunicorn: worke
+2026-12-28T14:27:00+01:00 gpu1 kernel: [ 129511]     0 129511  6308754  1334523   902110     8526    423887 13307904        0             0 gunicorn: worke
+2026-12-28T14:27:00+01:00 gpu1 kernel: [ 129512]     0 129512  6307870  1333688   901215     8599    423874 13303808        0             0 gunicorn: worke
+2026-12-28T14:27:00+01:00 gpu1 kernel: [ 129513]     0 129513  6307755  1338913   906583     8443    423887 13340672        0             0 gunicorn: worke
+2026-12-28T14:27:00+01:00 gpu1 kernel: [ 129514]     0 129514  6308752  1334309   901899     8523    423887 13316096        0             0 gunicorn: worke
+2026-12-28T14:27:00+01:00 gpu1 kernel: [ 129515]     0 129515  6307668  1333522   901117     8518    423887 13303808        0             0 gunicorn: worke
+2026-12-28T14:27:00+01:00 gpu1 kernel: [ 129516]     0 129516  6308119  1325054   892636     8531    423887 13238272        0             0 gunicorn: worke
+2026-12-28T14:27:00+01:00 gpu1 kernel: [ 129519]     0 129519  6309322  1335114   902647     8580    423887 13316096        0             0 gunicorn: worke
+2026-12-28T14:27:00+01:00 gpu1 kernel: [ 129521]     0 129521  6307214  1332735   900345     8503    423887 13307904        0             0 gunicorn: worke
+2026-12-28T14:27:00+01:00 gpu1 kernel: [ 129522]     0 129522  6310542  1336406   904014     8517    423875 13328384        0             0 gunicorn: worke
+2026-12-28T14:27:00+01:00 gpu1 kernel: [ 129743]     0 129743     3743     1344      480      864         0    73728        0             0 sshd
+2026-12-28T14:27:00+01:00 gpu1 kernel: [ 129832]     0 129832     1835      672       32      640         0    57344        0             0 bash
+2026-12-28T14:27:00+01:00 gpu1 kernel: [ 129833]     0 129833     1423      448        0      448         0    57344        0             0 timeout
+2026-12-28T14:27:00+01:00 gpu1 kernel: [ 129834]     0 129834     1835      512       32      480         0    57344        0             0 bash
+2026-12-28T14:27:00+01:00 gpu1 kernel: [ 129901]     0 129901     4382     1815     1111      704         0    86016        0             0 sshd
+2026-12-28T14:27:00+01:00 gpu1 kernel: [ 130019]     0 130019      891      671      191      480         0    49152        0             0 sftp-server
+2026-12-28T14:27:00+01:00 gpu1 kernel: [ 130141]     0 130141     1835      268       44      224         0    57344        0             0 bash
+2026-12-28T14:27:00+01:00 gpu1 kernel: [ 130142]     0 130142    17697      288       64      224         0    57344        0             0 docker
+2026-12-28T14:27:00+01:00 gpu1 kernel: [ 130143]     0 130143     1677      448        0      448         0    57344        0             0 grep
+2026-12-28T14:27:00+01:00 gpu1 kernel: [ 130147]     0 130147      117       32        0       32         0    32768        0             0 sleep
+2026-12-28T14:27:00+01:00 gpu1 kernel: oom-kill:constraint=CONSTRAINT_NONE,nodemask=(null),cpuset=docker-b1641a6391779315681fe487c1536b0edf65cfaab2701266b11a125281a8c3cd.scope,mems_allowed=0,global_oom,task_memcg=/user.slice/user-0.slice/<MAIL>/init.scope,task=(sd-pam),pid=2884,uid=0
+2026-12-28T14:27:00+01:00 gpu1 kernel: Out of memory: Killed process 2884 ((sd-pam)) total-vm:21172kB, anon-rss:1528kB, file-rss:1408kB, shmem-rss:0kB, UID:0 pgtables:76kB oom_score_adj:100
+2026-12-28T14:27:00+01:00 gpu1 kernel: VLLM::APIServer invoked oom-killer: gfp_mask=0x140cca(GFP_HIGHUSER_MOVABLE|__GFP_COMP), order=0, oom_score_adj=0
+2026-12-28T14:27:00+01:00 gpu1 kernel: CPU: 8 PID: 97292 Comm: VLLM::APIServer Tainted: G           OE      6.8.0-155-generic #155-Ubuntu
+2026-12-28T14:27:00+01:00 gpu1 kernel: Hardware name: UpCloud Cloud Server, BIOS 1.17.0-debian-1.17.0-1 04/01/2014
+2026-12-28T14:27:00+01:00 gpu1 kernel: Call Trace:
+2026-12-28T14:27:00+01:00 gpu1 kernel:  <TASK>
+2026-12-28T14:27:00+01:00 gpu1 kernel:  dump_stack_lvl+0x76/0xa0
+2026-12-28T14:27:00+01:00 gpu1 kernel:  dump_stack+0x10/0x20
+2026-12-28T14:27:00+01:00 gpu1 kernel:  dump_header+0x49/0x210
+2026-12-28T14:27:00+01:00 gpu1 kernel:  oom_kill_process+0x118/0x280
+2026-12-28T14:27:00+01:00 gpu1 kernel:  ? oom_evaluate_task+0x143/0x1e0
+2026-12-28T14:27:00+01:00 gpu1 kernel:  out_of_memory+0x103/0x350
+2026-12-28T14:27:00+01:00 gpu1 kernel:  __alloc_pages_may_oom+0x10c/0x1d0
+2026-12-28T14:27:00+01:00 gpu1 kernel:  __alloc_pages_slowpath.constprop.0+0x4d9/0xa70
+2026-12-28T14:27:00+01:00 gpu1 kernel:  __alloc_pages+0x31f/0x350
+2026-12-28T14:27:00+01:00 gpu1 kernel:  alloc_pages_mpol+0x91/0x210
+2026-12-28T14:27:00+01:00 gpu1 kernel:  alloc_pages+0x5b/0xd0
+2026-12-28T14:27:00+01:00 gpu1 kernel:  folio_alloc+0x15/0x40
+2026-12-28T14:27:00+01:00 gpu1 kernel:  filemap_alloc_folio+0xf4/0x100
+2026-12-28T14:27:00+01:00 gpu1 kernel:  __filemap_get_folio+0x199/0x2e0
+2026-12-28T14:27:00+01:00 gpu1 kernel:  filemap_fault+0x308/0x970
+2026-12-28T14:27:00+01:00 gpu1 kernel:  __do_fault+0x3d/0x190
+2026-12-28T14:27:00+01:00 gpu1 kernel:  do_read_fault+0x133/0x200
+2026-12-28T14:27:00+01:00 gpu1 kernel:  do_fault+0xf0/0x260
+2026-12-28T14:27:00+01:00 gpu1 kernel:  handle_pte_fault+0x114/0x1d0
+2026-12-28T14:27:00+01:00 gpu1 kernel:  __handle_mm_fault+0x58a/0x790
+2026-12-28T14:27:00+01:00 gpu1 kernel:  handle_mm_fault+0x18a/0x380
+2026-12-28T14:27:00+01:00 gpu1 kernel:  do_user_addr_fault+0x169/0x6a0
+2026-12-28T14:27:00+01:00 gpu1 kernel:  exc_page_fault+0x83/0x1b0
+2026-12-28T14:27:00+01:00 gpu1 kernel:  asm_exc_page_fault+0x27/0x30
+2026-12-28T14:27:00+01:00 gpu1 kernel: RIP: 0033:0x61c350
+2026-12-28T14:27:00+01:00 gpu1 kernel: Code: Unable to access opcode bytes at 0x61c326.
+2026-12-28T14:27:00+01:00 gpu1 kernel: RSP: 002b:00007ffc969ea9d8 EFLAGS: 00010246
+2026-12-28T14:27:00+01:00 gpu1 kernel: RAX: 0000776db69853a0 RBX: 0000776cb6c2ba70 RCX: 0000776cbc4b2170
+2026-12-28T14:27:00+01:00 gpu1 kernel: RDX: 0000776cd9c78330 RSI: 0000000036ff44b0 RDI: 0000776cb6c2ba70
+2026-12-28T14:27:00+01:00 gpu1 kernel: RBP: 0000000000a408a0 R08: 00000000282cf010 R09: 0000000000000007
+2026-12-28T14:27:00+01:00 gpu1 kernel: R10: 0000000036ff44c0 R11: f5d25866e52ff839 R12: 0000000000000001
+2026-12-28T14:27:00+01:00 gpu1 kernel: R13: 0000000000000001 R14: 0000000000000000 R15: 0000000000000000
+2026-12-28T14:27:00+01:00 gpu1 kernel:  </TASK>
+2026-12-28T14:27:00+01:00 gpu1 kernel: Mem-Info:
+2026-12-28T14:27:00+01:00 gpu1 kernel: active_anon:17052557 inactive_anon:2549551 isolated_anon:0
+                                        active_file:74 inactive_file:911 isolated_file:0
+                                        unevictable:6862 dirty:0 writeback:19
+                                        slab_reclaimable:47697 slab_unreclaimable:101806
+                                        mapped:5260468 shmem:5117055 pagetables:58137
+                                        sec_pagetables:0 bounce:0
+                                        kernel_misc_reclaimable:0
+                                        free:105196 free_pcp:224 free_cma:0
+2026-12-28T14:27:00+01:00 gpu1 kernel: Node 0 active_anon:68210228kB inactive_anon:10198204kB active_file:296kB inactive_file:3644kB unevictable:27448kB isolated(anon):0kB isolated(file):0kB mapped:21041872kB dirty:0kB writeback:76kB shmem:20468220kB shmem_thp:0kB shmem_pmdmapped:0kB anon_thp:24576kB writeback_tmp:0kB kernel_stack:23584kB pagetables:232548kB sec_pagetables:0kB all_unreclaimable? no
+2026-12-28T14:27:00+01:00 gpu1 kernel: Node 0 DMA free:11264kB boost:0kB min:12kB low:24kB high:36kB reserved_highatomic:0KB active_anon:0kB inactive_anon:0kB active_file:0kB inactive_file:0kB unevictable:0kB writepending:0kB present:15992kB managed:15360kB mlocked:0kB bounce:0kB free_pcp:0kB local_pcp:0kB free_cma:0kB
+2026-12-28T14:27:00+01:00 gpu1 kernel: lowmem_reserve[]: 0 2918 80288 80288 80288
+2026-12-28T14:27:00+01:00 gpu1 kernel: Node 0 DMA32 free:311748kB boost:0kB min:2456kB low:5444kB high:8432kB reserved_highatomic:0KB active_anon:2705352kB inactive_anon:1968kB active_file:12kB inactive_file:8kB unevictable:0kB writepending:0kB present:3129196kB managed:3063660kB mlocked:0kB bounce:0kB free_pcp:248kB local_pcp:0kB free_cma:0kB
+2026-12-28T14:27:00+01:00 gpu1 kernel: lowmem_reserve[]: 0 0 77369 77369 77369
+2026-12-28T14:27:00+01:00 gpu1 kernel: Node 0 Normal free:97520kB boost:100352kB min:165464kB low:244688kB high:323912kB reserved_highatomic:0KB active_anon:65504884kB inactive_anon:10196228kB active_file:0kB inactive_file:4144kB unevictable:27448kB writepending:76kB present:80740352kB managed:79235272kB mlocked:27448kB bounce:0kB free_pcp:896kB local_pcp:0kB free_cma:0kB
+2026-12-28T14:27:00+01:00 gpu1 kernel: lowmem_reserve[]: 0 0 0 0 0
+2026-12-28T14:27:00+01:00 gpu1 kernel: Node 0 DMA: 0*4kB 0*8kB 0*16kB 0*32kB 0*64kB 0*128kB 0*256kB 0*512kB 1*1024kB (U) 1*2048kB (M) 2*4096kB (M) = 11264kB
+2026-12-28T14:27:00+01:00 gpu1 kernel: Node 0 DMA32: 134*4kB (UME) 109*8kB (UME) 325*16kB (UME) 269*32kB (UME) 170*64kB (UME) 158*128kB (UME) 171*256kB (UME) 119*512kB (UME) 73*1024kB (UME) 41*2048kB (UME) 0*4096kB = 309744kB
+2026-12-28T14:27:00+01:00 gpu1 kernel: Node 0 Normal: 6084*4kB (UME) 2921*8kB (UME) 1902*16kB (UME) 597*32kB (UME) 0*64kB 0*128kB 0*256kB 0*512kB 0*1024kB 0*2048kB 0*4096kB = 97240kB
+2026-12-28T14:27:00+01:00 gpu1 kernel: Node 0 hugepages_total=0 hugepages_free=0 hugepages_surp=0 hugepages_size=1048576kB
+2026-12-28T14:27:00+01:00 gpu1 kernel: Node 0 hugepages_total=0 hugepages_free=0 hugepages_surp=0 hugepages_size=2048kB
+2026-12-28T14:27:00+01:00 gpu1 kernel: 5134946 total pagecache pages
+2026-12-28T14:27:00+01:00 gpu1 kernel: 14667 pages in swap cache
+2026-12-28T14:27:00+01:00 gpu1 kernel: Free swap  = 4kB
+2026-12-28T14:27:00+01:00 gpu1 kernel: Total swap = 2097148kB
+2026-12-28T14:27:00+01:00 gpu1 kernel: 20971385 pages RAM
+2026-12-28T14:27:00+01:00 gpu1 kernel: 0 pages HighMem/MovableOnly
+2026-12-28T14:27:00+01:00 gpu1 kernel: 392812 pages reserved
+2026-12-28T14:27:00+01:00 gpu1 kernel: 0 pages hwpoisoned
+2026-12-28T14:27:00+01:00 gpu1 kernel: Tasks state (memory values in pages):
+2026-12-28T14:27:00+01:00 gpu1 kernel: [  pid  ]   uid  tgid total_vm      rss rss_anon rss_file rss_shmem pgtables_bytes swapents oom_score_adj name
+2026-12-28T14:27:00+01:00 gpu1 kernel: [    441]     0   441    43386     1020       96      924         0   368640      160          -250 systemd-journal
+2026-12-28T14:27:00+01:00 gpu1 kernel: [    492]     0   492    72239     6720     4576     2144         0   114688        0         -1000 multipathd
+2026-12-28T14:27:00+01:00 gpu1 kernel: [    504]     0   504     7297     1504      768      736         0    73728        0         -1000 systemd-udevd
+2026-12-28T14:27:00+01:00 gpu1 kernel: [    535]   997   535    22758     1056      128      928         0    86016       96             0 systemd-timesyn
+2026-12-28T14:27:00+01:00 gpu1 kernel: [    719]   992   719     5620     1568      608      960         0    90112       64             0 systemd-resolve
+2026-12-28T14:27:00+01:00 gpu1 kernel: [    853]   998   853     5536     1216      288      928         0    90112        0             0 systemd-network
+2026-12-28T14:27:00+01:00 gpu1 kernel: [    879]     0   879      680      480       32      448         0    49152        0             0 acpid
+2026-12-28T14:27:00+01:00 gpu1 kernel: [    882]     0   882     1706      640        0      640         0    53248       32             0 cron
+2026-12-28T14:27:00+01:00 gpu1 kernel: [    883]   101   883     2477     1120      160      960         0    65536        0          -900 dbus-daemon
+2026-12-28T14:27:00+01:00 gpu1 kernel: [    896]   991   896    95920     1546      586      960         0   106496        0             0 polkitd
+2026-12-28T14:27:00+01:00 gpu1 kernel: [    906]   110   906     1212      576        0      576         0    49152       32             0 nvidia-persiste
+2026-12-28T14:27:00+01:00 gpu1 kernel: [    909]     0   909     4557      992       96      896         0    77824       96             0 systemd-logind
+2026-12-28T14:27:00+01:00 gpu1 kernel: [    920]     0   920   117231     1504      448     1056         0   139264        0             0 udisksd
+2026-12-28T14:27:00+01:00 gpu1 kernel: [   1131]   103  1131    55628     1353      393      960         0    98304        0             0 rsyslogd
+2026-12-28T14:27:00+01:00 gpu1 kernel: [   1149]     0  1149    98025     1472      480      992         0   126976        0             0 ModemManager
+2026-12-28T14:27:00+01:00 gpu1 kernel: [   1150]     0  1150     1526      512       32      480         0    57344        0             0 agetty
+2026-12-28T14:27:00+01:00 gpu1 kernel: [   1193]     0  1193   934613    10151     9639      512         0   598016       96          -999 containerd
+2026-12-28T14:27:00+01:00 gpu1 kernel: [   1195]     0  1195     3006      960      256      704         0    69632        0         -1000 sshd
+2026-12-28T14:27:00+01:00 gpu1 kernel: [   3262]     0  3262     1421      480        0      480         0    57344        0             0 sleep
+2026-12-28T14:27:00+01:00 gpu1 kernel: [   4849]     0  4849   821832     5136     4812      324         0   593920      544             0 containerd
+2026-12-28T14:27:00+01:00 gpu1 kernel: [   4866]     0  4866   762241     7495     6530      965         0   745472     2176             0 dockerd
+2026-12-28T14:27:00+01:00 gpu1 kernel: [   4927]     0  4927   837756    12148    11162      986         0   638976     1728          -500 dockerd
+2026-12-28T14:27:00+01:00 gpu1 kernel: [  11719]     0 11719    78488     1120      160      960         0   114688      160             0 upowerd
+2026-12-28T14:27:00+01:00 gpu1 kernel: [  24416]     0 24416  2133432      488       69      419         0    61440       64             0 nvidia-cuda-mps
+2026-12-28T14:27:00+01:00 gpu1 kernel: [  24667]     0 24667  3389152    16538     1715     7200      7623   409600     3552             0 nvidia-cuda-mps
+2026-12-28T14:27:00+01:00 gpu1 kernel: [  29245]     0 29245     1868      704       64      640         0    57344        0             0 bash
+2026-12-28T14:27:00+01:00 gpu1 kernel: [  88478]     0 88478   317074      910      878       32         0   126976        0          -998 containerd-shim
+2026-12-28T14:27:00+01:00 gpu1 kernel: [  88501]     0 88501  2534841   324037   323877      160         0  5963776    57280             0 vllm
+2026-12-28T14:27:00+01:00 gpu1 kernel: [  88624]     0 88624   473812      928      448      480         0   192512       64          -500 docker-proxy
+2026-12-28T14:27:00+01:00 gpu1 kernel: [  88879]     0 88879     4270     1696     1440      256         0    65536        0             0 python3
+2026-12-28T14:27:00+01:00 gpu1 kernel: [  88880]     0 88880  9281395   553862   523905     8502     21455  8724480        0             0 VLLM::EngineCor
+2026-12-28T14:27:00+01:00 gpu1 kernel: [  96964]     0 96964   317074      948      948        0         0   122880        0          -998 containerd-shim
+2026-12-28T14:27:00+01:00 gpu1 kernel: [  96988]     0 96988  2021988      558      526       32         0  4116480   182464             0 vllm
+2026-12-28T14:27:00+01:00 gpu1 kernel: [  97108]     0 97108   492373     1088      640      448         0   208896        0          -500 docker-proxy
+2026-12-28T14:27:00+01:00 gpu1 kernel: [  97227]     0 97227     4283      416      224      192         0    69632     1216             0 python3
+2026-12-28T14:27:00+01:00 gpu1 kernel: [  97228]     0 97228 10910716   731855   651255     8439     72161 10444800    46304             0 VLLM::EngineCor
+2026-12-28T14:27:00+01:00 gpu1 kernel: [  97292]     0 97292  2519005   315188   315124       64         0  5451776        0             0 VLLM::APIServer
+2026-12-28T14:27:00+01:00 gpu1 kernel: [  97343]     0 97343  2600080   357653   357621       32         0  5820416        0             0 VLLM::APIServer
+2026-12-28T14:27:00+01:00 gpu1 kernel: [  98554]     0 98554     1835      608        0      608         0    57344       32             0 bash
+2026-12-28T14:27:00+01:00 gpu1 kernel: [  98555]     0 98555     1429      480        0      480         0    61440        0             0 tail
+2026-12-28T14:27:00+01:00 gpu1 kernel: [  98556]     0 98556     1673      544       32      512         0    61440        0             0 grep
+2026-12-28T14:27:00+01:00 gpu1 kernel: [  98806]     0 98806   317074     1008      912       96         0   126976        0             1 containerd-shim
+2026-12-28T14:27:00+01:00 gpu1 kernel: [  98831]     0 98831  2339648    29945    29817      128         0  4755456   169664             0 vllm
+2026-12-28T14:27:00+01:00 gpu1 kernel: [  99036]     0 99036     4286      480      256      224         0    69632     1184             0 python3
+2026-12-28T14:27:00+01:00 gpu1 kernel: [  99037]     0 99037 10464279   706461   682652     8480     15329 11702272    54976             0 VLLM::EngineCor
+2026-12-28T14:27:00+01:00 gpu1 kernel: [ 118735]     0 118735     3744     1312      480      832         0    69632        0             0 sshd
+2026-12-28T14:27:00+01:00 gpu1 kernel: [ 118806]     0 118806     1835      640       32      608         0    65536        0             0 bash
+2026-12-28T14:27:00+01:00 gpu1 kernel: [ 118807]     0 118807     1429      480        0      480         0    57344        0             0 tail
+2026-12-28T14:27:00+01:00 gpu1 kernel: [ 118808]     0 118808     1673      576       64      512         0    61440        0             0 grep
+2026-12-28T14:27:00+01:00 gpu1 kernel: [ 124167]     0 124167   317074      857      761       96         0   131072        0          -998 containerd-shim
+2026-12-28T14:27:00+01:00 gpu1 kernel: [ 124190]     0 124190  2433875   268797   268733       64         0  4993024        0             0 vllm
+2026-12-28T14:27:00+01:00 gpu1 kernel: [ 124316]     0 124316   639965     1312      768      544         0   282624        0          -500 docker-proxy
+2026-12-28T14:27:00+01:00 gpu1 kernel: [ 124579]     0 124579     4283     1696     1440      256         0    73728        0             0 python3
+2026-12-28T14:27:00+01:00 gpu1 kernel: [ 124580]     0 124580  9639814   490581   434958     9080     46543  7946240        0             0 VLLM::EngineCor
+2026-12-28T14:27:00+01:00 gpu1 kernel: [ 127809]     0 127809     1835      768       32      736         0    57344        0             0 bash
+2026-12-28T14:27:00+01:00 gpu1 kernel: [ 127811]     0 127811     1835      800       64      736         0    57344        0             0 bash
+2026-12-28T14:27:00+01:00 gpu1 kernel: [ 128702]     0 128702     1835      640       64      576         0    53248        0             0 bash
+2026-12-28T14:27:00+01:00 gpu1 kernel: [ 129235]     0 129235     1868      516       68      448         0    53248        0             0 bash
+2026-12-28T14:27:00+01:00 gpu1 kernel: [ 129241]     0 129241     1835      704       64      640         0    61440        0             0 bash
+2026-12-28T14:27:00+01:00 gpu1 kernel: [ 129329]     0 129329   317022      928      800      128         0   126976        0          -998 containerd-shim
+2026-12-28T14:27:00+01:00 gpu1 kernel: [ 129355]     0 129355    26978     4045     3949       96         0   106496        0             0 gunicorn: maste
+2026-12-28T14:27:00+01:00 gpu1 kernel: [ 129475]     0 129475   436818      768      288      480         0   163840        0          -500 docker-proxy
+2026-12-28T14:27:00+01:00 gpu1 kernel: [ 129508]     0 129508  6307583  1339017   906651     8479    423887 13377536        0             0 gunicorn: worke
+2026-12-28T14:27:00+01:00 gpu1 kernel: [ 129509]     0 129509  6316051  1339808   907375     8546    423887 13447168        0             0 gunicorn: worke
+2026-12-28T14:27:00+01:00 gpu1 kernel: [ 129510]     0 129510  6308110  1339375   906942     8546    423887 13344768        0             0 gunicorn: worke
+2026-12-28T14:27:00+01:00 gpu1 kernel: [ 129511]     0 129511  6308754  1334555   902110     8558    423887 13307904        0             0 gunicorn: worke
+2026-12-28T14:27:00+01:00 gpu1 kernel: [ 129512]     0 129512  6307870  1333688   901215     8599    423874 13303808        0             0 gunicorn: worke
+2026-12-28T14:27:00+01:00 gpu1 kernel: [ 129513]     0 129513  6307755  1338945   906583     8475    423887 13340672        0             0 gunicorn: worke
+2026-12-28T14:27:00+01:00 gpu1 kernel: [ 129514]     0 129514  6308752  1334309   901899     8523    423887 13316096        0             0 gunicorn: worke
+2026-12-28T14:27:00+01:00 gpu1 kernel: [ 129515]     0 129515  6307668  1333522   901117     8518    423887 13303808        0             0 gunicorn: worke
+2026-12-28T14:27:00+01:00 gpu1 kernel: [ 129516]     0 129516  6308119  1325022   892636     8499    423887 13238272        0             0 gunicorn: worke
+2026-12-28T14:27:00+01:00 gpu1 kernel: [ 129519]     0 129519  6309322  1335082   902647     8548    423887 13316096        0             0 gunicorn: worke
+2026-12-28T14:27:00+01:00 gpu1 kernel: [ 129521]     0 129521  6307214  1332735   900345     8503    423887 13307904        0             0 gunicorn: worke
+2026-12-28T14:27:00+01:00 gpu1 kernel: [ 129522]     0 129522  6310542  1336406   904014     8517    423875 13328384        0             0 gunicorn: worke
+2026-12-28T14:27:00+01:00 gpu1 kernel: [ 129743]     0 129743     3743     1344      480      864         0    73728        0             0 sshd
+2026-12-28T14:27:00+01:00 gpu1 kernel: [ 129832]     0 129832     1835      672       32      640         0    57344        0             0 bash
+2026-12-28T14:27:00+01:00 gpu1 kernel: [ 129833]     0 129833     1423      448        0      448         0    57344        0             0 timeout
+2026-12-28T14:27:00+01:00 gpu1 kernel: [ 129834]     0 129834     1835      512       32      480         0    57344        0             0 bash
+2026-12-28T14:27:00+01:00 gpu1 kernel: [ 129901]     0 129901     4382     1815     1111      704         0    86016        0             0 sshd
+2026-12-28T14:27:00+01:00 gpu1 kernel: [ 130019]     0 130019      891      671      191      480         0    49152        0             0 sftp-server
+2026-12-28T14:27:00+01:00 gpu1 kernel: [ 130141]     0 130141     1835      268       44      224         0    57344        0             0 bash
+2026-12-28T14:27:00+01:00 gpu1 kernel: [ 130142]     0 130142    17697      288       64      224         0    57344        0             0 docker
+2026-12-28T14:27:00+01:00 gpu1 kernel: [ 130143]     0 130143     1677      448        0      448         0    57344        0             0 grep
+2026-12-28T14:27:00+01:00 gpu1 kernel: [ 130147]     0 130147     1421      320        0      320         0    40960        0             0 sleep
+2026-12-28T14:27:00+01:00 gpu1 kernel: oom-kill:constraint=CONSTRAINT_NONE,nodemask=(null),cpuset=docker-73abfea334510f6a2bc8f9758153e44ceaf6eca6155fcbd4f123da8c53a9debc.scope,mems_allowed=0,global_oom,task_memcg=/system.slice/docker-b1641a6391779315681fe487c1536b0edf65cfaab2701266b11a125281a8c3cd.scope,task=gunicorn: worke,pid=129509,uid=0
+2026-12-28T14:27:00+01:00 gpu1 kernel: Out of memory: Killed process 129509 (gunicorn: worke) total-vm:25264204kB, anon-rss:3629500kB, file-rss:34184kB, shmem-rss:1695548kB, UID:0 pgtables:13132kB oom_score_adj:0
+2026-12-28T14:30:35+01:00 gpu1 kernel: docker0: port 3(veth060fbb4) entered disabled state
+2026-12-28T14:30:35+01:00 gpu1 kernel: vethc4bd3ca: renamed from eth0
+2026-12-28T14:30:35+01:00 gpu1 kernel: docker0: port 3(veth060fbb4) entered disabled state
+2026-12-28T14:30:35+01:00 gpu1 kernel: veth060fbb4 (unregistering): left allmulticast mode
+2026-12-28T14:30:35+01:00 gpu1 kernel: veth060fbb4 (unregistering): left promiscuous mode
+2026-12-28T14:30:35+01:00 gpu1 kernel: docker0: port 3(veth060fbb4) entered disabled state
+2026-12-28T14:30:36+01:00 gpu1 kernel: docker0: port 3(vetha51302e) entered blocking state
+2026-12-28T14:30:36+01:00 gpu1 kernel: docker0: port 3(vetha51302e) entered disabled state
+2026-12-28T14:30:36+01:00 gpu1 kernel: vetha51302e: entered allmulticast mode
+2026-12-28T14:30:36+01:00 gpu1 kernel: vetha51302e: entered promiscuous mode
+2026-12-28T14:30:36+01:00 gpu1 kernel: eth0: renamed from veth4fbaec9
+2026-12-28T14:30:36+01:00 gpu1 kernel: docker0: port 3(vetha51302e) entered blocking state
+2026-12-28T14:30:36+01:00 gpu1 kernel: docker0: port 3(vetha51302e) entered forwarding state
+2026-12-28T14:30:59+01:00 gpu1 kernel: docker0: port 5(veth758ffd6) entered blocking state
+2026-12-28T14:30:59+01:00 gpu1 kernel: docker0: port 5(veth758ffd6) entered disabled state
+2026-12-28T14:30:59+01:00 gpu1 kernel: veth758ffd6: entered allmulticast mode
+2026-12-28T14:30:59+01:00 gpu1 kernel: veth758ffd6: entered promiscuous mode
+2026-12-28T14:30:59+01:00 gpu1 kernel: eth0: renamed from veth2cc6f3b
+2026-12-28T14:30:59+01:00 gpu1 kernel: docker0: port 5(veth758ffd6) entered blocking state
+2026-12-28T14:30:59+01:00 gpu1 kernel: docker0: port 5(veth758ffd6) entered forwarding state
+2026-12-28T14:31:00+01:00 gpu1 kernel: docker0: port 5(veth758ffd6) entered disabled state
+2026-12-28T14:31:00+01:00 gpu1 kernel: veth2cc6f3b: renamed from eth0
+2026-12-28T14:31:00+01:00 gpu1 kernel: docker0: port 5(veth758ffd6) entered disabled state
+2026-12-28T14:31:00+01:00 gpu1 kernel: veth758ffd6 (unregistering): left allmulticast mode
+2026-12-28T14:31:00+01:00 gpu1 kernel: veth758ffd6 (unregistering): left promiscuous mode
+2026-12-28T14:31:00+01:00 gpu1 kernel: docker0: port 5(veth758ffd6) entered disabled state
+2026-12-28T14:31:46+01:00 gpu1 kernel: docker0: port 5(vethff2f85d) entered blocking state
+2026-12-28T14:31:46+01:00 gpu1 kernel: docker0: port 5(vethff2f85d) entered disabled state
+2026-12-28T14:31:46+01:00 gpu1 kernel: vethff2f85d: entered allmulticast mode
+2026-12-28T14:31:46+01:00 gpu1 kernel: vethff2f85d: entered promiscuous mode
+2026-12-28T14:31:46+01:00 gpu1 kernel: eth0: renamed from vethfbeeee4
+2026-12-28T14:31:46+01:00 gpu1 kernel: docker0: port 5(vethff2f85d) entered blocking state
+2026-12-28T14:31:46+01:00 gpu1 kernel: docker0: port 5(vethff2f85d) entered forwarding state
+2026-12-28T14:31:46+01:00 gpu1 kernel: docker0: port 5(vethff2f85d) entered disabled state
+2026-12-28T14:31:46+01:00 gpu1 kernel: vethfbeeee4: renamed from eth0
+2026-12-28T14:31:46+01:00 gpu1 kernel: docker0: port 5(vethff2f85d) entered disabled state
+2026-12-28T14:31:46+01:00 gpu1 kernel: vethff2f85d (unregistering): left allmulticast mode
+2026-12-28T14:31:46+01:00 gpu1 kernel: vethff2f85d (unregistering): left promiscuous mode
+2026-12-28T14:31:46+01:00 gpu1 kernel: docker0: port 5(vethff2f85d) entered disabled state
+2026-12-28T14:32:06+01:00 gpu1 kernel: docker0: port 1(vethb04bc0c) entered disabled state
+2026-12-28T14:32:06+01:00 gpu1 kernel: veth30d0bf3: renamed from eth0
+2026-12-28T14:32:06+01:00 gpu1 kernel: docker0: port 1(vethb04bc0c) entered disabled state
+2026-12-28T14:32:06+01:00 gpu1 kernel: vethb04bc0c (unregistering): left allmulticast mode
+2026-12-28T14:32:06+01:00 gpu1 kernel: vethb04bc0c (unregistering): left promiscuous mode
+2026-12-28T14:32:06+01:00 gpu1 kernel: docker0: port 1(vethb04bc0c) entered disabled state
+2026-12-28T14:33:51+01:00 gpu1 kernel: docker0: port 1(veth31641ff) entered blocking state
+2026-12-28T14:33:51+01:00 gpu1 kernel: docker0: port 1(veth31641ff) entered disabled state
+2026-12-28T14:33:51+01:00 gpu1 kernel: veth31641ff: entered allmulticast mode
+2026-12-28T14:33:51+01:00 gpu1 kernel: veth31641ff: entered promiscuous mode
+2026-12-28T14:33:51+01:00 gpu1 kernel: eth0: renamed from veth4207b8d
+2026-12-28T14:33:51+01:00 gpu1 kernel: docker0: port 1(veth31641ff) entered blocking state
+2026-12-28T14:33:51+01:00 gpu1 kernel: docker0: port 1(veth31641ff) entered forwarding state
+2026-12-28T14:34:52+01:00 gpu1 kernel: docker0: port 2(veth84645d8) entered disabled state
+2026-12-28T14:34:52+01:00 gpu1 kernel: veth3e42ecf: renamed from eth0
+2026-12-28T14:34:52+01:00 gpu1 kernel: docker0: port 2(veth84645d8) entered disabled state
+2026-12-28T14:34:52+01:00 gpu1 kernel: veth84645d8 (unregistering): left allmulticast mode
+2026-12-28T14:34:52+01:00 gpu1 kernel: veth84645d8 (unregistering): left promiscuous mode
+2026-12-28T14:34:52+01:00 gpu1 kernel: docker0: port 2(veth84645d8) entered disabled state
+2026-12-28T14:34:52+01:00 gpu1 kernel: docker0: port 2(veth50aa235) entered blocking state
+2026-12-28T14:34:52+01:00 gpu1 kernel: docker0: port 2(veth50aa235) entered disabled state
+2026-12-28T14:34:52+01:00 gpu1 kernel: veth50aa235: entered allmulticast mode
+2026-12-28T14:34:52+01:00 gpu1 kernel: veth50aa235: entered promiscuous mode
+2026-12-28T14:34:52+01:00 gpu1 kernel: eth0: renamed from vetha383a3d
+2026-12-28T14:34:52+01:00 gpu1 kernel: docker0: port 2(veth50aa235) entered blocking state
+2026-12-28T14:34:52+01:00 gpu1 kernel: docker0: port 2(veth50aa235) entered forwarding state
+2026-12-28T14:36:09+01:00 gpu1 kernel: docker0: port 3(vetha51302e) entered disabled state
+2026-12-28T14:36:09+01:00 gpu1 kernel: veth4fbaec9: renamed from eth0
+2026-12-28T14:36:09+01:00 gpu1 kernel: docker0: port 3(vetha51302e) entered disabled state
+2026-12-28T14:36:09+01:00 gpu1 kernel: vetha51302e (unregistering): left allmulticast mode
+2026-12-28T14:36:09+01:00 gpu1 kernel: vetha51302e (unregistering): left promiscuous mode
+2026-12-28T14:36:09+01:00 gpu1 kernel: docker0: port 3(vetha51302e) entered disabled state
+2026-12-28T14:36:09+01:00 gpu1 kernel: docker0: port 3(veth5725ef5) entered blocking state
+2026-12-28T14:36:09+01:00 gpu1 kernel: docker0: port 3(veth5725ef5) entered disabled state
+2026-12-28T14:36:09+01:00 gpu1 kernel: veth5725ef5: entered allmulticast mode
+2026-12-28T14:36:09+01:00 gpu1 kernel: veth5725ef5: entered promiscuous mode
+2026-12-28T14:36:09+01:00 gpu1 kernel: eth0: renamed from vethb7d1386
+2026-12-28T14:36:09+01:00 gpu1 kernel: docker0: port 3(veth5725ef5) entered blocking state
+2026-12-28T14:36:09+01:00 gpu1 kernel: docker0: port 3(veth5725ef5) entered forwarding state
+2026-12-28T14:37:55+01:00 gpu1 kernel: docker0: port 4(vethb6f5057) entered disabled state
+2026-12-28T14:37:55+01:00 gpu1 kernel: veth6a190b0: renamed from eth0
+2026-12-28T14:37:55+01:00 gpu1 kernel: docker0: port 4(vethb6f5057) entered disabled state
+2026-12-28T14:37:55+01:00 gpu1 kernel: vethb6f5057 (unregistering): left allmulticast mode
+2026-12-28T14:37:55+01:00 gpu1 kernel: vethb6f5057 (unregistering): left promiscuous mode
+2026-12-28T14:37:55+01:00 gpu1 kernel: docker0: port 4(vethb6f5057) entered disabled state
+2026-12-28T14:37:56+01:00 gpu1 kernel: docker0: port 4(veth45459a1) entered blocking state
+2026-12-28T14:37:56+01:00 gpu1 kernel: docker0: port 4(veth45459a1) entered disabled state
+2026-12-28T14:37:56+01:00 gpu1 kernel: veth45459a1: entered allmulticast mode
+2026-12-28T14:37:56+01:00 gpu1 kernel: veth45459a1: entered promiscuous mode
+2026-12-28T14:37:56+01:00 gpu1 kernel: eth0: renamed from veth47fc195
+2026-12-28T14:37:56+01:00 gpu1 kernel: docker0: port 4(veth45459a1) entered blocking state
+2026-12-28T14:37:56+01:00 gpu1 kernel: docker0: port 4(veth45459a1) entered forwarding state
+2026-12-28T14:38:25+01:00 gpu1 kernel: docker0: port 5(vethfff75d7) entered blocking state
+2026-12-28T14:38:25+01:00 gpu1 kernel: docker0: port 5(vethfff75d7) entered disabled state
+2026-12-28T14:38:25+01:00 gpu1 kernel: vethfff75d7: entered allmulticast mode
+2026-12-28T14:38:25+01:00 gpu1 kernel: vethfff75d7: entered promiscuous mode
+2026-12-28T14:38:25+01:00 gpu1 kernel: eth0: renamed from veth493115a
+2026-12-28T14:38:26+01:00 gpu1 kernel: docker0: port 5(vethfff75d7) entered blocking state
+2026-12-28T14:38:26+01:00 gpu1 kernel: docker0: port 5(vethfff75d7) entered forwarding state
+2026-12-28T14:38:53+01:00 gpu1 kernel: docker0: port 5(vethfff75d7) entered disabled state
+2026-12-28T14:38:53+01:00 gpu1 kernel: veth493115a: renamed from eth0
+2026-12-28T14:38:53+01:00 gpu1 kernel: docker0: port 5(vethfff75d7) entered disabled state
+2026-12-28T14:38:53+01:00 gpu1 kernel: vethfff75d7 (unregistering): left allmulticast mode
+2026-12-28T14:38:53+01:00 gpu1 kernel: vethfff75d7 (unregistering): left promiscuous mode
+2026-12-28T14:38:53+01:00 gpu1 kernel: docker0: port 5(vethfff75d7) entered disabled state
+2026-12-28T14:38:57+01:00 gpu1 kernel: docker0: port 4(veth45459a1) entered disabled state
+2026-12-28T14:38:57+01:00 gpu1 kernel: veth47fc195: renamed from eth0
+2026-12-28T14:38:57+01:00 gpu1 kernel: docker0: port 4(veth45459a1) entered disabled state
+2026-12-28T14:38:57+01:00 gpu1 kernel: veth45459a1 (unregistering): left allmulticast mode
+2026-12-28T14:38:57+01:00 gpu1 kernel: veth45459a1 (unregistering): left promiscuous mode
+2026-12-28T14:38:57+01:00 gpu1 kernel: docker0: port 4(veth45459a1) entered disabled state
+2026-12-28T14:38:58+01:00 gpu1 kernel: docker0: port 4(vethd8cfb0a) entered blocking state
+2026-12-28T14:38:58+01:00 gpu1 kernel: docker0: port 4(vethd8cfb0a) entered disabled state
+2026-12-28T14:38:58+01:00 gpu1 kernel: vethd8cfb0a: entered allmulticast mode
+2026-12-28T14:38:58+01:00 gpu1 kernel: vethd8cfb0a: entered promiscuous mode
+2026-12-28T14:38:58+01:00 gpu1 kernel: eth0: renamed from veth87a0eac
+2026-12-28T14:38:58+01:00 gpu1 kernel: docker0: port 4(vethd8cfb0a) entered blocking state
+2026-12-28T14:38:58+01:00 gpu1 kernel: docker0: port 4(vethd8cfb0a) entered forwarding state
+2026-12-28T14:40:16+01:00 gpu1 kernel: docker0: port 4(vethd8cfb0a) entered disabled state
+2026-12-28T14:40:16+01:00 gpu1 kernel: veth87a0eac: renamed from eth0
+2026-12-28T14:40:16+01:00 gpu1 kernel: docker0: port 4(vethd8cfb0a) entered disabled state
+2026-12-28T14:40:16+01:00 gpu1 kernel: vethd8cfb0a (unregistering): left allmulticast mode
+2026-12-28T14:40:16+01:00 gpu1 kernel: vethd8cfb0a (unregistering): left promiscuous mode
+2026-12-28T14:40:16+01:00 gpu1 kernel: docker0: port 4(vethd8cfb0a) entered disabled state
+2026-12-28T14:40:16+01:00 gpu1 kernel: docker0: port 4(veth63fb6d3) entered blocking state
+2026-12-28T14:40:16+01:00 gpu1 kernel: docker0: port 4(veth63fb6d3) entered disabled state
+2026-12-28T14:40:16+01:00 gpu1 kernel: veth63fb6d3: entered allmulticast mode
+2026-12-28T14:40:16+01:00 gpu1 kernel: veth63fb6d3: entered promiscuous mode
+2026-12-28T14:40:16+01:00 gpu1 kernel: eth0: renamed from veth1abeb0c
+2026-12-28T14:40:16+01:00 gpu1 kernel: docker0: port 4(veth63fb6d3) entered blocking state
+2026-12-28T14:40:16+01:00 gpu1 kernel: docker0: port 4(veth63fb6d3) entered forwarding state
+2026-12-28T14:40:29+01:00 gpu1 kernel: docker0: port 5(veth88e9d58) entered blocking state
+2026-12-28T14:40:29+01:00 gpu1 kernel: docker0: port 5(veth88e9d58) entered disabled state
+2026-12-28T14:40:29+01:00 gpu1 kernel: veth88e9d58: entered allmulticast mode
+2026-12-28T14:40:29+01:00 gpu1 kernel: veth88e9d58: entered promiscuous mode
+2026-12-28T14:40:29+01:00 gpu1 kernel: eth0: renamed from veth55454b7
+2026-12-28T14:40:29+01:00 gpu1 kernel: docker0: port 5(veth88e9d58) entered blocking state
+2026-12-28T14:40:29+01:00 gpu1 kernel: docker0: port 5(veth88e9d58) entered forwarding state
+2026-12-28T14:41:26+01:00 gpu1 kernel: docker0: port 4(veth63fb6d3) entered disabled state
+2026-12-28T14:41:26+01:00 gpu1 kernel: veth1abeb0c: renamed from eth0
+2026-12-28T14:41:26+01:00 gpu1 kernel: docker0: port 4(veth63fb6d3) entered disabled state
+2026-12-28T14:41:26+01:00 gpu1 kernel: veth63fb6d3 (unregistering): left allmulticast mode
+2026-12-28T14:41:26+01:00 gpu1 kernel: veth63fb6d3 (unregistering): left promiscuous mode
+2026-12-28T14:41:26+01:00 gpu1 kernel: docker0: port 4(veth63fb6d3) entered disabled state
+2026-12-28T14:41:30+01:00 gpu1 kernel: docker0: port 5(veth88e9d58) entered disabled state
+2026-12-28T14:41:30+01:00 gpu1 kernel: veth55454b7: renamed from eth0
+2026-12-28T14:41:30+01:00 gpu1 kernel: docker0: port 5(veth88e9d58) entered disabled state
+2026-12-28T14:41:30+01:00 gpu1 kernel: veth88e9d58 (unregistering): left allmulticast mode
+2026-12-28T14:41:30+01:00 gpu1 kernel: veth88e9d58 (unregistering): left promiscuous mode
+2026-12-28T14:41:30+01:00 gpu1 kernel: docker0: port 5(veth88e9d58) entered disabled state
+2026-12-28T14:41:31+01:00 gpu1 kernel: docker0: port 4(veth4d6ad6a) entered blocking state
+2026-12-28T14:41:31+01:00 gpu1 kernel: docker0: port 4(veth4d6ad6a) entered disabled state
+2026-12-28T14:41:31+01:00 gpu1 kernel: veth4d6ad6a: entered allmulticast mode
+2026-12-28T14:41:31+01:00 gpu1 kernel: veth4d6ad6a: entered promiscuous mode
+2026-12-28T14:41:31+01:00 gpu1 kernel: eth0: renamed from veth9f0caa2
+2026-12-28T14:41:31+01:00 gpu1 kernel: docker0: port 4(veth4d6ad6a) entered blocking state
+2026-12-28T14:41:31+01:00 gpu1 kernel: docker0: port 4(veth4d6ad6a) entered forwarding state
+2026-12-28T14:42:27+01:00 gpu1 kernel: docker0: port 4(veth4d6ad6a) entered disabled state
+2026-12-28T14:42:27+01:00 gpu1 kernel: veth9f0caa2: renamed from eth0
+2026-12-28T14:42:27+01:00 gpu1 kernel: docker0: port 4(veth4d6ad6a) entered disabled state
+2026-12-28T14:42:27+01:00 gpu1 kernel: veth4d6ad6a (unregistering): left allmulticast mode
+2026-12-28T14:42:27+01:00 gpu1 kernel: veth4d6ad6a (unregistering): left promiscuous mode
+2026-12-28T14:42:27+01:00 gpu1 kernel: docker0: port 4(veth4d6ad6a) entered disabled state
+2026-12-28T14:42:28+01:00 gpu1 kernel: docker0: port 2(veth50aa235) entered disabled state
+2026-12-28T14:42:28+01:00 gpu1 kernel: vetha383a3d: renamed from eth0
+2026-12-28T14:42:28+01:00 gpu1 kernel: docker0: port 2(veth50aa235) entered disabled state
+2026-12-28T14:42:28+01:00 gpu1 kernel: veth50aa235 (unregistering): left allmulticast mode
+2026-12-28T14:42:28+01:00 gpu1 kernel: veth50aa235 (unregistering): left promiscuous mode
+2026-12-28T14:42:28+01:00 gpu1 kernel: docker0: port 2(veth50aa235) entered disabled state
+2026-12-28T14:42:31+01:00 gpu1 kernel: docker0: port 1(veth31641ff) entered disabled state
+2026-12-28T14:42:31+01:00 gpu1 kernel: veth4207b8d: renamed from eth0
+2026-12-28T14:42:31+01:00 gpu1 kernel: docker0: port 1(veth31641ff) entered disabled state
+2026-12-28T14:42:31+01:00 gpu1 kernel: veth31641ff (unregistering): left allmulticast mode
+2026-12-28T14:42:31+01:00 gpu1 kernel: veth31641ff (unregistering): left promiscuous mode
+2026-12-28T14:42:31+01:00 gpu1 kernel: docker0: port 1(veth31641ff) entered disabled state
+2026-12-28T14:42:32+01:00 gpu1 kernel: docker0: port 3(veth5725ef5) entered disabled state
+2026-12-28T14:42:32+01:00 gpu1 kernel: vethb7d1386: renamed from eth0
+2026-12-28T14:42:32+01:00 gpu1 kernel: docker0: port 3(veth5725ef5) entered disabled state
+2026-12-28T14:42:32+01:00 gpu1 kernel: veth5725ef5 (unregistering): left allmulticast mode
+2026-12-28T14:42:32+01:00 gpu1 kernel: veth5725ef5 (unregistering): left promiscuous mode
+2026-12-28T14:42:32+01:00 gpu1 kernel: docker0: port 3(veth5725ef5) entered disabled state
+2026-12-28T14:42:37+01:00 gpu1 kernel: docker0: port 1(veth709de5b) entered blocking state
+2026-12-28T14:42:37+01:00 gpu1 kernel: docker0: port 1(veth709de5b) entered disabled state
+2026-12-28T14:42:37+01:00 gpu1 kernel: veth709de5b: entered allmulticast mode
+2026-12-28T14:42:37+01:00 gpu1 kernel: veth709de5b: entered promiscuous mode
+2026-12-28T14:42:37+01:00 gpu1 kernel: eth0: renamed from vethba36257
+2026-12-28T14:42:37+01:00 gpu1 kernel: docker0: port 1(veth709de5b) entered blocking state
+2026-12-28T14:42:37+01:00 gpu1 kernel: docker0: port 1(veth709de5b) entered forwarding state
+2026-12-28T14:43:29+01:00 gpu1 kernel: docker0: port 2(veth140617a) entered blocking state
+2026-12-28T14:43:29+01:00 gpu1 kernel: docker0: port 2(veth140617a) entered disabled state
+2026-12-28T14:43:29+01:00 gpu1 kernel: veth140617a: entered allmulticast mode
+2026-12-28T14:43:29+01:00 gpu1 kernel: veth140617a: entered promiscuous mode
+2026-12-28T14:43:29+01:00 gpu1 kernel: eth0: renamed from veth9d95dcf
+2026-12-28T14:43:29+01:00 gpu1 kernel: docker0: port 2(veth140617a) entered blocking state
+2026-12-28T14:43:29+01:00 gpu1 kernel: docker0: port 2(veth140617a) entered forwarding state
+2026-12-28T14:44:29+01:00 gpu1 kernel: docker0: port 3(vethe6a6586) entered blocking state
+2026-12-28T14:44:29+01:00 gpu1 kernel: docker0: port 3(vethe6a6586) entered disabled state
+2026-12-28T14:44:29+01:00 gpu1 kernel: vethe6a6586: entered allmulticast mode
+2026-12-28T14:44:29+01:00 gpu1 kernel: vethe6a6586: entered promiscuous mode
+2026-12-28T14:44:29+01:00 gpu1 kernel: eth0: renamed from veth8e9323b
+2026-12-28T14:44:29+01:00 gpu1 kernel: docker0: port 3(vethe6a6586) entered blocking state
+2026-12-28T14:44:29+01:00 gpu1 kernel: docker0: port 3(vethe6a6586) entered forwarding state
+2026-12-28T14:46:42+01:00 gpu1 kernel: docker0: port 3(vethe6a6586) entered disabled state
+2026-12-28T14:46:42+01:00 gpu1 kernel: veth8e9323b: renamed from eth0
+2026-12-28T14:46:42+01:00 gpu1 kernel: docker0: port 3(vethe6a6586) entered disabled state
+2026-12-28T14:46:42+01:00 gpu1 kernel: vethe6a6586 (unregistering): left allmulticast mode
+2026-12-28T14:46:42+01:00 gpu1 kernel: vethe6a6586 (unregistering): left promiscuous mode
+2026-12-28T14:46:42+01:00 gpu1 kernel: docker0: port 3(vethe6a6586) entered disabled state
