@@ -1,5 +1,6 @@
 /data/
 /results/
+/workspace/
 /logs/
 /ssh-keys/
 .authorized_keys
