@@ -60,6 +60,11 @@ STUFEN = {
     "suche und ocr voll": [("suche", R, 1), ("ocr", P, 48)],
     "suche und pii voll": [("suche", R, 1), ("pii", P, 12)],
 }
+# Personendaten: Texte mit 2000 Zeichen je Sekunde, allein, neben Suche, Sprache, OCR und etwas Einbetten, und neben vollem Einbetten
+NEBENBEI = [("suche", R, 1), ("stt", P, 1), ("ocr", P, 1), ("einbetten", P, 1)]
+for n in (10, 20, 40, 60, 80, 120):
+    STUFEN |= {f"pii {n} je s": [("pii", R, n)], f"pii {n} je s und alltag": [("pii", R, n), *NEBENBEI],
+               f"pii {n} je s und einbetten voll": [("pii", R, n), ("suche", R, 1), ("einbetten", P, 24)]}
 _local = threading.local()
 
 
@@ -182,7 +187,7 @@ def strom(dienst, art, wert, sekunden, saat, bereit, los, ergebnisse):
 
     if art == R:
         t = time.perf_counter()
-        with ThreadPoolExecutor(64) as pool:
+        with ThreadPoolExecutor(128) as pool:
             while (t := t + zufall.expovariate(wert)) < ende:
                 time.sleep(max(0, t - time.perf_counter()))
                 pool.submit(messen, t)
@@ -207,7 +212,7 @@ def main():
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     a.add_argument("lauf")
     a.add_argument("--sekunden", type=float, default=25)
-    a.add_argument("--stufen", nargs="+", default=list(STUFEN), choices=list(STUFEN), metavar="STUFE")
+    a.add_argument("--stufen", nargs="+", default=[s for s in STUFEN if s[:4] != "pii "], choices=list(STUFEN), metavar="STUFE")
     a = a.parse_args()
     ziel = W / "last" / f"{a.lauf}.jsonl"
     ziel.parent.mkdir(parents=True, exist_ok=True)

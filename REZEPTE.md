@@ -12,16 +12,17 @@ Was auf einer RTX PRO 6000 (96 GB) läuft, mit welchen Einstellungen, wie schnel
 | **Neu sortieren** | Nemotron 3.5 Rerank 8B NVFP4 (Darkstar) | `./rerank.sh nemotron` | 8003 | 0.12 | 100 Texte in 0,41 s | OpenMDW-1.1 |
 | **Text aus Bildern** | GLM-OCR | `./ocr.sh` | 8010 | 0.12 | 5,1 Seiten/s | MIT |
 | **Sprache zu Text** | Cohere Transcribe 2.0 | `./stt.sh` | 8030 | 0.12 | 1 Stunde Ton in 4 s | Apache-2.0 |
-| **Texte anreichern** | Gemma 4 26B-A4B NVFP4 | `./llm.sh` | 8020 | 0.27 | 17 Dokumente/s | Apache-2.0 |
-| **Personendaten finden** | nobody-pii-de + gliner_multi_pii-v1 | in Presidio, siehe unten | – | 13 GB | 102.000 Zeichen/s | Apache-2.0 |
+| Texte anreichern, für die Suche nicht nötig | Gemma 4 26B-A4B NVFP4 | `./llm.sh` | 8020 | 0.27 | 17 Dokumente/s | Apache-2.0 |
+| **Personendaten finden** | nobody-pii-de + gliner_multi_pii-v1 | in Presidio, siehe unten | – | 38 GB | 248.000 Zeichen/s mit 12 Prozessen | Apache-2.0 |
 | Chat | Muse Glimmer 1.5 30B NVFP4 | `./muse.sh` | 8001 | 0.65 | 1.062 Token/s bei 32 Anfragen | siehe Modellkarte |
 
 „Speicher“ ist der Anteil am GPU-Speicher (`--gpu-memory-utilization`). Das Tempo gilt, wenn der Dienst die Karte für sich hat.
 Die Tempowerte von OCR und Gemma stammen von Läufen mit mehr Speicher, die Einstellungen stehen im jeweiligen Abschnitt.
 
-**Alles zusammen:** `./stack.sh` startet die fünf fett gedruckten Dienste, die über vLLM laufen, nacheinander, das dauert rund sieben Minuten.
-Mit den Personendaten sind danach 79 von 96 GB belegt, unter Last bis zu 86. Muse passt nicht zusätzlich hinein. Wie schnell die Suche dabei
-bleibt, steht unter [Alles gleichzeitig](#alles-gleichzeitig). Vom eigenen Rechner aus: `.\gpu.ps1 up -DiskGB 200`,
+**Alles zusammen:** `./stack.sh` startet die vier fett gedruckten Dienste, die über vLLM laufen, nacheinander, das dauert rund fünf Minuten.
+Mit 12 Prozessen für Personendaten sind danach 84 von 96 GB belegt. `GEMMA=1 ./stack.sh` nimmt Gemma dazu, dann passen nur 4 Prozesse hinein.
+Wie schnell die Suche dabei bleibt, steht unter [Alles gleichzeitig](#alles-gleichzeitig), was im Betrieb zu beachten ist, unter
+[Im Betrieb](#im-betrieb). Vom eigenen Rechner aus: `.\gpu.ps1 up -DiskGB 200`,
 `.\gpu.ps1 setup`, `.\gpu.ps1 stack`. Die üblichen 100 GB Disk reichen für die beiden vLLM-Images und alle Gewichte nicht.
 
 ## Einbetten: Qwen3-Embedding-4B
@@ -148,7 +149,7 @@ Urteilen mit 46.735 Abschnitten, richtige Stelle unter 100 Kandidaten:
 - Nur der Gewinn durch den Titel ist statistisch sicher. Beschreibt man das ganze Dokument, bekommen alle seine Abschnitte denselben Satz und
   werden sich zu ähnlich. Auch in der Wortsuche brachten die Sätze nichts Messbares.
 - Die Fragen suchen einzelne Stellen. Für „Finde ein Dokument zum Thema X“ sagt der Test nichts aus.
-- **Suchfragen umschreiben hilft mehr:** Gemma hob damit die Treffer bei umformulierten Fragen von 66 auf 72 %, größere Modelle auf 80 bis 82 %.
+- **Suchfragen umschreiben hilft mehr**, siehe nächster Abschnitt.
 
 Wer die Beschreibungen für etwas anderes braucht, zum Beispiel für Übersichten, startet Gemma mit
 `MEM=0.55 SEQS=256 TOKENS=16384 ./llm.sh` und dann:
@@ -171,6 +172,23 @@ Wer die Beschreibungen für etwas anderes braucht, zum Beispiel für Übersichte
   der Überschriften.
 - Bei `--chunks` steht das Dokument vorn und wird dank Prefix-Cache nur einmal gelesen.
 
+## Suchfragen umschreiben
+
+Ein Sprachmodell formuliert die Frage in Fachsprache um, gesucht wird mit beiden Fassungen zugleich, danach sortiert Nemotron 100 Kandidaten.
+240 umformulierte Fragen:
+
+| Wer umschreibt | unter 100 Kandidaten | in den ersten 5 | p |
+|---|---|---|---|
+| niemand | 66,2 % | 60,2 % | |
+| Gemma 4 26B-A4B auf der Karte | 72,4 % | 64,5 % | 0,02 |
+| gpt-6-luna, als zwei Zusatzfelder im Suchaufruf | 72,7 % | 63,8 % | 0,06 |
+| gpt-6-luna mit Nachdenken, eigener Aufruf | 79,8 % | 69,1 % | < 0,001 |
+| gpt-6-sol, eigener Aufruf | 80,8 % | 70,0 % | < 0,001 |
+| Claude Sonnet 5.6, eigener Aufruf | 81,7 % | 69,5 % | < 0,001 |
+
+Die Zusatzfelder kosten keinen eigenen Aufruf, ihr Gewinn ist aber knapp nicht sicher. Bei normalen Fragen und Paragrafen hat das Umschreiben nichts
+verschlechtert, dort sind es aber nur 80 und 40 Fragen.
+
 ## Personendaten finden: zwei GLiNER-Modelle
 
 | Modell | Revision | Zuständig für |
@@ -184,6 +202,7 @@ nobody-pii-de hat bei Namen in Urteilen nur ein Achtel der Fehlalarme, findet ab
 |---|---|
 | Presidio auf CPU, nur gliner_multi_pii-v1 | 9.300 |
 | beide Modelle auf der GPU, 4 Prozesse (13 GB) | 102.000 |
+| beide Modelle auf der GPU, 12 Prozesse (38 GB) | 248.000 |
 | beide Modelle auf der GPU, 14 Prozesse | 249.000 |
 
 Einfach auf die GPU umziehen bringt nur das Dreifache. Der Rest kommt aus drei Änderungen am Recognizer von Presidio:
@@ -194,11 +213,29 @@ Einfach auf die GPU umziehen bringt nur das Dreifache. Der Rest kommt aus drei �
 3. **NVIDIA MPS**, damit mehrere Prozesse gleichzeitig rechnen: `nvidia-cuda-mps-control -d` auf dem Server, den Container mit `--ipc=host`
    und `-v /tmp/nvidia-mps:/tmp/nvidia-mps` starten.
 
+### Wie viele Leute gleichzeitig
+
+Texte mit 2.000 Zeichen kommen in zufälligen Abständen, 12 Prozesse, das Einbetten ist nachrangig. Mittlere Dauer je Text / langsamster von 20:
+
+| Texte je Sekunde | reicht rechnerisch für | allein | neben dem Alltag aller Dienste | neben vollem Einbetten |
+|---|---|---|---|---|
+| **40** | 480 Leute | 54 / 74 ms | 82 / 349 ms | 100 / 359 ms |
+| 80 | 960 Leute | 56 / 78 ms | 196 / 595 ms | 299 / 996 ms |
+| 120 | 1.440 Leute | 60 / 91 ms | – | – |
+
+Gerechnet ist mit einer Nachricht pro Minute je Person und 5 Texten je Nachricht (Frage und Fundstellen). Wer andere Zahlen hat: Leute =
+Texte je Sekunde × 60 / Texte je Nachricht / Nachrichten je Minute. Auf der CPU reicht es so gerechnet für rund 55 Leute.
+
+- **4 Prozesse reichen bis etwa 20 Texte je Sekunde** (68 / 302 ms neben dem Alltag). Bei 40 stauen sie sich, dann dauert ein Text 1,8 Sekunden.
+- **Das Einbetten muss nachrangig sein** (`MPS=nachrang`, macht `stack.sh`). Sonst dauert ein Text bei 40 je Sekunde über eine Sekunde.
+- **OCR leidet darunter:** Neben 40 Texten je Sekunde braucht eine Seite rund 7 statt 2 Sekunden.
+
 nobody-pii-de ist nur mit künstlichen Texten trainiert. Vor dem Einsatz auf eigenen Texten prüfen, dafür gibt es `server/pii_test.py`.
 
 ## Alles gleichzeitig
 
-Gemessen mit allen sechs Diensten auf einer Karte. Eine Suche heißt: die Frage einbetten und 100 Kandidaten neu sortieren, ohne die
+Gemessen mit allen sechs Diensten auf einer Karte, also mit Gemma und 4 Prozessen für Personendaten. Die Werte für die endgültige Einstellung ohne
+Gemma stehen am Ende dieses Abschnitts. Eine Suche heißt: die Frage einbetten und 100 Kandidaten neu sortieren, ohne die
 Datenbank. Es kommt im Schnitt eine Suche je Sekunde. In der Tabelle steht, wie lange die mittlere und die langsamste von 20 Suchen dauert:
 
 | Was nebenher läuft | Dienste wechseln sich ab | **MPS und Vorrang** | dazu OCR, Sprache, Gemma, Personendaten nachrangig |
@@ -209,32 +246,38 @@ Datenbank. Es kommt im Schnitt eine Suche je Sekunde. In der Tabelle steht, wie 
 | Umzug, volle Last: 24 Einbettungen, 48 Seiten, 64 Dokumente zugleich | 10,4 / 14,3 s | **3,5 / 5,4 s** | 1,0 / 2,2 s |
 | nur Einbetten mit voller Last | 2,0 / 3,0 s | **1,0 / 1,7 s** | 0,9 / 1,7 s |
 
-`stack.sh` startet mit der Einstellung aus der mittleren Spalte. Sie besteht aus zwei Teilen:
+`stack.sh` startet mit der Einstellung aus der mittleren Spalte, dazu kommt ein nachrangiges Einbetten. Die drei Teile:
 
 1. **MPS (`MPS=1`):** Ohne MPS wechseln sich die Dienste auf der Karte ab, und ein langer Rechenschritt hält alle anderen auf. Mit MPS rechnen sie
    gleichzeitig. Das allein bringt den Alltag auf 0,6 Sekunden. Dafür läuft auf dem Server `nvidia-cuda-mps-control -d`.
 2. **Vorrang im Embedding (`VORRANG=1`):** Suchfragen mit `"priority": -1` schicken, dann überholen sie die Texte aus einem Umzug. Das hilft
    nur, solange viel eingebettet wird: Die Suche dauert dann 1,0 statt 1,9 Sekunden. Vorrang ohne MPS bringt im Alltag nichts.
+3. **Einbetten nachrangig (`MPS=nachrang` nur für das Embedding):** Der Dienst lässt allen anderen auf der Karte den Vortritt. Das hilft den
+   Personendaten am meisten: 0,1 statt 1,5 Sekunden je Text neben einem Umzug. Das Einbetten selbst bleibt fast gleich schnell.
 
 Was man dabei wissen muss:
 
-- **Das Einbetten verdrängt den Rest.** Während eines Umzugs kamen OCR und Gemma kaum noch voran. Bei einem neuen Kunden also erst OCR und
-  Personendaten erledigen, dann mit voller Last einbetten. So geht es am schnellsten, und die Suche braucht dabei rund 1 Sekunde.
+- **Bei einem neuen Kunden erst OCR, dann einbetten.** Neben einem Umzug mit voller Last kam die OCR kaum voran.
 - **`MPS=nachrang ./ocr.sh`** lässt einen Dienst allen anderen den Vortritt. Unter voller Last bekam er dann gar nichts mehr ab, Personendaten
   brauchten 13 Sekunden je Text. Nur für Dienste nehmen, auf die niemand wartet.
-- Stürzt mit MPS ein Dienst ab, kann er andere mitreißen, das ist nicht ausprobiert. Die Container starten nicht von selbst neu.
+- Was bei einem Absturz passiert, steht unter [Im Betrieb](#im-betrieb).
 - Jede Stufe lief 25 Sekunden, das sind 10 bis 33 Suchen. Die Mittelwerte sind belastbar, die langsamsten Suchen nur ungefähr. In der ersten Spalte
   gingen im Alltag und bei den Umzügen etwa ein Drittel bis die Hälfte der Suchen durch abgebrochene Verbindungen verloren, sie fällt also eher zu gut aus.
 
 ### Einbetten und suchen zugleich
 
-Das regelt sich von selbst: Sucht niemand, bekommt das Einbetten die ganze Karte. Kommt eine Suche, überholt sie die wartenden Texte.
+Das regelt sich von selbst: Ist nichts los, bekommt das Einbetten die ganze Karte. Kommt eine Suche, überholt sie die wartenden Texte.
+Gemessen mit der endgültigen Einstellung, 24 Anfragen zugleich, 15 bis 40 Sekunden je Zeile:
 
-| | Einbetten | 30 Mio. Textstücke | Suche |
-|---|---|---|---|
-| 24 Anfragen zugleich, niemand sucht | 105.000 Token/s | 14 Stunden | – |
-| 24 Anfragen zugleich, eine Suche je Sekunde | 66.000 bis 76.000 Token/s | 20 bis 23 Stunden | 1,0 s |
-| 1 Anfrage zugleich, dazu der Alltag aller Dienste | 39.000 Token/s | 39 Stunden | 0,7 s |
+| Nebenher | Einbetten | 30 Mio. Textstücke | Suche, mittlere / langsamste von 20 | Personendaten |
+|---|---|---|---|---|
+| nichts | 103.000 Token/s | 15 Stunden | – | – |
+| 1 Suche je Sekunde | 75.500 Token/s | 20 Stunden | 0,7 / 1,8 s | – |
+| dazu 20 Texte mit Personendaten je Sekunde | 64.000 Token/s | 24 Stunden | 0,7 / 1,0 s | 74 / 263 ms |
+| dazu 40 | 43.700 Token/s | 35 Stunden | 0,8 / 1,4 s | 100 / 359 ms |
+| dazu 80 | 20.400 Token/s | 74 Stunden | 1,0 / 1,7 s | 299 / 996 ms |
+
+Ein Alltag ohne Umzug, mit 3 Texten je Sekunde: Suche 0,6 / 0,7 s, Personendaten 0,1 / 0,3 s, eine Seite OCR 1,8 s.
 
 ### Wie viele Suchen je Sekunde
 
@@ -263,6 +306,7 @@ Nachmessen: `VORRANG=1 python load_test.py meinlauf`, welche Daten es braucht, s
 | Gemma 4 | 0.27 | 25,2 GB |
 | Personendaten, 4 Prozesse | – | 12,6 GB |
 | **Summe nach dem Start / unter Last** | | **79 / 86 von 96 GB** |
+| **Ohne Gemma, mit 12 Prozessen für Personendaten** | | **84 von 96 GB** |
 
 - Die Dienste nacheinander starten. vLLM misst beim Start, wie viel frei ist, und zwei gleichzeitige Starts stören sich.
 - Gemma mit 0.55 passt nur, wenn Reranker, OCR und Personendaten aus sind.
@@ -274,6 +318,32 @@ Nachmessen: `VORRANG=1 python load_test.py meinlauf`, welche Daten es braucht, s
 | Gemma, geschrieben | 1.240 Token/s |
 | Personendaten, 4 Prozesse | 141.000 Zeichen/s |
 | Sprache zu Text | 1 Stunde Ton in 3,7 s |
+
+## Im Betrieb
+
+**Reihenfolge bei einem neuen Bestand:** Scans durch die OCR, dann einbetten (32 Texte je Anfrage, 24 Anfragen zugleich), dann den Index bauen.
+Wechselt das Embedding-Modell oder die Zahl der Dimensionen, den neuen Bestand daneben aufbauen und erst am Ende umschalten.
+
+**Abstürze**, ausprobiert mit laufenden Anfragen an alle Dienste:
+
+| Was passiert | Folge für die anderen |
+|---|---|
+| Ein Dienst wird hart beendet (`kill -9`) | keine. Mit `--restart` war die OCR nach 43 Sekunden wieder da |
+| Ein Prozess der Personendaten wird hart beendet | keine, gunicorn startet ihn neu |
+| Ein fremder Prozess löst einen Rechenfehler auf der GPU aus | keine |
+| **Der MPS-Server stirbt** | **Alle Dienste fallen aus und kommen nicht von allein zurück** |
+
+Im letzten Fall beendet sich das Embedding mit Code 0, `--restart on-failure` greift also nicht. Reranker, OCR und Sprache hängen, und Presidio
+antwortet mit Fehlern, während `/health` weiter „ok“ sagt. Deshalb gibt es `server/watchdog.sh`: Es schickt jedem Dienst alle 20 Sekunden eine echte
+Anfrage und startet neu, wer zweimal nicht antwortet. Nach dem Absturz des MPS-Servers lief damit
+nach 5 Minuten alles wieder: Embedding 45 s, Reranker 70 s, OCR 38 s, Sprache 54 s, Personendaten 36 s, nacheinander.
+
+```bash
+PII_NAME=gliner PII_PORT=5110 ./watchdog.sh     # am besten als systemd-Dienst
+```
+
+**Nicht gemessen:** wie schnell die Datenbank sucht, während sie Millionen neuer Texte aufnimmt, ein Lauf über mehrere Tage und der Ausfall der
+ganzen Karte. Dafür braucht es einen Ausweichweg außerhalb dieser Karte.
 
 ## Wenn die Disk nicht reicht
 
