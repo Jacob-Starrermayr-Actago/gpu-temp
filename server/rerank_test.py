@@ -7,10 +7,12 @@
 Daten in data/rerank (nicht im Git), je eine JSON-Zeile pro Eintrag:
   texte.jsonl.gz    "Titel — Abschnitt — Text", die Zeilennummer ab 0 ist die Nummer des Textes
   fragen.jsonl.gz   {"id", "satz", "frage", "docs": [Nummern], "quelle": [Nummern], "listen": {"40": [Nummern in Suchreihenfolge]}}
+                    Listen wie "4b-40" enthalten die Kandidaten eines anderen Embedding-Modells zum Vergleich.
                     "quelle" sind die Texte, zu denen die Frage gehoert. Der Satz "ohne" enthaelt Fragen, auf die
                     kein Kandidat antwortet, daraus kommt die Schwelle.
 
 Einen anderen Dienst mit derselben Schnittstelle nimmt man mit RERANK_URL, RERANK_MODEL und RERANK_KEY.
+Cohere auf AWS Bedrock geht genauso, wenn "bedrock" in der URL vorkommt: Das Modell steht dort in der URL, RERANK_MODEL faellt weg.
 Die Ergebnisse liegen in results/rerank und bewusst nicht in out/: Von dort gingen sie mit den Logs in einen oeffentlichen PR.
 """
 import argparse
@@ -35,7 +37,7 @@ EMBED = os.environ.get("EMBED_URL", "http://127.0.0.1:8000/v1/embeddings")
 MODEL, KEY = os.environ.get("RERANK_MODEL", "rerank"), os.environ.get("RERANK_KEY")
 PREFIX = ("Instruct: Given a question in German, retrieve passages from German laws, court decisions and "
           "municipal documents that answer it\nQuery:")
-DOCS_PER_REQUEST = 100  # Cohere rechnet je 100 Texte ab, vLLM ist es egal
+DOCS_PER_REQUEST = int(os.environ.get("RERANK_DOCS", 100))  # Cohere rechnet je 100 Texte ab, vLLM ist es egal
 OHNE = "ohne"
 _local = threading.local()
 
@@ -59,9 +61,11 @@ def post(url, body, key=None):
             if conn is None:
                 kind = http.client.HTTPSConnection if u.scheme == "https" else http.client.HTTPConnection
                 conn = _local.conns[u.netloc] = kind(u.netloc, timeout=300)
+            t = time.perf_counter()
             conn.request("POST", u.path, json.dumps(body), headers)
             resp = conn.getresponse()
             raw = resp.read()
+            _local.ms = 1000 * (time.perf_counter() - t)  # nur der letzte Versuch, ohne Wartezeit
             if resp.status == 200:
                 return json.loads(raw)
             error = f"HTTP {resp.status}: {raw[:300]!r}"
@@ -70,11 +74,13 @@ def post(url, body, key=None):
         except (OSError, http.client.HTTPException) as e:
             _local.conns.pop(u.netloc, None)
             error = repr(e)
+        print(f"  Versuch {attempt + 1}: {error[:200]}", flush=True)
     raise SystemExit(f"{url}: {error}")
 
 
 def rerank(question, docs):
-    r = post(RERANK, {"model": MODEL, "query": question, "documents": docs, "top_n": len(docs)}, KEY)["results"]
+    kind = {"api_version": 2} if "bedrock" in RERANK else {"model": MODEL}
+    r = post(RERANK, {**kind, "query": question, "documents": docs, "top_n": len(docs)}, KEY)["results"]
     scores = {x["index"]: x["relevance_score"] for x in r}
     if len(scores) != len(docs):
         raise SystemExit(f"{len(docs)} Texte geschickt, {len(scores)} Werte bekommen")
@@ -110,11 +116,12 @@ def werte(name, lists, share, workers):
     def one(item):
         nonlocal count, shown
         q, docs = item
-        scores = []
+        scores, ms = [], []
         for i in range(0, len(docs), DOCS_PER_REQUEST):
             scores += rerank(q["frage"], [texts[d] for d in docs[i : i + DOCS_PER_REQUEST]])
+            ms.append(round(_local.ms))
         with lock:
-            out.write("\n" + json.dumps({"satz": q["satz"], "id": q["id"], "docs": docs, "werte": scores}))
+            out.write("\n" + json.dumps({"satz": q["satz"], "id": q["id"], "docs": docs, "werte": scores, "ms": ms}))
             out.flush()
             count += len(docs)
             now = time.perf_counter()
@@ -293,6 +300,24 @@ def bericht():
     if rows:
         out.append("## Reranker gegeneinander, Quelle in den Top 5\n\n"
                    + table(["A / B", "Satz", "Kandidaten", "nur A trifft", "nur B trifft", "p"], rows))
+
+    others = sorted({tuple(k.rsplit("-", 1)) for q in questions for k in q["listen"] if "-" in k}, key=lambda x: (x[0], int(x[1])))
+    rows = []
+    for other, n in others:
+        for s in sets:
+            both = [m for m in names if any(ranked(m, q, f"{other}-{n}") for q in questions if q["satz"] == s)]
+            asked = [q for q in questions if q["satz"] == s and all(ranked(m, q, k) for m in both for k in (n, f"{other}-{n}"))]
+            for m in [systems[0], *both] if both and asked else ():
+                order = (lambda q, k: q["listen"][k]) if m == systems[0] else (lambda q, k, m=m: ranked(m, q, k))
+                here, there = ([place(order(q, k), q) for q in asked] for k in (n, f"{other}-{n}"))
+                share = lambda p, k: f"{100 * sum(hit(k)(x) for x in p) / len(p):.1f}"
+                only_a, only_b, p = mcnemar([hit(5)(x) for x in here], [hit(5)(x) for x in there])
+                rows.append([s, n, len(asked), m, other, share(here, 5), share(there, 5), only_a, only_b, f"{p:.3f}", share(here, 1), share(there, 1)])
+    if rows:
+        out.append("## Kandidaten vom anderen Embedding-Modell\n\nDerselbe Reranker, links die Kandidaten vom 8B, rechts die vom anderen. "
+                   "Ab p < 0.05 ist der Unterschied in den Top 5 kein Zufall.\n\n"
+                   + table(["Satz", "Kandidaten", "Fragen", "Reranker", "anderes", "Top 5 mit 8B", "Top 5 mit anderem", "nur 8B trifft",
+                            "nur anderes trifft", "p", "Platz 1 mit 8B", "Platz 1 mit anderem"], rows))
 
     rows = []
     for m in names:

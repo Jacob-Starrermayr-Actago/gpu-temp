@@ -1,24 +1,29 @@
 #!/usr/bin/env bash
 # Startet eine Variante auf 127.0.0.1:8000 und wartet, bis sie bereit ist.
 #   ./serve.sh bf16 | fp8 | nvfp4 | nvfp4-ds
+#   ./serve.sh nvfp4-4b         Qwen3-Embedding-4B, gut halb so gross. Seine Vektoren passen nicht zu denen vom 8B.
+#   MEM=0.15 ./serve.sh ...     anderer Anteil am GPU-Speicher
 #   STABLE=1 ./serve.sh nvfp4   gleiche Vektoren auch nach einem Neustart (fuer einen echten Index)
 set -euo pipefail
 cd "$(dirname "$0")"
 source config.sh
 
-variant=${1:?Variante fehlt: bf16, fp8, nvfp4 oder nvfp4-ds}
+variant=${1:?Variante fehlt: bf16, fp8, nvfp4, nvfp4-ds oder nvfp4-4b}
 extra=()
 mem=$EMB_MEM
 case "$variant" in
   nvfp4-ds) model=$variant ;;
   bf16) model=$variant; mem=$EMB_MEM_GROSS ;;
   nvfp4) model=nvfp4; tokenizer=bf16 ;; # der eigene Tokenizer schneidet Texte bei 1024 Token ab
+  nvfp4-4b) model=nvfp4-4b; tokenizer=nvfp4-ds; mem=$EMB_MEM_4B ;; # auch hier Schnitt bei 1024; 4B und 8B haben denselben Tokenizer
   fp8) model=bf16; mem=$EMB_MEM_GROSS; extra=(--quantization fp8_per_tensor) ;; # wird beim Laden aus dem Original erzeugt
   *) echo "Unbekannte Variante: $variant"; exit 1 ;;
 esac
+mem=${MEM:-$mem}
+[ -z "${VORRANG:-}" ] || extra+=(--scheduling-policy priority)
 
 # Laeuft genau diese Variante schon, nichts neu starten.
-label="$variant-stable${STABLE:-0}-mem$mem"
+label="$variant-stable${STABLE:-0}-mem$mem${VORRANG:+-vorrang}${MPS:+-mps$MPS}"
 if [ "$(docker inspect -f '{{.State.Running}} {{.Config.Labels.variant}}' emb 2>/dev/null)" = "true $label" ] &&
   curl -sf http://127.0.0.1:8000/health >/dev/null; then
   echo "$variant laeuft schon"

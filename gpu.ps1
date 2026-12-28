@@ -1,13 +1,13 @@
 # Steuert den GPU-Server bei UpCloud. Beispiele stehen in der README.
 param(
     [Parameter(Mandatory, Position = 0)]
-    [ValidateSet('start', 'up', 'setup', 'bench', 'serve', 'rerank', 'rerank-test', 'muse', 'gateway', 'embed', 'check', 'logs', 'watch', 'resume', 'tunnel', 'ssh', 'extend', 'status', 'down')]
+    [ValidateSet('start', 'up', 'setup', 'bench', 'serve', 'rerank', 'rerank-test', 'muse', 'ocr', 'stt', 'llm', 'stack', 'gateway', 'embed', 'embed-test', 'check', 'logs', 'watch', 'resume', 'tunnel', 'ssh', 'extend', 'status', 'down')]
     [string]$Command,
     [Parameter(Position = 1)]
-    [ValidateSet('bf16', 'fp8', 'nvfp4', 'nvfp4-ds')]
+    [ValidateSet('bf16', 'fp8', 'nvfp4', 'nvfp4-ds', 'nvfp4-4b')]
     [string]$Variant = 'nvfp4-ds',
     [string]$File,
-    [ValidateSet('nemotron', 'qwen3', 'qwen3-recht')]
+    [ValidateSet('nemotron', 'qwen3', 'qwen3-recht', 'qwen3-4b')]
     [string[]]$Reranker,
     [ValidateRange(0.01, 1)]
     [double]$Share = 1,
@@ -15,13 +15,14 @@ param(
     [switch]$OrOnDemand,
     [switch]$Force,
     [int]$Hours = 4,
+    [ValidateRange(100, 4096)]
+    [int]$DiskGB = 100,  # 200 fuer den ganzen Stack
     [int]$WaitMinutes = 60
 )
 $ErrorActionPreference = 'Stop'
 $Name = 'gpu1'
 $Zone = 'fi-hel2'
 $Template = 'Ubuntu Server 24.04 LTS (with NVIDIA drivers & CUDA)'
-$DiskGB = 100
 $Key = if ($env:GPU_SSH_KEY) { $env:GPU_SSH_KEY } else { "$HOME\.ssh\id_ed25519" }
 $KnownHosts = "$PSScriptRoot\.known_hosts"
 $DeadlineFile = "$PSScriptRoot\.deadline"
@@ -200,7 +201,7 @@ switch ($Command) {
     'start' {
         # Alles in einem: mieten, einrichten, Darkstar starten, Zugang oeffnen. Kann bei Abbruch wiederholt werden.
         $server = Get-GpuServer
-        if (-not $server) { & $PSCommandPath up -OnDemand:$OnDemand -OrOnDemand:$OrOnDemand -WaitMinutes $WaitMinutes }
+        if (-not $server) { & $PSCommandPath up -OnDemand:$OnDemand -OrOnDemand:$OrOnDemand -WaitMinutes $WaitMinutes -DiskGB $DiskGB }
         elseif ($server.state -ne 'started') { & $PSCommandPath resume -Hours $Hours }
         & $PSCommandPath setup -Hours $Hours
         & $PSCommandPath serve $Variant
@@ -277,7 +278,7 @@ switch ($Command) {
     'rerank-test' {
         # Misst alle Reranker nacheinander neben Darkstar. Nach einem Abbruch einfach nochmal starten, fertige Werte bleiben.
         if (-not (Test-Path "$PSScriptRoot\data\rerank\fragen.jsonl.gz")) { throw 'Testdaten fehlen: data\rerank, Format steht in server\rerank_test.py' }
-        $names = if ($Reranker) { $Reranker } else { 'nemotron', 'qwen3', 'qwen3-recht' }
+        $names = if ($Reranker) { $Reranker } else { 'nemotron', 'qwen3', 'qwen3-recht', 'qwen3-4b' }
         $target = "$PSScriptRoot\results\rerank"
         $ip = Get-PublicIp
         Invoke-Remote $ip 'mkdir -p /opt/stack/data /opt/stack/results/rerank'
@@ -302,6 +303,10 @@ switch ($Command) {
     }
     'muse' {
         Invoke-Remote (Get-PublicIp) '/opt/stack/server/muse.sh'
+        Start-Watcher
+    }
+    { $_ -in 'ocr', 'stt', 'llm', 'stack' } {
+        Invoke-Remote (Get-PublicIp) "/opt/stack/server/$Command.sh"
         Start-Watcher
     }
     'gateway' {
@@ -329,6 +334,41 @@ switch ($Command) {
         if ($code -eq 2) { ''; 'Suche die Ursache ...'; Show-Check | Tee-Object -Variable cause; Write-Event ($cause -match '^(URSACHE|ERGEBNIS)' -join ' ') }
         else { try { Save-Logs $ip } catch { "Logs nicht geholt: $_" } }
         if ($code -ne 0) { Write-Event "Ende mit Code $code"; exit $code }
+    }
+    'embed-test' {
+        # Bettet den eigenen Testkorpus mit dem 4B ein und vergleicht es mit Darkstar 8B. Nach einem Abbruch einfach nochmal starten.
+        $corpus = "$PSScriptRoot\workspace\korpus"
+        $target = "$PSScriptRoot\workspace\ergebnisse"
+        if (-not (Test-Path "$corpus\texte.jsonl.gz")) { throw 'Testkorpus fehlt: workspace\korpus, Format steht in server\embed_test.py' }
+        $new = if ($PSBoundParameters.ContainsKey('Variant')) { $Variant } else { 'nvfp4-4b' }
+        $ip = Get-PublicIp
+        $remote = '/opt/stack/workspace'
+        Invoke-Remote $ip "mkdir -p $remote/korpus $remote/ergebnisse"
+        & scp @SshOpts -q "$corpus\texte.jsonl.gz" "$corpus\fragen.jsonl.gz" "root@${ip}:$remote/korpus/"
+        if ($LASTEXITCODE -ne 0) { throw 'Testkorpus konnte nicht uebertragen werden' }
+        New-Item -ItemType Directory -Force $target | Out-Null
+        $serve = 'STABLE=1 /opt/stack/server/serve.sh'
+        $test = '/opt/venv/bin/python -u /opt/stack/server/embed_test.py'
+        Start-Watcher
+        # Darkstar zuletzt: Vom 8B fehlt nur das Tempo, und rerank-test braucht es danach ohnehin.
+        foreach ($step in "$serve $new && $test einbetten $new && $test tempo $new && $test suche $new",
+            "$serve nvfp4-ds && $test tempo nvfp4-ds") {
+            Invoke-Remote $ip $step
+            & scp @SshOpts -q "root@${ip}:$remote/ergebnisse/t*-*" $target
+            if ($LASTEXITCODE -ne 0) { throw 'Ergebnisse konnten nicht geholt werden. Ursache: .\gpu.ps1 check' }
+            if (-not $copy) {
+                # Die Vektoren (1024 Dimensionen, 1,4 GB) nebenher holen: Mit ihnen laesst sich spaeter ohne GPU ein Index bauen.
+                $copy = Start-Process scp -PassThru -NoNewWindow -ArgumentList ($SshOpts +
+                    @('-q', "root@${ip}:$remote/ergebnisse/kurz-$new-1024.f16", "`"$target`""))
+                $null = $copy.Handle  # sonst fehlt spaeter der ExitCode
+            }
+        }
+        'Hole noch die Vektoren ...'
+        $copy.WaitForExit()
+        if ($copy.ExitCode -ne 0) { throw 'Vektoren konnten nicht geholt werden, die Treffer sind aber da. Vor "down" nochmal starten.' }
+        & uv run --quiet "$PSScriptRoot\server\embed_test.py" bericht
+        if ($LASTEXITCODE -ne 0) { throw 'Bericht fehlgeschlagen, die Treffer liegen in workspace\ergebnisse' }
+        "Bericht: $target\bericht.md"
     }
     'check' { Show-Check }
     'logs' { Save-Logs (Get-PublicIp) }
