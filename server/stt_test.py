@@ -8,6 +8,8 @@
   python stt_test.py daten            Testaufnahmen auspacken (braucht pyarrow und soundfile)
   python stt_test.py werte <name>     alle Aufnahmen umschreiben lassen, das Modell laeuft schon (stt.sh)
   python stt_test.py last <name>      Tempo mit 1 bis 96 Anfragen gleichzeitig
+  python stt_test.py werte azure      dasselbe mit Azure Speech (Fast Transcription), braucht AZURE_SPEECH_KEY und AZURE_SPEECH_REGION.
+                                      Kostet Geld, 0,33 EUR je Stunde Ton, und schickt die Aufnahmen zu Microsoft
   python stt_test.py bericht          Wortfehler ausrechnen (braucht jiwer und num2words, keine GPU)
 
 Testdaten sind oeffentlich, die Dateien vorher nach workspace/stt legen (oder STT_DIR setzen):
@@ -101,6 +103,43 @@ def senden(pfad, felder):
     return json.loads(roh), time.perf_counter() - start
 
 
+def senden_azure(pfad):
+    """Nur mit der Sprache als Angabe. Dateien ueber 25 MB gehen als Opus, sonst als WAV."""
+    inhalt, typ = (ORDNER / pfad).read_bytes(), "audio/wav"
+    if len(inhalt) > 25 * 1024 * 1024:
+        import soundfile as sf
+        ton, rate = sf.read(ORDNER / pfad, dtype="float32")
+        puffer = io.BytesIO()
+        with sf.SoundFile(puffer, "w", rate, 1, format="OGG", subtype="OPUS") as ziel:
+            for i in range(0, len(ton), rate * 10):
+                ziel.write(ton[i:i + rate * 10])
+        inhalt, typ = puffer.getvalue(), "audio/ogg"
+    grenze = uuid.uuid4().hex
+    body = (f'--{grenze}\r\nContent-Disposition: form-data; name="definition"\r\n\r\n{json.dumps({"locales": ["de-DE"]})}\r\n'
+            f'--{grenze}\r\nContent-Disposition: form-data; name="audio"; filename="recording"\r\nContent-Type: {typ}\r\n\r\n').encode()
+    body += inhalt + f"\r\n--{grenze}--\r\n".encode()
+    kopf = {"Content-Type": f"multipart/form-data; boundary={grenze}", "Ocp-Apim-Subscription-Key": os.environ["AZURE_SPEECH_KEY"]}
+    for versuch in range(5):
+        if getattr(_local, "azure", None) is None:
+            _local.azure = http.client.HTTPSConnection(f"{os.environ['AZURE_SPEECH_REGION']}.api.cognitive.microsoft.com", timeout=300)
+        start = time.perf_counter()
+        try:
+            _local.azure.request("POST", "/speechtotext/transcriptions:transcribe?api-version=2025-10-15", body, kopf)
+            antwort = _local.azure.getresponse()
+            roh = antwort.read()
+        except (OSError, http.client.HTTPException):
+            _local.azure = None
+            continue
+        if antwort.status == 200:
+            return {"text": " ".join(p["text"] for p in json.loads(roh)["combinedPhrases"]).strip()}, time.perf_counter() - start
+        if b"F0 pricing tier" in roh:  # nicht weiter versuchen: Limit und Freistunden teilen sich alle mit demselben Schluessel
+            raise SystemExit("Der Schluessel haengt am kostenlosen Tarif F0 (5 Stunden Ton im Monat). Zum Messen braucht es S0.")
+        if antwort.status not in (429, 500, 502, 503):
+            break
+        time.sleep(5 * 2 ** versuch)
+    raise RuntimeError(f"Azure {antwort.status} {roh[:300]!r}")
+
+
 def schreibe(pfad, *felder):
     try:
         return senden(pfad, felder)
@@ -110,15 +149,20 @@ def schreibe(pfad, *felder):
 
 
 def werte(name):
-    gold = lies_gold()
+    ziel, da = ORDNER / f"text-{name}.jsonl", set()
+    hoer, gleich = (senden_azure, 4) if name == "azure" else (schreibe, 16)
+    if ziel.exists():  # nach einem Abbruch weitermachen
+        with open(ziel, encoding="utf-8") as f:
+            da = {json.loads(z)["datei"] for z in f}
+    gold = [g for g in lies_gold() if g["datei"] not in da]
     kurz, lang = [g for g in gold if "lang" not in g["satz"]], [g for g in gold if "lang" in g["satz"]]
-    with open(ORDNER / f"text-{name}.jsonl", "w", encoding="utf-8") as f, ThreadPoolExecutor(16) as pool:
+    with open(ziel, "a", encoding="utf-8") as f, ThreadPoolExecutor(gleich) as pool:
         def merke(g, r, s):
             f.write(json.dumps({"datei": g["datei"], "text": r["text"], "s": round(s, 3)}, ensure_ascii=False) + "\n")
-        for g, (r, s) in zip(kurz, pool.map(lambda g: schreibe(g["datei"]), kurz)):
+        for g, (r, s) in zip(kurz, pool.map(lambda g: hoer(g["datei"]), kurz)):
             merke(g, r, s)
         for g in lang:
-            r, s = schreibe(g["datei"])
+            r, s = hoer(g["datei"])
             merke(g, r, s)
             print(f"{name} {g['datei']}: {g['s'] / 60:.0f} Minuten Ton in {s:.1f} s", flush=True)
 

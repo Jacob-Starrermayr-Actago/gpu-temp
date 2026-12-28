@@ -9,7 +9,7 @@ source config.sh
 MEM=${MEM:-$LLM_MEM}
 SEQS=${SEQS:-64}
 TOKENS=${TOKENS:-8192}
-label="mem$MEM-seqs$SEQS-tokens$TOKENS"
+label="mem$MEM-seqs$SEQS-tokens$TOKENS${MPS:+-mps$MPS}"
 if is_running llm 8020 "$label"; then
   echo "Gemma laeuft schon"
   exit 0

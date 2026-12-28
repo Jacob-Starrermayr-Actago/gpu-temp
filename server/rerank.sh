@@ -35,7 +35,7 @@ case "$variant" in
   *) echo "Unbekannter Reranker: $variant"; exit 1 ;;
 esac
 
-label="$variant-stable${STABLE:-0}-mem$MEM"
+label="$variant-stable${STABLE:-0}-mem$MEM${MPS:+-mps$MPS}"
 if [ "$(docker inspect -f '{{.State.Running}} {{.Config.Labels.variant}}' "$box" 2>/dev/null)" = "true $label" ] &&
   curl -sf http://127.0.0.1:$PORT/health >/dev/null; then
   echo "$variant laeuft schon"

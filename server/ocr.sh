@@ -10,7 +10,7 @@ source config.sh
 MEM=${MEM:-$OCR_MEM}
 SEQS=${SEQS:-64}
 TOKENS=${TOKENS:-16384}
-label="mem$MEM-seqs$SEQS-tokens$TOKENS-apis${APIS:-2}"
+label="mem$MEM-seqs$SEQS-tokens$TOKENS-apis${APIS:-2}${MPS:+-mps$MPS}"
 if is_running ocr 8010 "$label"; then
   echo "GLM-OCR laeuft schon"
   exit 0

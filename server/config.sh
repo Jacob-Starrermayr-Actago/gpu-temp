@@ -74,6 +74,10 @@ set_vllm_env() {
     -e VLLM_CACHE_ROOT=/cache/vllm -e TRITON_CACHE_DIR=/cache/triton
     -e TORCHINDUCTOR_CACHE_DIR=/cache/inductor -e FLASHINFER_WORKSPACE_BASE=/cache/flashinfer
     -e VLLM_FLASHINFER_AUTOTUNE_CACHE_DIR=/cache/fi-autotune)
+  # MPS=1: Dienste rechnen gleichzeitig statt abwechselnd. Vorher auf dem Server: nvidia-cuda-mps-control -d
+  # MPS=nachrang: dasselbe, aber dieser Dienst laesst anderen den Vortritt.
+  [ -z "${MPS:-}" ] || vllm_env+=(-v /tmp/nvidia-mps:/tmp/nvidia-mps)
+  [ "${MPS:-}" != nachrang ] || vllm_env+=(-e CUDA_MPS_CLIENT_PRIORITY=1)
   # CUDA-13-Images brauchen Treiber R580+; fuer aeltere gibt es einen Kompatibilitaetsmodus.
   local driver
   driver=$(nvidia-smi --query-gpu=driver_version --format=csv,noheader | head -n1)

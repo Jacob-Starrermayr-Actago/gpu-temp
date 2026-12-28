@@ -15,7 +15,7 @@ case "$variant" in
   whisper) runner=0; extra=(--max-num-seqs 128) ;;
   *) echo "Unbekanntes Modell: $variant"; exit 1 ;;
 esac
-label="$variant-mem$MEM"
+label="$variant-mem$MEM${MPS:+-mps$MPS}"
 if is_running stt 8030 "$label"; then
   echo "$variant laeuft schon"
   exit 0

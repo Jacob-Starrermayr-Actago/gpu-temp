@@ -19,8 +19,9 @@ Was auf einer RTX PRO 6000 (96 GB) läuft, mit welchen Einstellungen, wie schnel
 „Speicher“ ist der Anteil am GPU-Speicher (`--gpu-memory-utilization`). Das Tempo gilt, wenn der Dienst die Karte für sich hat.
 Die Tempowerte von OCR und Gemma stammen von Läufen mit mehr Speicher, die Einstellungen stehen im jeweiligen Abschnitt.
 
-**Alles zusammen:** `./stack.sh` startet die fünf fett gedruckten Dienste, die über vLLM laufen, nacheinander. Zusammen sind das 0.75 der
-Karte, dazu 13 GB für die Personendaten. Muse passt nicht zusätzlich hinein. Vom eigenen Rechner aus: `.\gpu.ps1 up -DiskGB 200`,
+**Alles zusammen:** `./stack.sh` startet die fünf fett gedruckten Dienste, die über vLLM laufen, nacheinander, das dauert rund sieben Minuten.
+Mit den Personendaten sind danach 79 von 96 GB belegt, unter Last bis zu 86. Muse passt nicht zusätzlich hinein. Wie schnell die Suche dabei
+bleibt, steht unter [Alles gleichzeitig](#alles-gleichzeitig). Vom eigenen Rechner aus: `.\gpu.ps1 up -DiskGB 200`,
 `.\gpu.ps1 setup`, `.\gpu.ps1 stack`. Die üblichen 100 GB Disk reichen für die beiden vLLM-Images und alle Gewichte nicht.
 
 ## Einbetten: Qwen3-Embedding-4B
@@ -45,6 +46,24 @@ Gezählt ist, wie oft die richtige Stelle in den ersten 5 Treffern steht:
 - **`encoding_format: "base64"`** mitschicken, 32 Texte je Anfrage und 24 Anfragen gleichzeitig. Als Zahlen bremst sonst die Leitung.
 - Mehr Speicher als 0.12 macht den 4B nicht schneller.
 - Ein DiskANN-Index kostet weniger als einen Punkt Trefferquote gegenüber der exakten Suche.
+
+### Titel und Abschnitt mit einbetten
+
+Format: `Titel › Abschnitt`, Leerzeile, Text. Gemessen auf allen 697.750 Texten:
+
+| | Normale Fragen | Umformulierte Fragen | Aktenzeichen und Paragrafen |
+|---|---|---|---|
+| unter 100 Kandidaten, nur Text | 95,1 % | 67,0 % | **61,9 %** |
+| unter 100 Kandidaten, mit Titel und Abschnitt | 96,1 % | **69,7 %** | 54,1 % |
+| in den ersten 5 nach Nemotron, nur Text | – | 61,9 % | **61,3 %** |
+| in den ersten 5 nach Nemotron, mit Titel und Abschnitt | – | **64,6 %** | 53,1 % |
+
+Der Reranker bekam in beiden Fällen Titel, Abschnitt und Text. Steht derselbe Text mehrfach in der Datenbank, zählt hier nur eine Stelle, deshalb
+liegen die Werte bis zu einem Punkt unter der Tabelle oben.
+
+- **Ja, wenn der Titel etwas über den Inhalt sagt.** Bei Gesetzen steigen umformulierte Fragen in den ersten 5 von 83,5 auf 91,5 %.
+- **Nein, wenn darin nur Gericht, Datum und Aktenzeichen stehen.** Bei Urteilen hilft das kaum. Fragt jemand nach dem Aktenzeichen einer
+  Vorinstanz, landen Urteile mit ähnlichem Aktenzeichen weiter vorn, bei Arbeitsgerichten fällt die Quote von 53 auf 32 %.
 
 ## Neu sortieren: Nemotron 3.5 Rerank 8B
 
@@ -116,25 +135,41 @@ Nachmessen: `server/stt_test.py`, die Testdaten sind öffentlich.
 
 ## Texte anreichern: Gemma 4 26B-A4B
 
-Gemma schreibt zu jedem Dokument ein bis zwei Sätze, worum es geht. Sie kommen beim Einbetten vor den Text. Start mit
-`MEM=0.55 SEQS=256 TOKENS=16384 ./llm.sh`, dann:
+Gemma schreibt zu jedem Dokument oder zu jedem Abschnitt, worum es geht. **Für die Suche hat sich das nicht gelohnt.** Gemessen auf 1.000
+Urteilen mit 46.735 Abschnitten, richtige Stelle unter 100 Kandidaten:
+
+| Im Vektor steht | Umformulierte Fragen | Aktenzeichen | Zeit für 30 Mio. Abschnitte |
+|---|---|---|---|
+| nur Text | 77,5 % | **67,5 %** | keine |
+| Titel und Abschnitt | **80,8 %** | 55,8 % | keine |
+| Text und ein Satz je Abschnitt | 79,2 % | 56,7 % | rund 20 Tage |
+| Text und eine Beschreibung je Dokument | 75,8 % | 50,8 % | 11 bis 17 Stunden |
+
+- Nur der Gewinn durch den Titel ist statistisch sicher. Beschreibt man das ganze Dokument, bekommen alle seine Abschnitte denselben Satz und
+  werden sich zu ähnlich. Auch in der Wortsuche brachten die Sätze nichts Messbares.
+- Die Fragen suchen einzelne Stellen. Für „Finde ein Dokument zum Thema X“ sagt der Test nichts aus.
+- **Suchfragen umschreiben hilft mehr:** Gemma hob damit die Treffer bei umformulierten Fragen von 66 auf 72 %, größere Modelle auf 80 bis 82 %.
+
+Wer die Beschreibungen für etwas anderes braucht, zum Beispiel für Übersichten, startet Gemma mit
+`MEM=0.55 SEQS=256 TOKENS=16384 ./llm.sh` und dann:
 
 ```bash
-/opt/venv/bin/python enrich.py dokumente.jsonl ergebnis.jsonl --parallel 32
+/opt/venv/bin/python enrich.py dokumente.jsonl ergebnis.jsonl --parallel 128            # je Dokument
+/opt/venv/bin/python enrich.py dokumente.jsonl ergebnis.jsonl --parallel 128 --chunks   # je Abschnitt
 ```
 
 | | Gemessen |
 |---|---|
 | Lesen / Schreiben, wenn die Karte frei ist | 24.800 / 1.110 Token/s |
-| Dokumente je Sekunde (1.457 Token rein, 65 raus) | 17 |
-| Neben einer vollen Einbettung | rund 15.500 / 690 Token/s |
-| Fremde Zeichen, leere oder abgeschnittene Antworten | 0 von 6.160 |
+| Dokumente je Sekunde, frei / neben einer vollen Einbettung | 17 / 11 |
+| Abschnitte je Sekunde neben einer vollen Einbettung | 17 |
+| Leere Antworten, fremde Schriftzeichen | 0 von 15.750 |
 
-- Gemma schreibt sauberes Deutsch. Qwen4-35B-A3B ist schneller, mischt aber chinesische Wörter in deutsche Texte.
-- Bei Urteilen nicht die ersten Seiten schicken, sondern Leitsatz, Tenor und den Anfang des Tatbestands. Bei PDFs helfen Dateiname, Anfang und
-  die Liste der Überschriften mehr als der Anfang allein.
-- `--chunks` schreibt einen Satz je Abschnitt. Das Dokument steht dabei vorn und wird dank Prefix-Cache nur einmal gelesen.
-- **Offen:** Wie stark das die Suche verbessert, wird gerade gemessen.
+- Gemma schreibt sauberes Deutsch. Von 21 geprüften Beschreibungen war eine inhaltlich falsch, sie übersah eine Verneinung. Die Texte also
+  nie als Zitat zeigen. Qwen4-35B-A3B ist schneller, mischt aber chinesische Wörter in deutsche Texte.
+- Bei Urteilen nicht die ersten Seiten schicken, sondern Tenor und den Anfang des Tatbestands. Bei PDFs Dateiname, Anfang und die Liste
+  der Überschriften.
+- Bei `--chunks` steht das Dokument vorn und wird dank Prefix-Cache nur einmal gelesen.
 
 ## Personendaten finden: zwei GLiNER-Modelle
 
@@ -161,23 +196,84 @@ Einfach auf die GPU umziehen bringt nur das Dreifache. Der Rest kommt aus drei �
 
 nobody-pii-de ist nur mit künstlichen Texten trainiert. Vor dem Einsatz auf eigenen Texten prüfen, dafür gibt es `server/pii_test.py`.
 
-## Speicherplan für eine Karte
+## Alles gleichzeitig
 
-| Dienst | Anteil | GB |
+Gemessen mit allen sechs Diensten auf einer Karte. Eine Suche heißt: die Frage einbetten und 100 Kandidaten neu sortieren, ohne die
+Datenbank. Es kommt im Schnitt eine Suche je Sekunde. In der Tabelle steht, wie lange die mittlere und die langsamste von 20 Suchen dauert:
+
+| Was nebenher läuft | Dienste wechseln sich ab | **MPS und Vorrang** | dazu OCR, Sprache, Gemma, Personendaten nachrangig |
+|---|---|---|---|
+| nichts | 0,46 / 0,67 s | 0,44 / 0,57 s | 0,44 / 0,56 s |
+| Alltag: jeder Dienst hat durchgehend eine Anfrage | 4,7 / 9,6 s | **0,7 / 1,3 s** | 0,7 / 1,3 s |
+| Umzug, gedrosselt: 3 Einbettungen, 8 Seiten, 16 Dokumente zugleich | 5,7 / 7,9 s | **1,3 / 2,6 s** | 1,1 / 2,4 s |
+| Umzug, volle Last: 24 Einbettungen, 48 Seiten, 64 Dokumente zugleich | 10,4 / 14,3 s | **3,5 / 5,4 s** | 1,0 / 2,2 s |
+| nur Einbetten mit voller Last | 2,0 / 3,0 s | **1,0 / 1,7 s** | 0,9 / 1,7 s |
+
+`stack.sh` startet mit der Einstellung aus der mittleren Spalte. Sie besteht aus zwei Teilen, und erst zusammen reichen sie:
+
+1. **MPS (`MPS=1`):** Ohne MPS wechseln sich die Dienste auf der Karte ab, und ein langer Rechenschritt hält alle anderen auf. Mit MPS rechnen sie
+   gleichzeitig. Dafür läuft auf dem Server `nvidia-cuda-mps-control -d`.
+2. **Vorrang im Embedding (`VORRANG=1`):** Suchfragen mit `"priority": -1` schicken, dann überholen sie die Texte aus einem Umzug. Das Einbetten
+   einer Frage dauert neben voller Last damit 0,15 statt 1,05 Sekunden.
+
+Was man dabei wissen muss:
+
+- **Das Einbetten verdrängt den Rest.** Während eines Umzugs kamen OCR und Gemma kaum noch voran. Bei einem neuen Kunden also erst OCR und
+  Personendaten erledigen, dann mit voller Last einbetten. So geht es am schnellsten, und die Suche braucht dabei rund 1 Sekunde.
+- **`MPS=nachrang ./ocr.sh`** lässt einen Dienst allen anderen den Vortritt. Unter voller Last bekam er dann gar nichts mehr ab, Personendaten
+  brauchten 13 Sekunden je Text. Nur für Dienste nehmen, auf die niemand wartet.
+- Stürzt mit MPS ein Dienst ab, kann er andere mitreißen, das ist nicht ausprobiert. Die Container starten nicht von selbst neu.
+- Jede Stufe lief 25 Sekunden, das sind 10 bis 33 Suchen. Die Mittelwerte sind belastbar, die langsamsten Suchen nur ungefähr. In der ersten Spalte
+  gingen im Alltag und bei den Umzügen etwa ein Drittel bis die Hälfte der Suchen durch abgebrochene Verbindungen verloren, sie fällt also eher zu gut aus.
+
+### Einbetten und suchen zugleich
+
+Das regelt sich von selbst: Sucht niemand, bekommt das Einbetten die ganze Karte. Kommt eine Suche, überholt sie die wartenden Texte.
+
+| | Einbetten | 30 Mio. Textstücke | Suche |
+|---|---|---|---|
+| 24 Anfragen zugleich, niemand sucht | 105.000 Token/s | 14 Stunden | – |
+| 24 Anfragen zugleich, eine Suche je Sekunde | 66.000 bis 76.000 Token/s | 20 bis 23 Stunden | 1,0 s |
+| 1 Anfrage zugleich, dazu der Alltag aller Dienste | 39.000 Token/s | 39 Stunden | 0,7 s |
+
+### Wie viele Suchen je Sekunde
+
+Nebenher läuft nichts, MPS und Vorrang sind an, 40 bis 60 Sekunden je Zeile:
+
+| Suchen je Sekunde | Kandidaten | mittlere / langsamste von 20 | GPU |
+|---|---|---|---|
+| 1 | 100 | 0,48 / 1,2 s | 32 % |
+| **2** | 100 | **0,59 / 1,8 s** | 64 % |
+| 3 | 100 | 1,6 / 3,5 s | 89 % |
+| 3 | 50 | 0,29 / 0,56 s | 49 % |
+
+Bei 100 Kandidaten ist ab rund 3 Suchen je Sekunde Schluss. Mit 50 Kandidaten geht mehr, dafür steht die richtige Stelle bei umformulierten Fragen
+nur noch in 56,3 statt 62,9 % der Fälle in den ersten 5.
+
+Nachmessen: `VORRANG=1 python load_test.py meinlauf`, welche Daten es braucht, steht oben im Skript.
+
+### Speicher
+
+| Dienst | Anteil | Belegt, gemessen |
 |---|---|---|
-| Einbetten 4B | 0.12 | 11,5 |
-| Reranker | 0.12 | 11,5 |
-| OCR | 0.12 | 11,5 |
-| Sprache zu Text | 0.12 | 11,5 |
-| Gemma 4 | 0.27 | 26 |
-| Personendaten, 4 Prozesse | – | 13 |
-| **Summe, gerechnet** | | **rund 85 von 96** |
-
-Jeder vLLM-Dienst belegt in Wirklichkeit etwa 2 GB mehr als seinen Anteil, die Karte ist damit fast voll.
+| Einbetten 4B | 0.12 | 12,9 GB |
+| Reranker | 0.12 | 9,9 GB |
+| OCR | 0.12 | 10,9 GB |
+| Sprache zu Text | 0.12 | 7,5 GB |
+| Gemma 4 | 0.27 | 25,2 GB |
+| Personendaten, 4 Prozesse | – | 12,6 GB |
+| **Summe nach dem Start / unter Last** | | **79 / 86 von 96 GB** |
 
 - Die Dienste nacheinander starten. vLLM misst beim Start, wie viel frei ist, und zwei gleichzeitige Starts stören sich.
 - Gemma mit 0.55 passt nur, wenn Reranker, OCR und Personendaten aus sind.
-- Alle teilen sich die Rechenleistung. Große Umzüge neben dem Betrieb deshalb gedrosselt laufen lassen.
+
+| Tempo im Stack, die anderen Dienste ruhen | |
+|---|---|
+| Einbetten | 105.000 Token/s |
+| OCR, nur Text, 130 dpi | 3,0 Seiten/s |
+| Gemma, geschrieben | 1.240 Token/s |
+| Personendaten, 4 Prozesse | 141.000 Zeichen/s |
+| Sprache zu Text | 1 Stunde Ton in 3,7 s |
 
 ## Wenn die Disk nicht reicht
 

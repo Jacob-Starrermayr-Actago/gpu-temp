@@ -20,9 +20,10 @@ case "$variant" in
   *) echo "Unbekannte Variante: $variant"; exit 1 ;;
 esac
 mem=${MEM:-$mem}
+[ -z "${VORRANG:-}" ] || extra+=(--scheduling-policy priority)
 
 # Laeuft genau diese Variante schon, nichts neu starten.
-label="$variant-stable${STABLE:-0}-mem$mem"
+label="$variant-stable${STABLE:-0}-mem$mem${VORRANG:+-vorrang}${MPS:+-mps$MPS}"
 if [ "$(docker inspect -f '{{.State.Running}} {{.Config.Labels.variant}}' emb 2>/dev/null)" = "true $label" ] &&
   curl -sf http://127.0.0.1:8000/health >/dev/null; then
   echo "$variant laeuft schon"
