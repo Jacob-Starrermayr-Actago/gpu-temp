@@ -4,8 +4,11 @@
 
 Mietet eine RTX PRO 6000 bei UpCloud und startet Qwen3-Embedding-8B in 4 Bit (Darkstar NVFP4) mit vLLM.
 Auf Wunsch läuft Muse Glimmer 1.5 30B (Chat, Bilder, Videos) auf derselben Karte mit.
-Dazu gibt es einen Reranker (Nemotron 3.5 Rerank 8B oder Qwen3-Reranker-8B, beide NVFP4).
+Dazu gibt es einen Reranker (Nemotron 3.5 Rerank 8B, Qwen3-Reranker-8B oder -4B, alle NVFP4).
 Öffentlich erreichbar über LiteLLM mit API-Key und HTTPS.
+
+**[REZEPTE.md](REZEPTE.md)** fasst zusammen, welche Modelle zusammen auf eine Karte passen, wie schnell und wie gut sie sind: Embedding, Reranker,
+OCR, Sprache zu Text, Personendaten und ein Sprachmodell zum Anreichern von Texten.
 
 ## Voraussetzungen
 
@@ -19,6 +22,7 @@ Für die PRs mit den Logs außerdem [gh](https://cli.github.com/), angemeldet mi
 .\gpu.ps1 start              # mietet als Spot und richtet alles ein, ab hier kostet es
 .\gpu.ps1 rerank             # optional: Reranker dazu starten
 .\gpu.ps1 muse               # optional: Muse Glimmer 1.5 dazu starten
+.\gpu.ps1 stack              # statt Darkstar und Muse: alle Dienste aus REZEPTE.md auf einer Karte, braucht -DiskGB 200 beim Mieten
 .\gpu.ps1 bench              # optional: Suchqualität und Tempo auf Deutsch, Bericht landet in results\
 .\gpu.ps1 down               # holt die Logs, löscht dann Server und Disk
 ```
@@ -26,7 +30,7 @@ Für die PRs mit den Logs außerdem [gh](https://cli.github.com/), angemeldet mi
 `start` macht nacheinander `up`, `setup`, `serve` und `gateway`. Bricht es ab, einfach nochmal starten.
 Ist keine Karte frei, versucht es `start` eine Stunde lang jede Minute neu (`-WaitMinutes`). Freie Karten zeigt `upctl zone devices`.
 `-OnDemand` mietet ohne Unterbrechungsrisiko zum doppelten Preis, `-OrOnDemand` nur, wenn kein Spot frei ist.
-`-Hours 8` stellt die Notbremse auf 8 statt 4 Stunden.
+`-Hours 8` stellt die Notbremse auf 8 statt 4 Stunden, `-DiskGB 200` mietet eine größere Disk.
 
 ## Grundrezept
 
@@ -83,15 +87,17 @@ requests.post("https://<IP>/v1/rerank", headers={"Authorization": "Bearer sk-...
 | `nemotron` (Standard) | Nemotron 3.5 Rerank 8B, Quant von Darkstar, mit genau dieser vLLM-Version vermessen | OpenMDW-1.1 |
 | `qwen3` | Qwen3-Reranker-8B, Quant von excpt, auf Deutsch getestet | Apache-2.0 |
 | `qwen3-recht` | derselbe, die eingebaute Anweisung nennt deutsche Rechtstexte statt Websuche | Apache-2.0 |
+| `qwen3-4b` | Qwen3-Reranker-4B, Quant von Darkstar, mit genau dieser vLLM-Version vermessen | Apache-2.0 |
 
-- Es läuft immer nur einer. Sein Anteil am GPU-Speicher ist `RERANK_MEM` in `server/config.sh` (0.12, rund 11 GB).
+- Normalerweise läuft nur einer. Sein Anteil am GPU-Speicher ist `RERANK_MEM` in `server/config.sh` (0.12, rund 11 GB).
+  Für Vergleiche startet `PORT=8004 ./rerank.sh qwen3-4b` auf dem Server einen zweiten daneben.
 - Alle Werte liegen zwischen 0 und 1, die Skalen sind aber verschieden. Nemotron liegt laut Modellkarte meist zwischen 0,02 und 0,12.
   **Eine Schwelle vom alten Reranker nie übernehmen**, sondern mit `rerank-test` neu bestimmen.
 - Beim Start prüft `rerank.sh` an einem Beispiel, ob die passende Stelle vorn liegt. Eine falsche Vorlage fiele sonst nicht auf.
 
 ### Reranker vergleichen
 
-`.\gpu.ps1 rerank-test` misst alle drei nacheinander auf eigenen Fragen und holt die Ergebnisse nach `results\rerank\`:
+`.\gpu.ps1 rerank-test` misst alle vier nacheinander auf eigenen Fragen und holt die Ergebnisse nach `results\rerank\`:
 
 - wie oft die richtige Stelle in den Top 5 und auf Platz 1 landet, für 20 bis 200 Kandidaten
 - welche Schwelle passt, gemessen an Fragen ohne passenden Kandidaten
@@ -197,8 +203,8 @@ Deshalb holen `bench`, `embed` und `down` die Logs vorher nach `logs\<Zeit>\`, j
 | Datei | Inhalt |
 |---|---|
 | `alles.log` | komplettes Systemlog der Reihe nach, auch SSH und Herunterfahren |
-| `ablauf.log` | Ausgaben von `setup`, `serve`, `rerank`, `muse`, `gateway`, `bench` |
-| `vllm.log`, `rerank.log`, `muse.log`, `litellm.log`, `caddy.log` | die Dienste (`vllm.log` ist Darkstar), in `caddy.log` jede API-Anfrage mit IP, Status, Dauer und Größe |
+| `ablauf.log` | Ausgaben von `setup`, `serve`, `rerank`, `muse`, `stack`, `gateway`, `bench` |
+| `vllm.log`, `rerank.log`, `muse.log`, `ocr.log`, `stt.log`, `llm.log`, `litellm.log`, `caddy.log` | die Dienste (`vllm.log` ist das Embedding), in `caddy.log` jede API-Anfrage mit IP, Status, Dauer und Größe |
 | `gpu.csv` | alle 10 s Auslastung, Speicher, Temperatur, Watt, Takt, Drosselung, ECC-Fehler, RAM, Disk |
 | `vllm-metrics.txt` | alle 10 s Tokens, Warteschlange und Laufzeiten aus vLLM |
 | `kernel.log`, `zustand.txt` | GPU-Fehler (Xid), Neustarts, Container, `nvidia-smi -q` |
@@ -231,10 +237,37 @@ Ist der Server schon aus, kommt `down` nicht an die Logs und löscht nichts. Dan
 | `fp8` | 8 Bit, erzeugt vLLM beim Laden aus dem Original | wie oben |
 | `nvfp4-ds` | **Standard.** 4 Bit, auf der RTX PRO 6000 mit genau dieser vLLM-Version gemessen | HangGlidersRule/Darkstar-…-NVFP4 |
 | `nvfp4` | 4 Bit, auf Deutsch getestet, aber auf einer RTX PRO 4000 | excpt/Qwen3-Embedding-8B-NVFP4 |
+| `nvfp4-4b` | das kleinere Qwen3-Embedding-4B in 4 Bit, gut anderthalbmal so schnell, im ganzen Stack die erste Wahl. Seine Vektoren passen nicht zu denen vom 8B | excpt/Qwen3-Embedding-4B-NVFP4 |
 
 Versionen und Revisionen stehen fest in `server/config.sh`. `bench` misst nur Darkstar in der laufenden Konfiguration.
 Vergleich mit dem Original und den anderen, per `.\gpu.ps1 ssh`:
 `STABLE=1 /opt/stack/server/bench.sh bf16 fp8 nvfp4 nvfp4-ds`
+
+### 4B gegen 8B auf eigenen Daten
+
+`.\gpu.ps1 embed-test` bettet einen eigenen Korpus mit dem 4B ein, sucht exakt darin, misst das Tempo beider Modelle und schreibt den
+Vergleich nach `workspace\ergebnisse\bericht.md`. Vom 8B müssen die Treffer schon dort liegen, sonst einmal mit
+`-Variant nvfp4-ds` starten. Nach einem Abbruch nochmal starten, fertige Texte bleiben. Der Korpus liegt in `workspace\korpus\`, das Format
+steht oben in `server/embed_test.py`. Beides bleibt lokal und kommt nicht in den PR mit den Logs.
+
+**Mit und ohne Anweisung vor der Frage:** Läuft das Modell, bettet `embed_test.py fragen nvfp4-ds` auf dem Server nur die Fragen noch
+einmal ein, ohne Anweisung, mit dem Satz aus der Modellkarte und mit eigenen Sätzen aus `workspace\korpus\anweisungen.json`. Das dauert Sekunden. `embed_test.py suche nvfp4-ds --anweisung ohne` sucht damit
+in denselben Textvektoren.
+
+**Mit Index statt exakter Suche:** `server/index_test.py nvfp4-4b` baut aus den geholten Vektoren einen DiskANN-Index in einem eigenen
+Postgres-Container und stellt ihm dieselben Fragen. Das braucht keine GPU. Mit `INDEX_SSH="ssh nutzer@rechner"` läuft der Container auf einem
+anderen Rechner.
+
+### GLiNER, OCR und Sprache messen
+
+- `server/pii_test.py` vergleicht Modelle, die Namen, Adressen und Gesundheitsangaben finden: Treffer, Fehlalarme und Tempo.
+  Bei halber Genauigkeit rechnet es den letzten Schritt in 32 Bit. Sonst steht jede hohe Sicherheit auf genau 1,0, und dann gewinnt oft
+  der Vorname gegen den ganzen Namen.
+- `server/ocr_test.py` liest Seiten über eine OpenAI-API, misst Seiten pro Sekunde und zählt richtige Wörter und Zahlen, mit und ohne
+  Kopf- und Fußzeilen. Bei GLM-OCR bremst vor allem die Auflösung: 110 statt 200 dpi war 3-mal so schnell, bei gleicher Genauigkeit.
+- `server/stt_test.py` misst Sprache zu Text auf öffentlichen deutschen Aufnahmen: Wortfehler, Tempo und Aufnahmen von einer Stunde.
+
+Die Daten liegen in `workspace/` und kommen nicht ins Git. Wie sie aussehen müssen, steht oben in den Skripten.
 
 ## Gut zu wissen
 
@@ -242,7 +275,8 @@ Vergleich mit dem Original und den anderen, per `.\gpu.ps1 ssh`:
   Ganz weg ist alles erst nach `down`.
 - **Fragen und Dokumente:** Fragen brauchen das Präfix
   `Instruct: Given a web search query, retrieve relevant passages that answer the query\nQuery:`, Dokumente keins.
-- **Tokenizer:** Der im `nvfp4`-Repo schneidet bei 1024 Token ab. `serve.sh` nimmt dort deshalb den vom Original.
+- **Tokenizer:** Die in den Repos von `nvfp4` und `nvfp4-4b` schneiden bei 1024 Token ab. `serve.sh` nimmt dort deshalb den
+  vom Original oder von Darkstar, das Vokabular ist dasselbe.
 - **Index:** Fragen und Dokumente mit derselben Variante einbetten. Alles läuft im stabilen Modus, damit Vektoren
   nach einem Neustart gleich bleiben.
 - **Textlänge:** höchstens 28.672 Token pro Text.

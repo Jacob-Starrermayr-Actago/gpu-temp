@@ -39,6 +39,8 @@ systemctl enable -q gpu-metrics
 systemctl restart gpu-metrics
 command -v docker >/dev/null || { echo "FEHLER: Docker fehlt im Template"; exit 1; }
 
+# Die automatischen Updates starten mitten im Lauf Dienste neu und nehmen den Messungen CPU weg.
+systemctl disable -q --now apt-daily.timer apt-daily-upgrade.timer unattended-upgrades || true
 export DEBIAN_FRONTEND=noninteractive
 apt-get -o DPkg::Lock::Timeout=600 update -qq
 apt-get -o DPkg::Lock::Timeout=600 install -y -qq python3-venv >/dev/null
