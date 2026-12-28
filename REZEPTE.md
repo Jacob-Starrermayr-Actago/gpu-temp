@@ -210,8 +210,9 @@ Einfach auf die GPU umziehen bringt nur das Dreifache. Der Rest kommt aus drei �
 1. **Bündeln:** Presidio schneidet Texte in Stücke von 250 Zeichen und rechnet sie einzeln. Alle Stücke eines Textes auf einmal ans Modell geben.
 2. **Halbe Genauigkeit, aber den letzten Schritt in 32 Bit.** Sonst runden hohe Sicherheiten auf genau 1,0, und dann gewinnt der Vorname
    gegen den ganzen Namen. Bei 18 von 2.099 Namen blieb so der Nachname lesbar.
-3. **NVIDIA MPS**, damit mehrere Prozesse gleichzeitig rechnen: `nvidia-cuda-mps-control -d` auf dem Server, den Container mit `--ipc=host`
-   und `-v /tmp/nvidia-mps:/tmp/nvidia-mps` starten.
+3. **NVIDIA MPS**, damit mehrere Prozesse gleichzeitig rechnen: `nvidia-cuda-mps-control -d -multiuser-server` auf dem Server, den Container mit
+   `--ipc=host` und `-v /tmp/nvidia-mps:/tmp/nvidia-mps` starten. **Ohne `-multiuser-server` lässt MPS nur einen Linux-Benutzer auf die Karte.**
+   Ein Presidio-Image, das nicht als root läuft, kam neben den anderen Diensten gar nicht erst hoch. Mit dem Schalter ist es gleich schnell.
 
 ### Wie viele Leute gleichzeitig
 
@@ -249,7 +250,8 @@ Datenbank. Es kommt im Schnitt eine Suche je Sekunde. In der Tabelle steht, wie 
 `stack.sh` startet mit der Einstellung aus der mittleren Spalte, dazu kommt ein nachrangiges Einbetten. Die drei Teile:
 
 1. **MPS (`MPS=1`):** Ohne MPS wechseln sich die Dienste auf der Karte ab, und ein langer Rechenschritt hält alle anderen auf. Mit MPS rechnen sie
-   gleichzeitig. Das allein bringt den Alltag auf 0,6 Sekunden. Dafür läuft auf dem Server `nvidia-cuda-mps-control -d`.
+   gleichzeitig. Das allein bringt den Alltag auf 0,6 Sekunden. Dafür läuft auf dem
+   Server `nvidia-cuda-mps-control -d -multiuser-server`.
 2. **Vorrang im Embedding (`VORRANG=1`):** Suchfragen mit `"priority": -1` schicken, dann überholen sie die Texte aus einem Umzug. Das hilft
    nur, solange viel eingebettet wird: Die Suche dauert dann 1,0 statt 1,9 Sekunden. Vorrang ohne MPS bringt im Alltag nichts.
 3. **Einbetten nachrangig (`MPS=nachrang` nur für das Embedding):** Der Dienst lässt allen anderen auf der Karte den Vortritt. Das hilft den

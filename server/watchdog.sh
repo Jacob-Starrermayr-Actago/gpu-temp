@@ -28,7 +28,7 @@ lebt() {
 neustart() {
   local t=$SECONDS
   echo "$(date +%T) $1 antwortet nicht, Neustart"
-  [ -z "${MPS-1}" ] || pgrep -x nvidia-cuda-mps >/dev/null || nvidia-cuda-mps-control -d
+  [ -z "${MPS-1}" ] || pgrep -x nvidia-cuda-mps >/dev/null || nvidia-cuda-mps-control -d -multiuser-server
   docker restart -t 5 "$1" >/dev/null || return
   until GEDULD=5 lebt "$1"; do
     [ $((SECONDS - t)) -lt 300 ] || { echo "$(date +%T) $1 kommt nicht hoch"; return; }

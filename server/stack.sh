@@ -16,7 +16,7 @@ export MPS=${MPS-1} VORRANG=${VORRANG-1}
 if [ -n "$MPS" ]; then
   export CUDA_MPS_PIPE_DIRECTORY=/tmp/nvidia-mps
   mkdir -p "$CUDA_MPS_PIPE_DIRECTORY"
-  echo get_server_list | nvidia-cuda-mps-control >/dev/null 2>&1 || nvidia-cuda-mps-control -d
+  echo get_server_list | nvidia-cuda-mps-control >/dev/null 2>&1 || nvidia-cuda-mps-control -d -multiuser-server
 fi
 
 MPS=${MPS:+nachrang} STABLE=1 ./serve.sh nvfp4-4b
