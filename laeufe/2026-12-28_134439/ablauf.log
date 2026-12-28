@@ -1,0 +1,5 @@
+2026-12-28T13:44:16+01:00 gpu1 gpu-stack[100131]: GPU KV cache size: 43,798 tokens
+2026-12-28T13:44:16+01:00 gpu1 gpu-stack[100131]: Model loading took 14.8 GiB
+2026-12-28T13:44:16+01:00 gpu1 gpu-stack[100131]: Using FlashInferCutlassNvFp4LinearKernel for NVFP4 GEMM
+2026-12-28T13:44:16+01:00 gpu1 gpu-stack[100131]: Using FlashInfer for top-p
+2026-12-28T13:44:16+01:00 gpu1 gpu-stack[100131]: Gemma bereit
