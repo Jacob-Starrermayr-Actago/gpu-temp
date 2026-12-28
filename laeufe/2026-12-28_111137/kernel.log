@@ -1,0 +1,60 @@
+2026-12-28T11:12:53+01:00 gpu1 kernel: docker0: port 2(veth27d8980) entered blocking state
+2026-12-28T11:12:53+01:00 gpu1 kernel: docker0: port 2(veth27d8980) entered disabled state
+2026-12-28T11:12:53+01:00 gpu1 kernel: veth27d8980: entered allmulticast mode
+2026-12-28T11:12:53+01:00 gpu1 kernel: veth27d8980: entered promiscuous mode
+2026-12-28T11:12:53+01:00 gpu1 kernel: eth0: renamed from vethd48a308
+2026-12-28T11:12:53+01:00 gpu1 kernel: docker0: port 2(veth27d8980) entered blocking state
+2026-12-28T11:12:53+01:00 gpu1 kernel: docker0: port 2(veth27d8980) entered forwarding state
+2026-12-28T11:28:35+01:00 gpu1 kernel: docker0: port 3(vetha752a64) entered blocking state
+2026-12-28T11:28:35+01:00 gpu1 kernel: docker0: port 3(vetha752a64) entered disabled state
+2026-12-28T11:28:35+01:00 gpu1 kernel: vetha752a64: entered allmulticast mode
+2026-12-28T11:28:35+01:00 gpu1 kernel: vetha752a64: entered promiscuous mode
+2026-12-28T11:28:35+01:00 gpu1 kernel: eth0: renamed from vethb5f7302
+2026-12-28T11:28:35+01:00 gpu1 kernel: docker0: port 3(vetha752a64) entered blocking state
+2026-12-28T11:28:35+01:00 gpu1 kernel: docker0: port 3(vetha752a64) entered forwarding state
+2026-12-28T11:29:14+01:00 gpu1 kernel: docker0: port 3(vetha752a64) entered disabled state
+2026-12-28T11:29:14+01:00 gpu1 kernel: vethb5f7302: renamed from eth0
+2026-12-28T11:29:14+01:00 gpu1 kernel: docker0: port 3(vetha752a64) entered disabled state
+2026-12-28T11:29:14+01:00 gpu1 kernel: vetha752a64 (unregistering): left allmulticast mode
+2026-12-28T11:29:14+01:00 gpu1 kernel: vetha752a64 (unregistering): left promiscuous mode
+2026-12-28T11:29:14+01:00 gpu1 kernel: docker0: port 3(vetha752a64) entered disabled state
+2026-12-28T11:40:37+01:00 gpu1 kernel: docker0: port 3(veth9210e07) entered blocking state
+2026-12-28T11:40:37+01:00 gpu1 kernel: docker0: port 3(veth9210e07) entered disabled state
+2026-12-28T11:40:37+01:00 gpu1 kernel: veth9210e07: entered allmulticast mode
+2026-12-28T11:40:37+01:00 gpu1 kernel: veth9210e07: entered promiscuous mode
+2026-12-28T11:40:37+01:00 gpu1 kernel: eth0: renamed from veth30db4f4
+2026-12-28T11:40:37+01:00 gpu1 kernel: docker0: port 3(veth9210e07) entered blocking state
+2026-12-28T11:40:37+01:00 gpu1 kernel: docker0: port 3(veth9210e07) entered forwarding state
+2026-12-28T11:40:44+01:00 gpu1 kernel: docker0: port 3(veth9210e07) entered disabled state
+2026-12-28T11:40:44+01:00 gpu1 kernel: veth30db4f4: renamed from eth0
+2026-12-28T11:40:45+01:00 gpu1 kernel: docker0: port 3(veth9210e07) entered disabled state
+2026-12-28T11:40:45+01:00 gpu1 kernel: veth9210e07 (unregistering): left allmulticast mode
+2026-12-28T11:40:45+01:00 gpu1 kernel: veth9210e07 (unregistering): left promiscuous mode
+2026-12-28T11:40:45+01:00 gpu1 kernel: docker0: port 3(veth9210e07) entered disabled state
+2026-12-28T13:08:06+01:00 gpu1 kernel: docker0: port 2(veth27d8980) entered disabled state
+2026-12-28T13:08:06+01:00 gpu1 kernel: vethd48a308: renamed from eth0
+2026-12-28T13:08:06+01:00 gpu1 kernel: docker0: port 2(veth27d8980) entered disabled state
+2026-12-28T13:08:06+01:00 gpu1 kernel: veth27d8980 (unregistering): left allmulticast mode
+2026-12-28T13:08:06+01:00 gpu1 kernel: veth27d8980 (unregistering): left promiscuous mode
+2026-12-28T13:08:06+01:00 gpu1 kernel: docker0: port 2(veth27d8980) entered disabled state
+2026-12-28T13:08:10+01:00 gpu1 kernel: docker0: port 2(veth7e574cc) entered blocking state
+2026-12-28T13:08:10+01:00 gpu1 kernel: docker0: port 2(veth7e574cc) entered disabled state
+2026-12-28T13:08:10+01:00 gpu1 kernel: veth7e574cc: entered allmulticast mode
+2026-12-28T13:08:10+01:00 gpu1 kernel: veth7e574cc: entered promiscuous mode
+2026-12-28T13:08:10+01:00 gpu1 kernel: eth0: renamed from vethfe6843a
+2026-12-28T13:08:10+01:00 gpu1 kernel: docker0: port 2(veth7e574cc) entered blocking state
+2026-12-28T13:08:10+01:00 gpu1 kernel: docker0: port 2(veth7e574cc) entered forwarding state
+2026-12-28T13:09:26+01:00 gpu1 kernel: docker0: port 3(vethb4f1f44) entered blocking state
+2026-12-28T13:09:26+01:00 gpu1 kernel: docker0: port 3(vethb4f1f44) entered disabled state
+2026-12-28T13:09:26+01:00 gpu1 kernel: vethb4f1f44: entered allmulticast mode
+2026-12-28T13:09:26+01:00 gpu1 kernel: vethb4f1f44: entered promiscuous mode
+2026-12-28T13:09:26+01:00 gpu1 kernel: eth0: renamed from veth769b8b4
+2026-12-28T13:09:26+01:00 gpu1 kernel: docker0: port 3(vethb4f1f44) entered blocking state
+2026-12-28T13:09:26+01:00 gpu1 kernel: docker0: port 3(vethb4f1f44) entered forwarding state
+2026-12-28T13:13:38+01:00 gpu1 kernel: docker0: port 4(vethd971ff7) entered blocking state
+2026-12-28T13:13:38+01:00 gpu1 kernel: docker0: port 4(vethd971ff7) entered disabled state
+2026-12-28T13:13:38+01:00 gpu1 kernel: vethd971ff7: entered allmulticast mode
+2026-12-28T13:13:38+01:00 gpu1 kernel: vethd971ff7: entered promiscuous mode
+2026-12-28T13:13:38+01:00 gpu1 kernel: eth0: renamed from vethab408f8
+2026-12-28T13:13:38+01:00 gpu1 kernel: docker0: port 4(vethd971ff7) entered blocking state
+2026-12-28T13:13:38+01:00 gpu1 kernel: docker0: port 4(vethd971ff7) entered forwarding state

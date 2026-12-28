@@ -1,0 +1,24 @@
+2026-12-28T11:37:04+01:00 gpu1 gpu-stack[29252]: === serve.sh nvfp4-4b
+2026-12-28T11:37:04+01:00 gpu1 gpu-stack[29252]: nvfp4-4b laeuft schon
+2026-12-28T13:08:10+01:00 gpu1 gpu-stack[72286]: === serve.sh nvfp4-4b
+2026-12-28T13:08:10+01:00 gpu1 gpu-stack[72286]: nvfp4-4b laeuft schon
+2026-12-28T13:08:10+01:00 gpu1 gpu-stack[72310]: === rerank.sh nemotron
+2026-12-28T13:08:10+01:00 gpu1 gpu-stack[72310]: Starte Reranker nemotron ...
+2026-12-28T13:09:26+01:00 gpu1 gpu-stack[72310]: Model loading took 5.77 GiB
+2026-12-28T13:09:26+01:00 gpu1 gpu-stack[72310]: Using FlashInferCutlassNvFp4LinearKernel for NVFP4 GEMM
+2026-12-28T13:09:26+01:00 gpu1 gpu-stack[72310]: Probe (passend, unpassend, unpassend): 0.1405 0.0293 0.0329
+2026-12-28T13:09:26+01:00 gpu1 gpu-stack[72310]: Reranker nemotron bereit
+2026-12-28T13:09:26+01:00 gpu1 gpu-stack[73664]: === ocr.sh
+2026-12-28T13:09:26+01:00 gpu1 gpu-stack[73664]: Starte ocr ...
+2026-12-28T13:11:32+01:00 gpu1 gpu-stack[73664]: GPU KV cache size: 123,984 tokens
+2026-12-28T13:11:32+01:00 gpu1 gpu-stack[73664]: Model loading took 2.21 GiB
+2026-12-28T13:11:32+01:00 gpu1 gpu-stack[73664]: Using FlashInfer for top-p
+2026-12-28T13:11:32+01:00 gpu1 gpu-stack[73664]: GLM-OCR bereit
+2026-12-28T13:11:32+01:00 gpu1 gpu-stack[75621]: === stt.sh
+2026-12-28T13:11:32+01:00 gpu1 gpu-stack[75621]: Starte stt ...
+2026-12-28T13:13:37+01:00 gpu1 gpu-stack[75621]: GPU KV cache size: 2,394 tokens
+2026-12-28T13:13:37+01:00 gpu1 gpu-stack[75621]: Model loading took 4.0 GiB
+2026-12-28T13:13:37+01:00 gpu1 gpu-stack[75621]: Using FlashInfer for top-p
+2026-12-28T13:13:37+01:00 gpu1 gpu-stack[75621]: cohere bereit
+2026-12-28T13:13:37+01:00 gpu1 gpu-stack[77120]: === llm.sh
+2026-12-28T13:13:38+01:00 gpu1 gpu-stack[77120]: Starte llm ...
