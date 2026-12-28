@@ -1,0 +1,49 @@
+2026-12-28T14:09:57+01:00 gpu1 4203953a98b7[4927]: INFO:     <IP-1>:41594 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T14:10:07+01:00 gpu1 4203953a98b7[4927]: INFO:     <IP-1>:56706 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T14:10:17+01:00 gpu1 4203953a98b7[4927]: INFO:     <IP-1>:59176 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T14:10:27+01:00 gpu1 4203953a98b7[4927]: INFO:     <IP-1>:52018 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T14:10:37+01:00 gpu1 4203953a98b7[4927]: INFO:     <IP-1>:40730 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T14:10:47+01:00 gpu1 4203953a98b7[4927]: INFO:     <IP-1>:58862 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T14:10:57+01:00 gpu1 4203953a98b7[4927]: INFO:     <IP-1>:52310 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T14:11:07+01:00 gpu1 4203953a98b7[4927]: INFO:     <IP-1>:47718 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T14:11:17+01:00 gpu1 4203953a98b7[4927]: INFO:     <IP-1>:45504 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T14:11:27+01:00 gpu1 4203953a98b7[4927]: INFO:     <IP-1>:32936 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T14:11:37+01:00 gpu1 4203953a98b7[4927]: INFO:     <IP-1>:58514 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T14:11:48+01:00 gpu1 4203953a98b7[4927]: INFO:     <IP-1>:33558 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T14:11:58+01:00 gpu1 4203953a98b7[4927]: INFO:     <IP-1>:40722 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T14:12:08+01:00 gpu1 4203953a98b7[4927]: INFO:     <IP-1>:42344 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T14:12:18+01:00 gpu1 4203953a98b7[4927]: INFO:     <IP-1>:58806 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T14:12:28+01:00 gpu1 4203953a98b7[4927]: INFO:     <IP-1>:39618 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T14:12:38+01:00 gpu1 4203953a98b7[4927]: INFO:     <IP-1>:39024 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T14:12:48+01:00 gpu1 4203953a98b7[4927]: INFO:     <IP-1>:49974 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T14:12:58+01:00 gpu1 4203953a98b7[4927]: INFO:     <IP-1>:48712 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T14:13:08+01:00 gpu1 4203953a98b7[4927]: INFO:     <IP-1>:48620 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T14:13:18+01:00 gpu1 4203953a98b7[4927]: INFO:     <IP-1>:38438 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T14:13:28+01:00 gpu1 4203953a98b7[4927]: INFO:     <IP-1>:41618 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T14:13:38+01:00 gpu1 4203953a98b7[4927]: INFO:     <IP-1>:33136 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T14:13:48+01:00 gpu1 4203953a98b7[4927]: INFO:     <IP-1>:34880 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T14:13:59+01:00 gpu1 4203953a98b7[4927]: INFO:     <IP-1>:52092 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T14:14:09+01:00 gpu1 4203953a98b7[4927]: INFO:     <IP-1>:56836 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T14:14:19+01:00 gpu1 4203953a98b7[4927]: INFO:     <IP-1>:43764 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T14:14:29+01:00 gpu1 4203953a98b7[4927]: INFO:     <IP-1>:45890 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T14:14:39+01:00 gpu1 4203953a98b7[4927]: INFO:     <IP-1>:38086 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T14:14:49+01:00 gpu1 4203953a98b7[4927]: INFO:     <IP-1>:46090 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T14:14:59+01:00 gpu1 4203953a98b7[4927]: INFO:     <IP-1>:43682 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-28T14:15:05+01:00 gpu1 4203953a98b7[4927]: (MainProcess pid=1) INFO 12-28 13:15:05 [serve.py:396] Waiting up to 0 seconds for processes to exit
+2026-12-28T14:15:05+01:00 gpu1 4203953a98b7[4927]: (MainProcess pid=1) INFO 12-28 13:15:05 [utils.py:628] [shutdown] Process manager: send sigterm to process ApiServer_0
+2026-12-28T14:15:05+01:00 gpu1 4203953a98b7[4927]: (MainProcess pid=1) INFO 12-28 13:15:05 [utils.py:628] [shutdown] Process manager: send sigterm to process ApiServer_1
+2026-12-28T14:15:05+01:00 gpu1 4203953a98b7[4927]: (MainProcess pid=1) WARNING 12-28 13:15:05 [utils.py:648] [shutdown] Process manager: force killing remaining processes count=2
+2026-12-28T14:15:05+01:00 gpu1 4203953a98b7[4927]: (MainProcess pid=1) WARNING 12-28 13:15:05 [utils.py:653] [shutdown] Process manager: force killing remaining process ApiServer_0 pid 145
+2026-12-28T14:15:05+01:00 gpu1 4203953a98b7[4927]: (ApiServer_1 pid=180) INFO 12-28 13:15:05 [launcher.py:254] [shutdown] API server: shutdown triggered
+2026-12-28T14:15:05+01:00 gpu1 4203953a98b7[4927]: (ApiServer_0 pid=145) INFO 12-28 13:15:05 [launcher.py:254] [shutdown] API server: shutdown triggered
+2026-12-28T14:15:05+01:00 gpu1 4203953a98b7[4927]: (ApiServer_1 pid=180) INFO 12-28 13:15:05 [launcher.py:270] [shutdown] API server: stopping engine client mode=abort timeout=0s
+2026-12-28T14:15:05+01:00 gpu1 4203953a98b7[4927]: (ApiServer_0 pid=145) INFO 12-28 13:15:05 [launcher.py:270] [shutdown] API server: stopping engine client mode=abort timeout=0s
+2026-12-28T14:15:05+01:00 gpu1 4203953a98b7[4927]: (ApiServer_1 pid=180) INFO 12-28 13:15:05 [core_client.py:770] [shutdown] MPClient: start timeout=0s
+2026-12-28T14:15:05+01:00 gpu1 4203953a98b7[4927]: (ApiServer_1 pid=180) INFO 12-28 13:15:05 [core_client.py:775] [shutdown] MPClient: cleaning up background resources
+2026-12-28T14:15:05+01:00 gpu1 4203953a98b7[4927]: (ApiServer_1 pid=180) INFO 12-28 13:15:05 [core_client.py:777] [shutdown] MPClient: complete
+2026-12-28T14:15:05+01:00 gpu1 4203953a98b7[4927]: (MainProcess pid=1) WARNING 12-28 13:15:05 [utils.py:653] [shutdown] Process manager: force killing remaining process ApiServer_1 pid 180
+2026-12-28T14:15:05+01:00 gpu1 4203953a98b7[4927]: (ApiServer_1 pid=180) INFO 12-28 13:15:05 [launcher.py:279] [shutdown] API server: engine client stopped
+2026-12-28T14:15:05+01:00 gpu1 4203953a98b7[4927]: (ApiServer_1 pid=180) INFO 12-28 13:15:05 [launcher.py:282] [shutdown] API server: signalling HTTP server shutdown
+2026-12-28T14:15:05+01:00 gpu1 4203953a98b7[4927]: (MainProcess pid=1) INFO 12-28 13:15:05 [utils.py:628] [shutdown] Process manager: send sigterm to process EngineCore
+2026-12-28T14:15:05+01:00 gpu1 4203953a98b7[4927]: (MainProcess pid=1) WARNING 12-28 13:15:05 [utils.py:648] [shutdown] Process manager: force killing remaining processes count=1
+2026-12-28T14:15:05+01:00 gpu1 4203953a98b7[4927]: (MainProcess pid=1) WARNING 12-28 13:15:05 [utils.py:653] [shutdown] Process manager: force killing remaining process EngineCore pid 108
