@@ -209,12 +209,12 @@ Datenbank. Es kommt im Schnitt eine Suche je Sekunde. In der Tabelle steht, wie 
 | Umzug, volle Last: 24 Einbettungen, 48 Seiten, 64 Dokumente zugleich | 10,4 / 14,3 s | **3,5 / 5,4 s** | 1,0 / 2,2 s |
 | nur Einbetten mit voller Last | 2,0 / 3,0 s | **1,0 / 1,7 s** | 0,9 / 1,7 s |
 
-`stack.sh` startet mit der Einstellung aus der mittleren Spalte. Sie besteht aus zwei Teilen, und erst zusammen reichen sie:
+`stack.sh` startet mit der Einstellung aus der mittleren Spalte. Sie besteht aus zwei Teilen:
 
 1. **MPS (`MPS=1`):** Ohne MPS wechseln sich die Dienste auf der Karte ab, und ein langer Rechenschritt hält alle anderen auf. Mit MPS rechnen sie
-   gleichzeitig. Dafür läuft auf dem Server `nvidia-cuda-mps-control -d`.
-2. **Vorrang im Embedding (`VORRANG=1`):** Suchfragen mit `"priority": -1` schicken, dann überholen sie die Texte aus einem Umzug. Das Einbetten
-   einer Frage dauert neben voller Last damit 0,15 statt 1,05 Sekunden.
+   gleichzeitig. Das allein bringt den Alltag auf 0,6 Sekunden. Dafür läuft auf dem Server `nvidia-cuda-mps-control -d`.
+2. **Vorrang im Embedding (`VORRANG=1`):** Suchfragen mit `"priority": -1` schicken, dann überholen sie die Texte aus einem Umzug. Das hilft
+   nur, solange viel eingebettet wird: Die Suche dauert dann 1,0 statt 1,9 Sekunden. Vorrang ohne MPS bringt im Alltag nichts.
 
 Was man dabei wissen muss:
 
